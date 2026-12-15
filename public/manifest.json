@@ -1,16 +1,16 @@
 {
-    "name": "IMG Tool Free Online Image & PDF Tools",
-    "short_name": "IMG Tool",
-    "description": "All-in-one free online image and PDF processing tools.",
-    "start_url": "/",
-    "display": "standalone",
-    "background_color": "#ffffff",
-    "theme_color": "#2563eb",
-    "icons": [
-        {
-            "src": "/favicon.svg",
-            "sizes": "192x192 512x512",
-            "type": "image/svg+xml"
-        }
-    ]
+  "name": "IMG Tool — Free Private Online Image & PDF Studio",
+  "short_name": "imgtool.in",
+  "description": "40+ fast, privacy-first browser-based image, exam photo, format converter, and PDF tools. 100% client-side processing with zero uploads.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
 }

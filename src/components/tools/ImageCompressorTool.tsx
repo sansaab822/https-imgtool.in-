@@ -1,0 +1,385 @@
+"use client";
+
+import { useState } from "react";
+import { Archive, CheckCircle2, Download, Loader2, RotateCcw, Trash2 } from "lucide-react";
+import {
+  canvasToBlob,
+  compressCanvasToTargetKb,
+  downloadAsZip,
+  downloadBlob,
+  drawScaledCanvas,
+  formatBytes,
+  getExtensionForMime,
+  loadImageFromFile,
+  stripExtension,
+} from "@/lib/canvasHelpers";
+import { ToolDropzone } from "./ToolDropzone";
+
+interface CompressedEntry {
+  id: string;
+  file: File;
+  originalSize: number;
+  width: number;
+  height: number;
+  outWidth?: number;
+  outHeight?: number;
+  outSize?: number;
+  outUrl?: string;
+  outBlob?: Blob;
+  outName?: string;
+  previewUrl: string;
+  status: "ready" | "done" | "error";
+  error?: string;
+}
+
+export function ImageCompressorTool({ initialTargetKb }: { initialTargetKb?: number }) {
+  const [items, setItems] = useState<CompressedEntry[]>([]);
+  const [mode, setMode] = useState<"quality" | "targetKb">(initialTargetKb ? "targetKb" : "quality");
+  const [quality, setQuality] = useState(82);
+  const [targetKb, setTargetKb] = useState(initialTargetKb ? Math.max(10, initialTargetKb - 2) : 50);
+  const [allowDownscale, setAllowDownscale] = useState(true);
+  const [format, setFormat] = useState<"image/jpeg" | "image/webp" | "image/png">("image/jpeg");
+  const [busy, setBusy] = useState(false);
+
+  const handleFiles = async (files: File[]) => {
+    const newItems: CompressedEntry[] = [];
+    for (const file of files) {
+      try {
+        const loaded = await loadImageFromFile(file);
+        newItems.push({
+          id: `${file.name}-${Date.now()}-${Math.random()}`,
+          file,
+          originalSize: file.size,
+          width: loaded.width,
+          height: loaded.height,
+          previewUrl: loaded.objectUrl,
+          status: "ready",
+        });
+      } catch (err) {
+        newItems.push({
+          id: `${file.name}-${Date.now()}-${Math.random()}`,
+          file,
+          originalSize: file.size,
+          width: 0,
+          height: 0,
+          previewUrl: "",
+          status: "error",
+          error: err instanceof Error ? err.message : "Failed to decode file",
+        });
+      }
+    }
+    setItems((prev) => [...prev, ...newItems]);
+  };
+
+  const runCompression = async () => {
+    if (items.length === 0) return;
+    setBusy(true);
+    const updated: CompressedEntry[] = [];
+
+    for (const entry of items) {
+      if (entry.status === "error" || !entry.previewUrl) {
+        updated.push(entry);
+        continue;
+      }
+      try {
+        const { img, width, height, objectUrl } = await loadImageFromFile(entry.file);
+        const canvas = drawScaledCanvas(img, width, height, format === "image/jpeg" ? "#ffffff" : undefined);
+        URL.revokeObjectURL(objectUrl);
+
+        let outBlob: Blob;
+        let outW = width;
+        let outH = height;
+
+        if (mode === "targetKb") {
+          const res = await compressCanvasToTargetKb(canvas, format, targetKb, allowDownscale, "#ffffff");
+          outBlob = res.blob;
+          outW = res.width;
+          outH = res.height;
+        } else {
+          outBlob = await canvasToBlob(canvas, format, quality / 100);
+        }
+
+        if (entry.outUrl) URL.revokeObjectURL(entry.outUrl);
+        const outUrl = URL.createObjectURL(outBlob);
+        const ext = getExtensionForMime(format);
+        updated.push({
+          ...entry,
+          outBlob,
+          outUrl,
+          outSize: outBlob.size,
+          outWidth: outW,
+          outHeight: outH,
+          outName: `${stripExtension(entry.file.name)}-compressed.${ext}`,
+          status: "done",
+        });
+      } catch (err) {
+        updated.push({
+          ...entry,
+          status: "error",
+          error: err instanceof Error ? err.message : "Compression failed",
+        });
+      }
+    }
+    setItems(updated);
+    setBusy(false);
+  };
+
+  const doneItems = items.filter((i) => i.status === "done" && i.outBlob && i.outName);
+  const totalOrig = items.reduce((s, i) => s + i.originalSize, 0);
+  const totalOut = doneItems.reduce((s, i) => s + (i.outSize || 0), 0);
+
+  return (
+    <div className="space-y-6">
+      <ToolDropzone
+        multiple
+        label="Drop images to compress (JPG, PNG, WebP, HEIC)"
+        hint="Batch compression runs 100% locally in browser memory"
+        onFiles={handleFiles}
+      />
+
+      {/* Controls Bar */}
+      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/70 p-4 sm:p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="inline-flex rounded-xl bg-white dark:bg-slate-950 p-1 border border-slate-200 dark:border-slate-800">
+            <button
+              type="button"
+              onClick={() => setMode("quality")}
+              className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${
+                mode === "quality"
+                  ? "bg-blue-600 text-white"
+                  : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+              }`}
+            >
+              Visual Quality Mode
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode("targetKb")}
+              className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${
+                mode === "targetKb"
+                  ? "bg-blue-600 text-white"
+                  : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+              }`}
+            >
+              Exact Target KB Mode
+            </button>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <label className="text-xs font-semibold text-slate-600 dark:text-slate-300">Output Format:</label>
+            <select
+              value={format}
+              onChange={(e) => setFormat(e.target.value as typeof format)}
+              className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-1.5 text-xs sm:text-sm font-medium"
+            >
+              <option value="image/jpeg">JPG (Smallest Photos & Portals)</option>
+              <option value="image/webp">WebP (Best for Websites)</option>
+              <option value="image/png">PNG (Lossless RGBA)</option>
+            </select>
+          </div>
+        </div>
+
+        {mode === "quality" ? (
+          <div className="space-y-2">
+            <div className="flex items-center justify-between text-xs sm:text-sm">
+              <span className="font-semibold text-slate-700 dark:text-slate-200">Compression Quality</span>
+              <span className="font-bold text-blue-600 dark:text-blue-400">{quality}%</span>
+            </div>
+            <input
+              type="range"
+              min={15}
+              max={95}
+              value={quality}
+              onChange={(e) => setQuality(Number(e.target.value))}
+              className="w-full accent-blue-600"
+            />
+            <div className="flex flex-wrap gap-2 pt-1">
+              {[
+                { label: "Light (90%)", v: 90 },
+                { label: "Balanced (82%)", v: 82 },
+                { label: "Strong (68%)", v: 68 },
+                { label: "Maximum (48%)", v: 48 },
+              ].map((p) => (
+                <button
+                  key={p.v}
+                  type="button"
+                  onClick={() => setQuality(p.v)}
+                  className={`px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors ${
+                    quality === p.v
+                      ? "bg-blue-600 text-white border-blue-600"
+                      : "bg-white dark:bg-slate-950 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300"
+                  }`}
+                >
+                  {p.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                Maximum File Size (KB)
+              </label>
+              <div className="flex items-center gap-2">
+                <input
+                  type="number"
+                  min={5}
+                  max={5000}
+                  value={targetKb}
+                  onChange={(e) => setTargetKb(Math.max(5, Number(e.target.value)))}
+                  className="w-32 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm font-bold"
+                />
+                <div className="flex flex-wrap gap-1.5">
+                  {[20, 48, 96, 195].map((kb) => (
+                    <button
+                      key={kb}
+                      type="button"
+                      onClick={() => setTargetKb(kb)}
+                      className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold border ${
+                        targetKb === kb
+                          ? "bg-blue-600 text-white border-blue-600"
+                          : "bg-white dark:bg-slate-950 border-slate-200 dark:border-slate-700"
+                      }`}
+                    >
+                      {kb} KB
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <label className="flex items-center gap-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={allowDownscale}
+                onChange={(e) => setAllowDownscale(e.target.checked)}
+                className="rounded accent-blue-600 w-4 h-4"
+              />
+              <span>Auto-scale oversized dimensions cleanly to prevent blur</span>
+            </label>
+          </div>
+        )}
+
+        <div className="flex flex-wrap items-center gap-3 pt-1">
+          <button
+            type="button"
+            disabled={items.length === 0 || busy}
+            onClick={runCompression}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-semibold text-sm shadow-sm transition-colors"
+          >
+            {busy && <Loader2 className="w-4 h-4 animate-spin" />}
+            <span>{busy ? "Compressing in RAM..." : `Compress ${items.length || ""} Image${items.length === 1 ? "" : "s"}`}</span>
+          </button>
+
+          {doneItems.length > 1 && (
+            <button
+              type="button"
+              onClick={() =>
+                downloadAsZip(
+                  doneItems.map((i) => ({ name: i.outName!, blob: i.outBlob! })),
+                  "imgtool-compressed-images.zip"
+                )
+              }
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition-colors"
+            >
+              <Archive className="w-4 h-4" />
+              <span>Download All ({doneItems.length}) as ZIP</span>
+            </button>
+          )}
+
+          {items.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setItems([])}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+            >
+              <RotateCcw className="w-3.5 h-3.5" /> Clear All
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Summary Banner */}
+      {doneItems.length > 0 && totalOrig > 0 && (
+        <div className="rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/80 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-sm">
+          <div className="flex items-center gap-2 font-semibold text-emerald-800 dark:text-emerald-300">
+            <CheckCircle2 className="w-4 h-4 shrink-0" />
+            <span>
+              Total Saved: {formatBytes(Math.max(0, totalOrig - totalOut))} (
+              {Math.max(0, Math.round(((totalOrig - totalOut) / totalOrig) * 100))}% smaller)
+            </span>
+          </div>
+          <span className="text-xs text-emerald-700 dark:text-emerald-400">
+            {formatBytes(totalOrig)} → {formatBytes(totalOut)}
+          </span>
+        </div>
+      )}
+
+      {/* Results List */}
+      {items.length > 0 && (
+        <div className="space-y-3">
+          {items.map((item) => {
+            const pct =
+              item.outSize && item.originalSize
+                ? Math.round(((item.originalSize - item.outSize) / item.originalSize) * 100)
+                : 0;
+            return (
+              <div
+                key={item.id}
+                className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+              >
+                <div className="flex items-center gap-3.5 min-w-0">
+                  {item.previewUrl ? (
+                    <img
+                      src={item.outUrl || item.previewUrl}
+                      alt={item.file.name}
+                      className="w-14 h-14 rounded-xl object-cover border border-slate-200 dark:border-slate-700 shrink-0"
+                    />
+                  ) : (
+                    <div className="w-14 h-14 rounded-xl bg-rose-50 dark:bg-rose-950/40 shrink-0" />
+                  )}
+                  <div className="min-w-0">
+                    <p className="text-sm font-bold text-slate-900 dark:text-white truncate">{item.file.name}</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                      {formatBytes(item.originalSize)} ({item.width}×{item.height} px)
+                      {item.status === "done" && item.outSize !== undefined && (
+                        <>
+                          {" → "}
+                          <span className="font-bold text-emerald-600 dark:text-emerald-400">
+                            {formatBytes(item.outSize)} ({item.outWidth}×{item.outHeight} px, {pct >= 0 ? `-${pct}%` : `+${Math.abs(pct)}%`})
+                          </span>
+                        </>
+                      )}
+                    </p>
+                    {item.error && <p className="text-xs text-rose-600 mt-1">{item.error}</p>}
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2 shrink-0">
+                  {item.status === "done" && item.outBlob && item.outName && (
+                    <button
+                      type="button"
+                      onClick={() => downloadBlob(item.outBlob!, item.outName!)}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-colors"
+                    >
+                      <Download className="w-3.5 h-3.5" /> Download
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setItems((prev) => prev.filter((x) => x.id !== item.id))}
+                    className="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    aria-label="Remove item"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
