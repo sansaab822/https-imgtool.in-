@@ -616,4 +616,255 @@ export const IMAGE_TOOL_GUIDES: Record<string, ToolGuideContent> = {
       { q: "Are uploaded mockups private?", a: "Yes, zero network upload occurs." }
     ]
   },
+  "face-extractor": {
+    slug: "face-extractor",
+    introParagraphs: [
+      "Pulling individual headshots out of team group photos, wedding albums, or staff directories by hand in a standard crop tool usually turns into ten minutes of repetitive framing.",
+      "The imgtool.in Face Extractor looks for human faces locally using Chrome/Edge's hardware-accelerated Shape Detection API (falling back cleanly to an intelligent portrait head-box heuristic on browsers without Shape Detection) and lets you pad headroom symmetrically before exporting square JPGs or circular transparent PNG avatars.",
+      "Everything stays strictly in your tab memory — private family pictures and school portraits never touch any external recognition server."
+    ],
+    engineeringHeading: "On-Device Face Bounding Box Expansion & Alpha Circle Clipping",
+    engineeringBody: [
+      "Raw face detectors return tight chin-to-forehead bounding coordinates, which would chop off hairlines and collars if saved as-is. Applying a configurable percentage margin expands the square symmetrically around the face center before clamping neatly to image boundaries.",
+      "When Circle Transparent PNG mode is active, an HTML5 Canvas path arc mask clips exterior corners cleanly to zero-alpha PNG transparency so avatars sit neatly on dark or light card backgrounds."
+    ],
+    steps: [
+      { title: "Select Square JPG or Circle PNG shape", detail: "Pick Square for ID/directory thumbnails or Circle PNG for sleek chat and Slack profile badges." },
+      { title: "Tune Head Margin Padding", detail: "Increase to 40–55% to include shoulders cleanly, or drop near 20% for tight headshot badges." },
+      { title: "Drop a portrait or group photo", detail: "Faces are detected in local browser memory with zero network roundtrips." },
+      { title: "Save individually or as one ZIP", detail: "Export individual face tiles or bundle multi-person crops into a single ZIP file." }
+    ],
+    specTable: {
+      caption: "Face Crop Output Modes & Best Uses",
+      headers: ["Output Shape", "File Format", "Best Destination"],
+      rows: [
+        ["Square (25–35% pad)", "JPG", "Company staff grids, LinkedIn portraits, student ID prep"],
+        ["Square (45–55% pad)", "JPG", "Head-and-shoulders framing ready for Passport resizing"],
+        ["Circle Clip (35% pad)", "Transparent PNG", "Slack, Discord, GitHub, email signatures & testimonials"]
+      ]
+    },
+    proTips: [
+      "Need strict biometric millimeter framing (India 35x45mm or US 2x2 inch)? Extract the rough upper body here first, then drop into Passport Size Photo Maker for eye-line placement.",
+      "For best automated detection across 5+ people in a group shot, start from an original camera file rather than a tiny compressed thumbnail."
+    ],
+    limitations: [
+      "Automated multi-face bounding relies on the browser's `window.FaceDetector` capability (enabled on Chrome desktop/Android with platform hardware support; Firefox/Safari fall back to centered single-portrait heuristics where Crop Image offers full manual control)."
+    ],
+    faqs: [
+      { q: "Does face detection send my photos to an AI cloud server?", a: "Never. Detection executes inside your browser tab using device-local APIs." },
+      { q: "Why did Firefox or Safari crop one centered portrait instead of four group faces?", a: "Mozilla Firefox and Apple Safari do not yet expose Chromium's Shape Detection API, so our fallback cleanly centers a primary portrait region." },
+      { q: "How do I include shoulders instead of just a tight chin-to-forehead square?", a: "Raise the Head Margin Padding slider to 45% or 55% before dropping your photo." },
+      { q: "Can I extract faces with transparent rounded backgrounds?", a: "Yes — pick Circle Transparent PNG before dropping the photo and every corner renders cleanly transparent." },
+      { q: "What resolution are exported headshots?", a: "Crops pull directly from native photo resolution up to the original pixels around each detected region." }
+    ]
+  },
+  "add-text-to-image": {
+    slug: "add-text-to-image",
+    introParagraphs: [
+      "Most quick phone annotations require opening heavy design suites or fighting tiny pinch-zoom mobile keyboards just to stamp a clean date note, tutorial step badge, or YouTube thumbnail callout over a screenshot.",
+      "The imgtool.in Add Text & Callout Studio lets you stack multiple independent text layers on any photo, click directly on the canvas preview to move the active caption, dial in solid rounded badge backgrounds or crisp dark outlines, and rotate stamps diagonally before saving at native pixel resolution.",
+      "Zero watermarks, zero font subscription gates, and private offline rendering right on your device."
+    ],
+    engineeringHeading: "DPI-Proportional Typography Scaling & Multi-Layer Canvas Compositing",
+    engineeringBody: [
+      "A common frustration with web text tools is tiny unreadable 24px type on a 4000px camera image versus gigantic overflow on a 600px screenshot. Our canvas renderer normalizes font size proportionally to `imageWidth / 900`, keeping visual proportions predictable across both screenshots and DSLR originals.",
+      "Rounded pill backgrounds measure multi-line metrics via `ctx.measureText()` dynamically so padding hugs text lines symmetrically regardless of rotation angle."
+    ],
+    steps: [
+      { title: "Drop any screenshot or camera photo", detail: "Supports PNG, JPG, WebP, and HEIC directly from local folders." },
+      { title: "Click on the image to place Layer 1", detail: "Tap anywhere on the preview canvas to center the active text box cleanly." },
+      { title: "Style typography, badge fill & outline", detail: "Pick Modern Sans, Editorial Serif, Impact, or Monospace alongside badge pills and stroke borders." },
+      { title: "Add extra layers & export PNG/JPG/WebP", detail: "Stack multiple callouts and save crisp lossless PNG or optimized web JPG/WebP." }
+    ],
+    specTable: {
+      caption: "Typography Styles Included & Best Applications",
+      headers: ["Font Style", "Badge & Stroke Setup", "Ideal Scenario"],
+      rows: [
+        ["Modern Sans + Dark Pill", "White ink on Slate #0F172A pill", "Product feature callouts & UI documentation"],
+        ["Bold Impact + 6px Black Outline", "Badge OFF, White ink + Black stroke", "Eye-catching thumbnails and bold reaction captions"],
+        ["Editorial Serif", "Minimal dark navy on white backdrop", "Event invitations, quote cards & portfolio covers"],
+        ["Typewriter Mono", "Subtle tinted badge ON", "Developer changelog timestamps & figure labels"]
+      ]
+    },
+    proTips: [
+      "For razor-sharp small caption text on UI screenshots, always pick PNG output instead of JPG to avoid JPEG mosquito blur around sharp font stems.",
+      "Click Add inside the layer panel to stamp both a title badge near the top edge and a source credit at the bottom corner."
+    ],
+    limitations: [
+      "Multi-line text blocks align symmetrically centered inside their pill box; for legal tiled full-photo copyright watermarks across 50 files at once, use Batch Watermark Studio."
+    ],
+    faqs: [
+      { q: "Does the exported photo keep original resolution?", a: "Yes! Preview scales nicely to fit your screen while Export writes onto a full native-resolution canvas." },
+      { q: "How do I move text quickly without squinting at coordinate boxes?", a: "Simply select a layer and click directly on the spot in the canvas preview where you want that label centered." },
+      { q: "Can I add a solid pill background behind white text on busy photos?", a: "Yes — toggle Badge Fill on and pick any dark or brand color pill." },
+      { q: "Are system fonts used reliably across Windows, Mac, and mobile?", a: "Yes, every font choice maps to crisp cross-platform stacks rendered directly on HTML5 Canvas." },
+      { q: "Does imgtool.in add any watermark to exported images?", a: "Zero watermarks ever." }
+    ]
+  },
+  "meme-generator": {
+    slug: "meme-generator",
+    introParagraphs: [
+      "Online meme builders routinely plaster ugly corner watermarks across your punchline unless you pay monthly fees, or compress sharp reaction screenshots down to blurry thumbnails.",
+      "The imgtool.in Meme & Caption Generator supports both Classic Top/Bottom Impact text with crisp auto-wrapped black outlines AND Modern White-Header Bar social formatting—adjusting layout padding dynamically so long two-line punchlines never clip awkwardly off the edge.",
+      "Export full-resolution crisp PNG or JPG memes in one click without accounts or site logos stamped in the corner."
+    ],
+    engineeringHeading: "Word-Wrapped Outline Stroke & White-Header Extension",
+    engineeringBody: [
+      "Traditional meme text requires drawing wide `lineJoin = 'round'` stroke paths underneath white fill lettering so type remains legible against bright skies and dark interiors alike.",
+      "When you switch to Modern White-Header Bar mode, our generator dynamically extends canvas height at the top edge by calculating exact wrapped header lines first, leaving your underlying photo uncropped and unobscured."
+    ],
+    steps: [
+      { title: "Drop your meme template or reaction screenshot", detail: "Loads crisp full-resolution templates privately inside your tab." },
+      { title: "Pick Classic Impact or White-Header Bar", detail: "Classic stamps top/bottom uppercase Impact strokes; White-Header renders crisp top editorial commentary." },
+      { title: "Adjust font scale & fill", detail: "Scale typography size comfortably for one-liners or multi-line jokes." },
+      { title: "Download watermark-free PNG or JPG", detail: "Save immediately ready for WhatsApp groups, X, Instagram, or Reddit." }
+    ],
+    specTable: {
+      caption: "Classic vs Modern White-Header Meme Modes",
+      headers: ["Template Style", "Text Placement", "Best Use Case"],
+      rows: [
+        ["Classic Top / Bottom Impact", "Overlaid top & bottom edges with black stroke", "Two-part punchline reaction formats & nostalgia templates"],
+        ["Modern White-Header Bar", "Solid white extension bar above intact photo", "Tweet-style commentary, product humor & LinkedIn carousels"]
+      ]
+    },
+    proTips: [
+      "Use Modern White-Header Bar whenever important faces or subtitles sit near the top edge of a film still so nothing gets covered up.",
+      "Export as JPG for instant chat sharing speed or PNG when sharing crisp comic screenshots with text bubbles."
+    ],
+    limitations: [
+      "Built for static image exports (`PNG`/`JPG`); if starting from a short video clip or animated GIF, grab the sharpest frame via Extract Video Frames or Split GIF first."
+    ],
+    faqs: [
+      { q: "Is any watermark stamped onto my meme?", a: "No. Unlike many ad-heavy meme sites, imgtool.in exports completely clean images." },
+      { q: "Can I make white-top bar Instagram/Twitter style memes?", a: "Yes — pick Modern White-Bar Mode and the tool expands a clean white header automatically above the photo without covering subjects." },
+      { q: "Are my personal inside-joke photos uploaded?", a: "Never; everything renders right in your browser canvas." },
+      { q: "What happens if I type a very long caption?", a: "Long captions word-wrap cleanly onto multiple lines inside the safe width margins." },
+      { q: "Does classic Impact text stay readable on bright backgrounds?", a: "Yes, thick round-joined black stroke outlines frame white Impact glyphs clearly against white snow or clouds." }
+    ]
+  },
+  "split-gif": {
+    slug: "split-gif",
+    introParagraphs: [
+      "Extracting one funny expression, UI interaction step, or clean artwork frame out of an animated `.gif` often fails when naive splitters forget GIF frame disposal rules—leaving trailing ghost artifacts or blank transparent chunks on later frames.",
+      "The imgtool.in Animated GIF Splitter decodes binary LZW GIF streams directly in browser memory via `gifuct-js`, respects frame-by-frame disposal methods (`dispose 2` clear-to-bg and delta patches), renders full composite PNG frames along with exact millisecond delays, and bundles the whole sequence into one ZIP file.",
+      "Inspect any individual frame cleanly or extract an entire sticker sheet completely offline."
+    ],
+    engineeringHeading: "True LZW Frame Patching & GIF Disposal Compositing",
+    engineeringBody: [
+      "Most animated GIFs save bandwidth by writing only the tiny rectangular sub-region that changed between frames #14 and #15, rather than storing full frames every step. Simply converting each raw GIF block directly gives glitchy broken cutouts.",
+      "Our composite player maintains a clean full-size backing buffer alongside a previous-frame snapshot so partial delta patches, transparent pixels, and disposal flags composite accurately into full-dimension crisp PNG files."
+    ],
+    steps: [
+      { title: "Drop any animated .gif file", detail: "Decodes binary GIF header, global color palette, and frame disposal directives locally." },
+      { title: "Browse decoded frames & millisecond timing", detail: "Inspect every rendered PNG frame alongside its playback duration (ms)." },
+      { title: "Download individual frames or full ZIP", detail: "Save one still image in PNG or bundle every frame sequentially in a ZIP archive." }
+    ],
+    specTable: {
+      caption: "GIF Frame Properties Decoded",
+      headers: ["Property", "Handled Automatically", "Output Result"],
+      rows: [
+        ["Delta Sub-Frame Offsets (`left`, `top`)", "Composited over backing canvas", "Clean full-width PNG per frame"],
+        ["Disposal Code 2 (Restore Background)", "Clears previous patch bounding box cleanly", "Zero ghosting trails on moving stickers"],
+        ["Frame Delay Timing", "Extracted in milliseconds (`ms`)", "Displayed under every decoded frame"]
+      ]
+    },
+    proTips: [
+      "Need to place several extracted frames side-by-side in a tutorial strip? Download the ZIP, drop chosen PNGs into Combine & Split Images, and arrange horizontally!",
+      "Want to vectorize a crisp flat sticker frame from a GIF? Save the single PNG frame and drop it into Image to SVG Vectorizer."
+    ],
+    limitations: [
+      "Huge 300+ frame HD GIF captures occupy considerable tab memory during lossless PNG creation; allow a few seconds for ZIP compression on long captures."
+    ],
+    faqs: [
+      { q: "Why did another GIF splitter leave glitched blocks around moving objects?", a: "Because optimized GIFs store partial delta patches. imgtool.in composites every patch strictly in sequence with proper disposal rules so every frame is intact." },
+      { q: "Are exported frames PNG or JPG?", a: "Lossless PNG, preserving sharp pixel graphics and transparent GIF sticker regions cleanly." },
+      { q: "Can I extract just frame #8 without downloading all 60 frames?", a: "Yes — click the download button directly underneath any individual frame." },
+      { q: "Do I have to upload my GIF anywhere?", a: "No, `gifuct-js` binary parsing executes inside your browser tab." },
+      { q: "Does it show frame duration in milliseconds?", a: "Yes, each frame card notes its original GIF delay timing." }
+    ]
+  },
+  "extract-frames-from-video": {
+    slug: "extract-frames-from-video",
+    introParagraphs: [
+      "Uploading a 150 MB smartphone `.mp4` clip to an online converter just to grab three high-resolution YouTube thumbnail stills wastes data, time, and privacy—when your browser's own hardware video decoder can seek through local MP4, MOV, and WebM files straight off your hard drive without transmitting one megabyte.",
+      "The imgtool.in Video Frame Extractor loads local video files directly via blob ObjectURLs, lets you pause/scrub down to exact moments to capture crisp full-resolution PNG/JPG stills, or click Auto-Burst Interval Capture to extract evenly spaced frames across the whole clip into a clean ZIP archive."
+    ],
+    engineeringHeading: "Zero-Upload HTMLVideoElement Hardware Seeking & Seek-Verified Captures",
+    engineeringBody: [
+      "During Auto-Burst sequential capture, simply reading frames immediately after assigning `video.currentTime` can grab stale frames while keyframes finish decoding. Our extractor awaits the native `seeked` event strictly on every timestamp step before copying pixels cleanly at `video.videoWidth x video.videoHeight`.",
+      "Because nothing uploads over the network, decoding a 4K iPhone clip or private family video starts almost instantaneously."
+    ],
+    steps: [
+      { title: "Select MP4, WebM, or MOV video locally", detail: "Opens directly from local storage without any server upload wait." },
+      { title: "Scrub manually or configure Auto-Burst", detail: "Pause at a hero expression for Capture Current Frame, or pick interval count (e.g. 12 stills)." },
+      { title: "Choose PNG or JPG capture quality", detail: "Pick crisp lossless PNG for editing/design or lightweight JPG for blog posts." },
+      { title: "Download stills or ZIP sequence", detail: "Save picked keyframes individually or archive the full burst inside a single ZIP." }
+    ],
+    specTable: {
+      caption: "Browser Codec Compatibility for Local Frame Extraction",
+      headers: ["Video Container / Codec", "Browser Playback Support", "Capture Resolution"],
+      rows: [
+        ["MP4 (H.264 / AVC)", "Supported across Chrome, Edge, Firefox, Safari", "Full native video resolution (up to 4K)"],
+        ["WebM (VP8 / VP9)", "Chrome, Edge, Firefox (modern Safari)", "Full native resolution"],
+        ["MOV (iPhone H.264)", "Best on Chrome/Safari; HEVC depends on OS codec", "Native pixel stream"]
+      ]
+    },
+    proTips: [
+      "After capturing the best YouTube thumbnail pose here, polish facial sharpness with Image Clarity & Sharpen and add punchy title graphics inside Add Text Studio.",
+      "Pause just before movement peak and tap your arrow controls cleanly so motion blur stays minimal."
+    ],
+    limitations: [
+      "Browser capture supports only codecs playable by your OS/browser (e.g., proprietary ProRes `.mov` or exotic `.mkv` audio/video tracks may fail to decode cleanly in Chromium)."
+    ],
+    faqs: [
+      { q: "Are 500 MB MP4 videos safe to open here on limited mobile data?", a: "Yes — opening a local file reads zero internet data because browsers read the video stream directly off disk via a local ObjectURL." },
+      { q: "What pixel resolution are captured frames?", a: "Frames extract strictly at the video's native `videoWidth x videoHeight` (1920x1080 for 1080p, 3840x2160 for 4K)." },
+      { q: "How many stills can Auto-Burst extract safely?", a: "Extracting 6 to 30 stills runs fast and fits comfortably inside ZIP RAM without choking mobile browsers." },
+      { q: "Can I save lossless PNGs for design thumbnails?", a: "Yes, toggle format between PNG and JPG before capturing." },
+      { q: "Why did an iPhone HEVC clip show a black screen on Windows Chrome?", a: "Windows Chrome sometimes lacks proprietary H.265/HEVC decoders unless Microsoft's HEVC extension is installed; re-save H.264 'Most Compatible' or run on Edge/Safari." }
+    ]
+  },
+  "slideshow-maker": {
+    slug: "slideshow-maker",
+    introParagraphs: [
+      "Putting 8 product shots, event memories, or real-estate listing photos into a clean vertical Reels slideshow or horizontal 16:9 presentation video normally forces people into mobile apps packed with forced closing logo cards and subscription lockups.",
+      "The imgtool.in Photo Slideshow Video Maker sequences your uploaded photos cleanly in order, applies smooth alpha crossfade transitions between slides, supports 16:9 Widescreen, 9:16 Reels/Shorts, and 1:1 Square framing, and compiles real WebM video live inside your browser using HTML5 Canvas + `MediaRecorder`.",
+      "Export cleanly with zero watermarks and complete client-side privacy."
+    ],
+    engineeringHeading: "Real-Time Canvas Crossfade Compositor & MediaRecorder Stream Encoding",
+    engineeringBody: [
+      "Rather than uploading photos to a cloud FFmpeg queue, our studio drives an offscreen canvas at 30 frames per second, painting centered cover-fitted slides and blending smooth crossfade alpha overlays during transition windows.",
+      "A local `canvas.captureStream(30)` feed streams frames straight into the browser's VP9/VP8 `MediaRecorder` hardware pipeline, generating a clean downloadable `.webm` movie right in memory."
+    ],
+    steps: [
+      { title: "Add 2 or more ordered photos", detail: "Drop event pics, product catalogs, or slides; use arrows to rearrange sequence." },
+      { title: "Choose Video Aspect Ratio & Timing", detail: "Pick 16:9 (1280x720), 9:16 Vertical Reels (720x1280), or 1:1 Square (800x800), plus seconds per slide." },
+      { title: "Click Generate Slideshow Video", detail: "Wait briefly as frames compile smoothly across transitions in real time." },
+      { title: "Preview & Download WebM", detail: "Play back inside the page player and download cleanly without any watermark." }
+    ],
+    specTable: {
+      caption: "Slideshow Output Presets",
+      headers: ["Aspect Ratio", "Export Dimensions", "Best Social Destination"],
+      rows: [
+        ["16:9 Landscape", "1280 × 720 HD", "YouTube tutorials, portfolio presentations, websites"],
+        ["9:16 Vertical", "720 × 1280 Portrait", "Instagram Reels, YouTube Shorts, WhatsApp Status"],
+        ["1:1 Square", "800 × 800 Square", "Instagram feed posts, LinkedIn product carousels"]
+      ]
+    },
+    proTips: [
+      "Keep all photos roughly similar orientation (landscape for 16:9, vertical for 9:16) or crop tightly first so automatic center cover-fit doesn't trim foreheads.",
+      "Use 2.5 to 3.5 seconds per slide with smooth crossfade for comfortable viewer reading pace."
+    ],
+    limitations: [
+      "Rendering runs in real time (`totalSlides × secondsPerSlide`) inside the active foreground tab so `MediaRecorder` captures smooth 30 fps frame cadence—avoid minimizing the browser tab until rendering finishes.",
+      "Output is browser-native `.webm` (VP8/VP9), supported natively across Android, Chrome, Edge, YouTube, and modern desktop players."
+    ],
+    faqs: [
+      { q: "Why must I keep the tab open for a few seconds while generating?", a: "`canvas.captureStream` records real-time canvas frames at 30 fps; browser background throttling slows timer cadence if you switch away mid-export." },
+      { q: "Does imgtool.in add an ending logo or corner badge?", a: "Never — your video plays cleanly edge to edge with zero watermarks." },
+      { q: "Are personal event photos uploaded to render the video?", a: "No. Encoding uses your device's built-in browser `MediaRecorder` completely locally." },
+      { q: "Can I make vertical Instagram Reels or WhatsApp Status videos?", a: "Yes! Select the 9:16 Vertical preset before clicking Render." },
+      { q: "Can I reorder slides before exporting?", a: "Yes, use the arrow controls beside the uploaded gallery thumbnails." }
+    ]
+  },
 };

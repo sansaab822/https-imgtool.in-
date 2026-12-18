@@ -67,7 +67,13 @@ export function BlogIndexClient({ articles }: { articles: BlogArticle[] }) {
             href={`/blog/${post.slug}`}
             className="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden hover:shadow-xl hover:-translate-y-0.5 transition-all flex flex-col"
           >
-            <BlogCoverArt category={post.category} title={post.title} compact />
+            <BlogCoverArt
+              category={post.category}
+              title={post.title}
+              coverImage={post.coverImage}
+              coverAlt={post.coverAlt}
+              compact
+            />
             <div className="p-5 flex-1 flex flex-col justify-between">
               <div>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mb-2">

@@ -59,6 +59,7 @@ export default async function BlogArticlePage({
     "@type": "BlogPosting",
     headline: post.title,
     description: post.seoDescription,
+    image: `${SITE.url}${post.coverImage}`,
     datePublished: post.publishedAt,
     dateModified: post.updatedAt,
     author: { "@type": "Person", name: post.author },
@@ -77,7 +78,12 @@ export default async function BlogArticlePage({
       <Breadcrumbs items={[{ label: "Blog", href: "/blog" }, { label: post.title }]} />
 
       <article className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
-        <BlogCoverArt category={post.category} title={post.title} />
+        <BlogCoverArt
+          category={post.category}
+          title={post.title}
+          coverImage={post.coverImage}
+          coverAlt={post.coverAlt}
+        />
 
         <div className="p-6 sm:p-10 space-y-8">
           {/* Header Meta */}
@@ -101,20 +107,22 @@ export default async function BlogArticlePage({
             </div>
           </header>
 
-          {/* Key Takeaways */}
-          <section className="rounded-2xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-800/60 p-5 sm:p-6 space-y-3">
-            <h2 className="text-sm font-extrabold uppercase tracking-wider text-blue-800 dark:text-blue-300">
-              Key Takeaways
-            </h2>
-            <ul className="space-y-2 text-sm text-slate-800 dark:text-slate-200">
-              {post.keyTakeaways.map((item, i) => (
-                <li key={i} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-1" />
-                  <span className="leading-relaxed">{item}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
+          {/* Optional Key Takeaways */}
+          {post.keyTakeaways && post.keyTakeaways.length > 0 && (
+            <section className="rounded-2xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-800/60 p-5 sm:p-6 space-y-3">
+              <h2 className="text-sm font-extrabold uppercase tracking-wider text-blue-800 dark:text-blue-300">
+                Key Takeaways
+              </h2>
+              <ul className="space-y-2 text-sm text-slate-800 dark:text-slate-200">
+                {post.keyTakeaways.map((item, i) => (
+                  <li key={i} className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-1" />
+                    <span className="leading-relaxed">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           {/* Body Sections */}
           <div className="space-y-8">
@@ -128,6 +136,19 @@ export default async function BlogArticlePage({
                     {p}
                   </p>
                 ))}
+                {sec.image && (
+                  <figure className="my-5 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+                    <img
+                      src={sec.image.src}
+                      alt={sec.image.alt}
+                      loading="lazy"
+                      className="w-full h-auto object-cover"
+                    />
+                    <figcaption className="px-4 py-2.5 text-xs text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800">
+                      {sec.image.caption}
+                    </figcaption>
+                  </figure>
+                )}
                 {sec.bullets && (
                   <ul className="space-y-2 pl-1 text-sm sm:text-base text-slate-700 dark:text-slate-300">
                     {sec.bullets.map((b, bIdx) => (

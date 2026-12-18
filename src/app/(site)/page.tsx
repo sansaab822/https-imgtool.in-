@@ -14,6 +14,7 @@ import {
   Zap,
 } from "lucide-react";
 import { BlogCoverArt } from "@/components/BlogCoverArt";
+import { HomeQuickDrop } from "@/components/HomeQuickDrop";
 import { HomeWorkspace } from "@/components/HomeWorkspace";
 import { JsonLd } from "@/components/JsonLd";
 import { ToolIcon } from "@/components/ToolIcon";
@@ -22,7 +23,7 @@ import { SITE } from "@/lib/site";
 import { getToolsByCategory, TOOLS_REGISTRY } from "@/lib/tools-registry";
 
 export const metadata: Metadata = {
-  title: `${SITE.name} (${SITE.domain}) — 49 Free Private Image, Exam Photo & PDF Tools`,
+  title: `${SITE.name} (${SITE.domain}) — ${TOOLS_REGISTRY.length} Free Private Image, Exam Photo & PDF Tools`,
   description: SITE.description,
   alternates: { canonical: `${SITE.url}/` },
   openGraph: {
@@ -41,7 +42,7 @@ const HOME_FAQS = [
   },
   {
     q: "Does imgtool.in add watermarks or enforce daily file limits?",
-    a: "No. All 49 utilities are completely free, require zero account registration, and export unwatermarked files with no daily quotas.",
+    a: "No. Every single utility is completely free, requires zero account registration, and exports unwatermarked files with no daily quotas.",
   },
   {
     q: "Can imgtool.in convert Apple iPhone HEIC photos and AVIF files?",
@@ -103,7 +104,7 @@ export default function HomePage() {
 
       {/* Hero Section */}
       <section className="hero-grid border-b border-slate-200 dark:border-slate-800/80 bg-gradient-to-b from-white via-slate-50/90 to-slate-100/60 dark:from-slate-950 dark:via-slate-950 dark:to-slate-900/60">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
           <div className="max-w-4xl">
             <div className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs font-bold mb-6">
               <ShieldCheck className="w-4 h-4 shrink-0" />
@@ -146,7 +147,7 @@ export default function HomePage() {
             </div>
 
             {/* Trust Metrics */}
-            <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl">
+            <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl">
               {[
                 { label: "Browser Utilities", value: `${TOOLS_REGISTRY.length} Tools` },
                 { label: "Server File Uploads", value: "0 Bytes" },
@@ -163,6 +164,8 @@ export default function HomePage() {
               ))}
             </div>
           </div>
+
+          <HomeQuickDrop />
         </div>
       </section>
 
@@ -337,7 +340,13 @@ export default function HomePage() {
                 href={`/blog/${post.slug}`}
                 className="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden hover:shadow-lg hover:-translate-y-0.5 transition-all flex flex-col"
               >
-                <BlogCoverArt category={post.category} title={post.title} compact />
+                <BlogCoverArt
+                  category={post.category}
+                  title={post.title}
+                  coverImage={post.coverImage}
+                  coverAlt={post.coverAlt}
+                  compact
+                />
                 <div className="p-5 flex-1 flex flex-col justify-between">
                   <div>
                     <p className="text-xs text-slate-500 dark:text-slate-400 mb-2">

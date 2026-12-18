@@ -2,12 +2,15 @@
 
 import type { ToolDefinition } from "@/lib/tools-registry";
 import { AadhaarPrintTool } from "./AadhaarPrintTool";
+import { AddTextToImageTool } from "./AddTextToImageTool";
 import { BgRemoverTool } from "./BgRemoverTool";
 import { BlurCensorTool } from "./BlurCensorTool";
 import { ColorPickerTool } from "./ColorPickerTool";
 import { CombineSplitTool } from "./CombineSplitTool";
 import { CropImageTool } from "./CropImageTool";
 import { DpiConverterTool } from "./DpiConverterTool";
+import { ExtractVideoFramesTool } from "./ExtractVideoFramesTool";
+import { FaceExtractorTool } from "./FaceExtractorTool";
 import { FaviconGeneratorTool } from "./FaviconGeneratorTool";
 import { GovtExamResizerTool } from "./GovtExamResizerTool";
 import { ImageCompressorTool } from "./ImageCompressorTool";
@@ -16,6 +19,7 @@ import { ImageEnhancerTool } from "./ImageEnhancerTool";
 import { ImageResizerTool } from "./ImageResizerTool";
 import { ImagesToPdfTool } from "./ImagesToPdfTool";
 import { ImageToArtTool } from "./ImageToArtTool";
+import { MemeGeneratorTool } from "./MemeGeneratorTool";
 import { MetadataViewerTool } from "./MetadataViewerTool";
 import { PanCardTool } from "./PanCardTool";
 import { PassportPhotoTool } from "./PassportPhotoTool";
@@ -27,11 +31,17 @@ import { PdfToExcelTool } from "./PdfToExcelTool";
 import { PdfToImagesTool } from "./PdfToImagesTool";
 import { PdfUnlockTool } from "./PdfUnlockTool";
 import { PhotoFiltersTool } from "./PhotoFiltersTool";
+import { ProtectImageTool } from "./ProtectImageTool";
 import { QrGeneratorTool } from "./QrGeneratorTool";
+import { QrReaderTool } from "./QrReaderTool";
+import { RenameImageTool } from "./RenameImageTool";
 import { RotateFlipTool } from "./RotateFlipTool";
 import { SignatureCleanerTool } from "./SignatureCleanerTool";
+import { SlideshowMakerTool } from "./SlideshowMakerTool";
+import { SplitGifTool } from "./SplitGifTool";
 import { SscPhotoDateTool } from "./SscPhotoDateTool";
 import { StlGeneratorTool } from "./StlGeneratorTool";
+import { VectorizeImageTool } from "./VectorizeImageTool";
 import { WatermarkStudioTool } from "./WatermarkStudioTool";
 
 export function ToolRenderer({ tool }: { tool: ToolDefinition }) {
@@ -124,6 +134,26 @@ export function ToolRenderer({ tool }: { tool: ToolDefinition }) {
       return <StlGeneratorTool mode="text" />;
     case "svg-to-stl":
       return <StlGeneratorTool mode="svg" />;
+    case "face-extractor":
+      return <FaceExtractorTool />;
+    case "split-gif":
+      return <SplitGifTool />;
+    case "extract-frames-from-video":
+      return <ExtractVideoFramesTool />;
+    case "slideshow-maker":
+      return <SlideshowMakerTool />;
+    case "meme-generator":
+      return <MemeGeneratorTool />;
+    case "qr-code-reader":
+      return <QrReaderTool />;
+    case "protect-image":
+      return <ProtectImageTool />;
+    case "rename-image":
+      return <RenameImageTool />;
+    case "vectorize-image":
+      return <VectorizeImageTool />;
+    case "add-text-to-image":
+      return <AddTextToImageTool />;
     default:
       return <ImageConverterTool />;
   }

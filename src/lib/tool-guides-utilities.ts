@@ -257,4 +257,175 @@ export const UTILITY_TOOL_GUIDES: Record<string, ToolGuideContent> = {
       { q: "What if the dark vs transparent regions extrude backwards?", a: "Toggle 'Invert Shape Mask' to flip raised vs recessed areas instantly." }
     ]
   },
+  "qr-code-reader": {
+    slug: "qr-code-reader",
+    introParagraphs: [
+      "Having someone WhatsApp you a payment QR screenshot—or noticing an unverified QR code tucked inside a PDF invoice on your laptop screen—usually creates an annoying loop where you have to hold a second phone camera up to your own monitor.",
+      "The imgtool.in QR Code Reader & Scanner decodes `.png`, `.jpg`, and `.webp` screenshots right from your local folder, or switches seamlessly into live webcam scanning, pulling out URLs, UPI VPA payee strings, Wi-Fi network passphrases, and vCards offline with zero network uploads.",
+      "Whenever a QR matrix is decoded, a bright green detection outline highlights its exact bounding corners right on your preview."
+    ],
+    engineeringHeading: "Local `jsQR` Matrix Luminance Thresholding & Smart Payload Parsing",
+    engineeringBody: [
+      "QR screenshots snap from mobile phones vary wildly in lighting, screen glare, and aspect ratio. Using `jsQR` with `inversionAttempts: 'attemptBoth'`, our scanner inspects both standard dark-on-light and inverted light-on-dark QR styling—plus runs an automatic 900px downscale fallback when massive 4K phone photos confuse quiet-zone sampling.",
+      "Decoded strings are automatically inspected locally to structure clean UPI payment details (`pa`, `pn`, `am`), Wi-Fi SSID/password fields, or clickable HTTP URLs without opening untrusted links blindly."
+    ],
+    steps: [
+      { title: "Upload screenshot or launch webcam", detail: "Drag a saved QR screenshot or tap Use Webcam Scanner for physical stickers and cards." },
+      { title: "Review bounding highlight & decoded text", detail: "Inspect raw URI text safely before clicking or copying." },
+      { title: "Copy payload or follow verified link", detail: "Inspect UPI payee VPA, Wi-Fi passphrase, or URL safely first." }
+    ],
+    specTable: {
+      caption: "Structured QR Payload Formats Decoded Cleanly",
+      headers: ["QR Type", "URI Prefix / Header", "Parsed Fields Extracted"],
+      rows: [
+        ["UPI Merchant Payment", "`upi://pay?...`", "Payee Name (`pn`), UPI VPA (`pa`), Amount (`am`)"],
+        ["Wi-Fi Auto-Join Sticker", "`WIFI:T:WPA;S:...`", "Network SSID, Encryption Mode, Password"],
+        ["Website Link", "`https://...`", "Verified raw URL preview before opening"],
+        ["Contact vCard", "`BEGIN:VCARD`", "Formatted Name, Phone Number & Email"]
+      ]
+    },
+    proTips: [
+      "Inspecting a UPI QR screenshot inside `qr-code-reader` before paying lets you verify the exact merchant VPA handle and spelling safely on desktop.",
+      "If a huge busy receipt photo contains a tiny QR badge in the corner and fails on first drop, crop cleanly around the QR square via Crop Image first and re-drop."
+    ],
+    limitations: [
+      "Designed for standard 2D QR matrices; linear 1D EAN-13 retail barcodes and heavily skewed 45-degree perspective warps may fail detection unless cropped upright."
+    ],
+    faqs: [
+      { q: "Are my payment receipts or Wi-Fi QR codes sent online?", a: "Never — image scanning and camera frame analysis run locally in JavaScript using `jsQR`." },
+      { q: "Can I see who a UPI QR pays without paying anything?", a: "Yes! Uploading a GPay/PhonePe/Paytm QR screenshot displays the decoded Payee Name and UPI ID (`VPA`) safely without initiating any transaction." },
+      { q: "Why did webcam scanning ask for permission?", a: "Browsers require explicit camera permission to feed frames locally into `<video>` -> `<canvas>`; nothing records or uploads." },
+      { q: "Can it read inverted white-on-black QR designs?", a: "Yes, dual inversion scanning checks both standard dark-on-white and inverted styling." },
+      { q: "Does it open malicious QR links automatically?", a: "Never — it prints the full raw URL first so you stay completely in control." }
+    ]
+  },
+  "protect-image": {
+    slug: "protect-image",
+    introParagraphs: [
+      "Keeping passport scans, Aadhaar copies, PAN documents, or sensitive family photos inside ordinary unencrypted folders on shared laptops, USB drives, or email drafts exposes personal IDs if anyone gains access to those files.",
+      "The imgtool.in Protect Image Locker encrypts one or multiple private photos inside your browser using native WebCrypto **PBKDF2-SHA256 (250,000 iterations)** key derivation and **AES-256-GCM** authenticated encryption—packaging them cleanly into a portable standalone `.html` encrypted locker.",
+      "You can reopen that downloaded `.html` locker anywhere—even completely disconnected from the internet—in Chrome, Safari, Firefox, or mobile phones, enter your password, and view/save your originals offline without uploading anything to a cloud vault."
+    ],
+    engineeringHeading: "True WebCrypto PBKDF2 + AES-256-GCM Self-Contained Offline Locker",
+    engineeringBody: [
+      "Weak browser 'password lockers' merely hide images behind simple Base64 encoding or CSS scripts where anyone viewing page source sees raw pictures immediately. Our vault generates a fresh cryptographic 16-byte random salt and 12-byte GCM initialization vector (`crypto.getRandomValues`), derives a strong 256-bit key across 250,000 PBKDF2-SHA256 rounds, and stores only authenticated AES ciphertext (`cipher`) inside the exported file.",
+      "The resulting single HTML file contains zero external CDN scripts—using native `window.crypto.subtle` locally in whichever browser opens it years from now."
+    ],
+    steps: [
+      { title: "Select private IDs or photos to lock", detail: "Drop one image or bundle Aadhaar front+back, PAN, and passport scans together." },
+      { title: "Choose a strong password & optional hint", detail: "Never use passwords you might forget; there is zero server password recovery." },
+      { title: "Download AES-256 Protected Locker (.html)", detail: "Save the `.html` locker locally or attach safely to email backups." },
+      { title: "Unlock anywhere offline", detail: "Double-click the `.html` locker anywhere later or drop it into the Unlock tab here." }
+    ],
+    specTable: {
+      caption: "Cryptographic Specifications",
+      headers: ["Parameter", "Standard Used", "Security Purpose"],
+      rows: [
+        ["Key Derivation", "PBKDF2 with SHA-256 (`250,000` iterations)", "Resists brute-force password guessing"],
+        ["Symmetric Cipher", "AES-256-GCM", "Authenticated 256-bit confidentiality & tamper detection"],
+        ["Salt & IV", "Fresh cryptographic random 16B salt + 12B IV", "Ensures unique ciphertext every export"],
+        ["Recovery Architecture", "Zero-Knowledge Local Only", "No server copy exists anywhere to reset lost keys"]
+      ]
+    },
+    proTips: [
+      "Strip hidden GPS tags with EXIF Viewer or mask Aadhaar numbers with Blur & Redact before locking documents shared externally.",
+      "Store critical passphrase hints only as vague memory triggers (never type the actual password inside the optional Hint field, which saves as plaintext)."
+    ],
+    limitations: [
+      "Because encryption is 100% genuine zero-knowledge AES-256-GCM with no server copy, forgetting your password permanently locks the vault contents—there is no 'Forgot Password' backdoor."
+    ],
+    faqs: [
+      { q: "Can someone just open the downloaded .html file in Notepad and see my photo?", a: "No. Inside Notepad they will only see encrypted AES-GCM binary noise, random salt/IV bytes, and the minimal decryption script—your photo pixels never sit unencrypted in the source." },
+      { q: "Do I need internet access to unlock my protected .html photo locker later?", a: "No! Every modern phone and desktop browser already includes `crypto.subtle` locally, so opening the downloaded `.html` works completely offline." },
+      { q: "Can I bundle 5 different document scans inside one password-locked vault?", a: "Yes — drop multiple files together before encrypting and download them individually or as a ZIP once unlocked." },
+      { q: "What happens if I lose my password?", a: "Nothing can recover or decrypt the locker; 250,000-round PBKDF2 + AES-256-GCM has no backdoor." },
+      { q: "Why output an .html locker instead of an encrypted .jpg?", a: "The `.jpg` standard does not support password encryption natively, so a standalone self-decrypting AES-256 HTML locker opens universally without installing special viewer apps." }
+    ]
+  },
+  "rename-image": {
+    slug: "rename-image",
+    introParagraphs: [
+      "Smartphone cameras dump galleries full of cryptic codes like `IMG_20261214_WA0042.jpg` or `DSC09412.JPG`, turning SEO uploads, Shopify catalogs, or tax receipt folders into unreadable messes.",
+      "The imgtool.in Bulk Image Renamer inspects up to hundreds of local files right inside your browser—reading embedded JPEG EXIF Capture Dates (`DateTimeOriginal`) and native pixel dimensions automatically so you can stamp clean patterns like `nike-sneaker-2026-12-14-001.jpg`, run Search & Replace, and lowercase/slugify names cleanly for web servers.",
+      "Best of all, pixels aren't re-compressed at all: your renamed ZIP packs your byte-for-byte original files without quality loss."
+    ],
+    engineeringHeading: "Zero-Reencode Pass-Through Packaging & EXIF Header Token Parsing",
+    engineeringBody: [
+      "Many web utilities accidentally re-save your images on canvas just to change their filename, silently altering color profiles or bloating/degrading JPEGs. Here we inspect only the leading 64 KB EXIF APP1 chunk via `parseJpegExifFields` and pass raw original `File` blobs untouched straight into `JSZip` under their normalized paths.",
+      "Duplicate filename collision guards automatically append sequential suffixes if two different images evaluate to the same template slug."
+    ],
+    steps: [
+      { title: "Configure naming template & case style", detail: "Combine `{name}`, `{num}`, `{date}`, `{dim}` alongside Find & Replace and SEO kebab-case formatting." },
+      { title: "Drop your folder of photos or graphics", detail: "Reads JPEG EXIF dates and widths locally in seconds." },
+      { title: "Audit exact Before / After table", detail: "Review every renamed output path and check duplicate numbering before saving." },
+      { title: "Download Renamed ZIP", detail: "Extract cleanly renamed original files ready for CMS, client galleries, or archives." }
+    ],
+    specTable: {
+      caption: "Supported Dynamic Naming Tokens",
+      headers: ["Token", "Source Value", "Example Output"],
+      rows: [
+        ["`{name}`", "Original filename (minus extension)", "`IMG_4021` or post Find & Replace text"],
+        ["`{num}`", "Padded sequential counter (`001`, `002`...)", "`001`"],
+        ["`{date}`", "JPEG EXIF capture date (or file modified date)", "`2026-12-14`"],
+        ["`{dim}`", "Decoded pixel width × height", "`1920x1080`"]
+      ]
+    },
+    proTips: [
+      "Use lowercase `seo-kebab-case` formatting (`running-shoes-001.jpg`) before uploading images to WordPress, Shopify, or static sites so Google Images URLs stay readable and bug-free.",
+      "Need to shrink oversized photos AND rename them? Compress first via Image Compressor or resize first, then finalize clean sequences here."
+    ],
+    limitations: [
+      "Modern browsers run securely inside a folder sandbox, so batch renamed outputs pack into a clean downloadable `.zip` archive rather than silently overwriting files directly on your desktop disk."
+    ],
+    faqs: [
+      { q: "Does bulk renaming re-compress or degrade my original camera JPGs?", a: "No! Your raw image bytes pass untouched straight into the downloaded ZIP." },
+      { q: "Where does `{date}` pull dates from?", a: "For JPEGs it parses internal EXIF `DateTimeOriginal` camera timestamps first, falling back gracefully to file modification date for screenshots or PNGs." },
+      { q: "Can I strip spaces and weird symbols into Google-friendly URLs?", a: "Yes — pick `seo-kebab-case` and enter custom Find/Replace text before saving." },
+      { q: "How many photos can I rename together?", a: "Because no canvas decoding/re-encoding occurs for large ZIP writes, renaming 50–200 files stays snappy on modern laptops." },
+      { q: "What happens if two files collapse to the same name?", a: "A collision checker automatically appends `-2`, `-3`, etc. so no file silently overwrites another inside the ZIP." }
+    ]
+  },
+  "vectorize-image": {
+    slug: "vectorize-image",
+    introParagraphs: [
+      "Getting stuck with a jagged low-resolution `.png` or `.jpg` version of a company logo, handwritten signature, or stamp artwork when your printer or developer asks for a crisp scalable `.svg` vector usually means paying agencies or installing heavy desktop software.",
+      "The imgtool.in Image to SVG Vector Tracer walks raster luminance thresholds and quantized multi-color layers directly inside browser RAM, extracts closed boundary contours, simplifies jagged staircase steps via **Ramer-Douglas-Peucker** curve tolerance, and writes clean `<path d='M...Z' />` SVG artwork ready for Illustrator, Figma, Canva, Cricut, or web `<img />` tags.",
+      "Inspect crisp vector precision live using the interactive before/after slider before exporting `.svg` or copying raw vector markup."
+    ],
+    engineeringHeading: "Closed Polygon Edge Tracing & Ramer-Douglas-Peucker Simplification",
+    engineeringBody: [
+      "Cheap web 'SVG converters' frequently embed a literal Base64 PNG bitmap inside a wrapper `<svg>` element—which still pixelates badly when zoomed! Authentic vectorization requires tracing actual outline geometry.",
+      "Our vectorizer traces boundary pixel loops around continuous foreground regions cleanly, applies configurable Ramer-Douglas-Peucker epsilon smoothing to merge jagged pixel staircases into clean straight segments, and exports true Resolution-Independent SVG paths with `fill-rule='evenodd'` (preserving hollow counters cleanly inside letters like 'O', 'A', and 'e')."
+    ],
+    steps: [
+      { title: "Select Monochrome Ink or Multi-Color mode", detail: "Use Monochrome Ink Trace for logos, stamps & icons, or Multi-Color Vector for crisp flat illustrations." },
+      { title: "Drop a sharp PNG, JPG, or sketch", detail: "Initial trace generates right in browser memory with before/after slider inspection." },
+      { title: "Tune Threshold, Colors & Curve Smoothness", detail: "Slide Curve Smoothness up slightly (1.0–1.6) to convert choppy scan pixels into smooth geometric lines." },
+      { title: "Download .SVG or Copy Raw Code", detail: "Drop the `.svg` directly into Figma, Illustrator, WordPress, or our SVG-to-3D-STL converter." }
+    ],
+    specTable: {
+      caption: "Recommended Vectorizer Modes by Input Artwork",
+      headers: ["Source Artwork", "Recommended Mode", "Suggested Smoothing"],
+      rows: [
+        ["Black Logo / Brand Mark / Icon", "Monochrome Ink Trace (thresh ~145)", "0.8 – 1.4"],
+        ["Handwritten Ink Signature Scan", "Monochrome Ink Trace (thresh ~165)", "0.4 – 0.8 (keeps pen flair)"],
+        ["Flat Mascot / Sticker (2–6 shades)", "Multi-Color Vector (4–6 colors)", "0.8 – 1.2"],
+        ["Real Camera Portrait / Landscape", "Not suited for pure geometric vectors", "Stick to JPG/WebP raster compression"]
+      ]
+    },
+    proTips: [
+      "Does your scanned logo have uneven grey paper noise? Clean background contrast via Signature Cleaner or Bg Remover first, then vectorize the crisp result for razor-clean SVG paths!",
+      "Want to 3D-print your newly vectorized `.svg` logo as a keychain or raised coaster? Download the `.svg` and drop straight into SVG to 3D STL."
+    ],
+    limitations: [
+      "Designed cleanly for flat graphic artwork, logos, UI icons, diagrams, and crisp ink drawings. Soft continuous photographic skin gradients will look posterized as layered shapes rather than photorealistic."
+    ],
+    faqs: [
+      { q: "Does imgtool.in create real vector `<path>` XML or just embed a PNG inside an SVG?", a: "It generates genuine mathematical `<path d='M ... Z' />` vector geometry you can edit in Adobe Illustrator, Inkscape, or Figma and zoom cleanly to billboard size." },
+      { q: "Why do inside holes of letters like 'O' and 'R' stay cleanly hollow?", a: "We output `fill-rule='evenodd'` closed perimeter paths so inner counters carve transparently out of outer strokes." },
+      { q: "Can I convert a photo into a multi-color vector illustration?", a: "Switch to Multi-Color Vector mode and adjust Palette Colors between 2 and 8." },
+      { q: "How do I smooth out staircase pixelation from low-res icons?", a: "Increase the Curve Smoothness slider (`1.2` to `2.0`) and click Re-trace SVG." },
+      { q: "Can I copy raw SVG markup straight into React or HTML?", a: "Yes! Click Copy SVG Code to copy formatted inline XML immediately." }
+    ]
+  },
 };

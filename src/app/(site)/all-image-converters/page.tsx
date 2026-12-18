@@ -10,7 +10,7 @@ import { CATEGORY_META, getToolsByCategory, TOOLS_REGISTRY, type ToolCategory } 
 export const metadata: Metadata = {
   title: `All ${TOOLS_REGISTRY.length} Image, ID Photo, Converter & PDF Tools | imgtool.in`,
   description:
-    "Browse the complete directory of 49 private client-side image compressors, format converters, Indian exam photo tools, and PDF document editors on imgtool.in.",
+    `Browse the complete directory of ${TOOLS_REGISTRY.length} private client-side image compressors, format converters, Indian exam photo tools, and PDF document editors on imgtool.in.`,
   alternates: { canonical: `${SITE.url}/all-image-converters` },
 };
 

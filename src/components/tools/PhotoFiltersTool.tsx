@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Download, RotateCcw } from "lucide-react";
 import { canvasToBlob, downloadBlob, getExtensionForMime, loadImageFromFile, stripExtension } from "@/lib/canvasHelpers";
+import { BeforeAfterSlider } from "./BeforeAfterSlider";
 import { ToolDropzone } from "./ToolDropzone";
 
 interface FilterState {
@@ -38,16 +39,18 @@ const PRESETS: Array<{ name: string; values: FilterState }> = [
 
 export function PhotoFiltersTool() {
   const [imgEl, setImgEl] = useState<HTMLImageElement | null>(null);
+  const [srcUrl, setSrcUrl] = useState("");
+  const [afterUrl, setAfterUrl] = useState("");
   const [fileName, setFileName] = useState("filtered-photo");
   const [filters, setFilters] = useState<FilterState>(NEUTRAL);
   const [format, setFormat] = useState<"image/jpeg" | "image/png" | "image/webp">("image/jpeg");
-  const previewRef = useRef<HTMLCanvasElement>(null);
 
   const handleFiles = async (files: File[]) => {
     const f = files[0];
     if (!f) return;
     const loaded = await loadImageFromFile(f);
     setImgEl(loaded.img);
+    setSrcUrl(loaded.objectUrl);
     setFileName(stripExtension(f.name));
     setFilters(NEUTRAL);
   };
@@ -78,10 +81,12 @@ export function PhotoFiltersTool() {
   };
 
   useEffect(() => {
-    if (!imgEl || !previewRef.current) return;
-    const scale = Math.min(1, 700 / Math.max(imgEl.naturalWidth, imgEl.naturalHeight));
-    renderCanvas(previewRef.current, imgEl, scale);
-  });
+    if (!imgEl) return;
+    const off = document.createElement("canvas");
+    const scale = Math.min(1, 800 / Math.max(imgEl.naturalWidth, imgEl.naturalHeight));
+    renderCanvas(off, imgEl, scale);
+    setAfterUrl(off.toDataURL("image/png"));
+  }, [imgEl, filters, format]);
 
   const handleDownload = async () => {
     if (!imgEl) return;
@@ -111,8 +116,15 @@ export function PhotoFiltersTool() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
-            <div className="lg:col-span-2 checkerboard-bg rounded-2xl p-4 flex justify-center">
-              <canvas ref={previewRef} className="max-w-full max-h-[460px] rounded shadow-sm" />
+            <div className="lg:col-span-2">
+              {srcUrl && afterUrl ? (
+                <BeforeAfterSlider
+                  beforeUrl={srcUrl}
+                  afterUrl={afterUrl}
+                  beforeLabel="Original"
+                  afterLabel="Filtered Preview"
+                />
+              ) : null}
             </div>
 
             <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 p-4 space-y-3 text-xs">

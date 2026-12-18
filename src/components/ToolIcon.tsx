@@ -2,6 +2,7 @@ import {
   Box,
   CalendarPlus,
   Circle,
+  Clapperboard,
   Combine,
   CreditCard,
   Crop,
@@ -10,11 +11,14 @@ import {
   FileArchive,
   FileImage,
   FilePlus2,
+  FileSignature,
+  Film,
   Gauge,
   Globe,
   GraduationCap,
   IdCard,
   LayoutGrid,
+  Lock,
   Maximize2,
   Minimize2,
   Palette,
@@ -24,13 +28,18 @@ import {
   QrCode,
   Repeat,
   RotateCw,
+  ScanFace,
+  ScanLine,
   Scissors,
   ShieldCheck,
   SlidersHorizontal,
   Smartphone,
+  Smile,
   Sparkles,
+  Spline,
   Stamp,
   Table2,
+  Type,
   Unlock,
 } from "lucide-react";
 import type { ToolIconKey } from "@/lib/tools-registry";
@@ -103,6 +112,24 @@ export function ToolIcon({ name, className = "w-5 h-5" }: { name: ToolIconKey; c
       return <Palette className={className} />;
     case "box":
       return <Box className={className} />;
+    case "scan-face":
+      return <ScanFace className={className} />;
+    case "film":
+      return <Film className={className} />;
+    case "clapperboard":
+      return <Clapperboard className={className} />;
+    case "smile":
+      return <Smile className={className} />;
+    case "scan-line":
+      return <ScanLine className={className} />;
+    case "lock":
+      return <Lock className={className} />;
+    case "file-signature":
+      return <FileSignature className={className} />;
+    case "bezier":
+      return <Spline className={className} />;
+    case "type":
+      return <Type className={className} />;
     default:
       return <Sparkles className={className} />;
   }

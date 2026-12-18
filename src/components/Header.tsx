@@ -213,7 +213,7 @@ export function Header() {
               aria-label="Search tools and guides"
             >
               <Search className="w-4 h-4 text-slate-400" />
-              <span className="hidden sm:inline">Search 49 tools...</span>
+              <span className="hidden sm:inline">Search {TOOLS_REGISTRY.length} tools...</span>
               <kbd className="hidden md:inline-block px-1.5 py-0.5 text-[10px] font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded">
                 Ctrl K
               </kbd>
@@ -245,7 +245,7 @@ export function Header() {
           <div className="lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 max-h-[80vh] overflow-y-auto px-4 py-4 space-y-5">
             <div className="flex flex-wrap gap-2">
               <Link href="/all-image-converters" className="px-3 py-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 text-xs font-semibold">
-                All 49 Tools
+                All {TOOLS_REGISTRY.length} Tools
               </Link>
               <Link href="/blog" className="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold">
                 Guides & Blog

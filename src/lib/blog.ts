@@ -14,7 +14,7 @@ export function getBlogWordCount(article: BlogArticle): number {
   const textParts = [
     article.title,
     article.summary,
-    ...article.keyTakeaways,
+    ...(article.keyTakeaways || []),
     ...article.sections.flatMap((s) => [
       s.heading,
       ...s.paragraphs,

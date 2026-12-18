@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ShieldCheck, UploadCloud } from "lucide-react";
+import { consumePendingToolFiles } from "@/lib/quickFileHandoff";
 
 interface ToolDropzoneProps {
   accept?: string;
@@ -22,6 +23,15 @@ export function ToolDropzone({
 }: ToolDropzoneProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
+
+  useEffect(() => {
+    const handed = consumePendingToolFiles();
+    if (handed.length > 0) {
+      onFiles(multiple ? handed : [handed[0]]);
+    }
+    // Run once when tool workstation mounts after homepage Quick Drop handoff
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleSelected = (list: FileList | null) => {
     if (!list || list.length === 0) return;

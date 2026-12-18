@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Archive, CheckCircle2, Download, Loader2, RotateCcw, Trash2 } from "lucide-react";
+import { Archive, CheckCircle2, Download, Eye, Loader2, RotateCcw, Trash2 } from "lucide-react";
 import {
   canvasToBlob,
   compressCanvasToTargetKb,
@@ -13,6 +13,7 @@ import {
   loadImageFromFile,
   stripExtension,
 } from "@/lib/canvasHelpers";
+import { BeforeAfterSlider } from "./BeforeAfterSlider";
 import { ToolDropzone } from "./ToolDropzone";
 
 interface CompressedEntry {
@@ -38,7 +39,8 @@ export function ImageCompressorTool({ initialTargetKb }: { initialTargetKb?: num
   const [quality, setQuality] = useState(82);
   const [targetKb, setTargetKb] = useState(initialTargetKb ? Math.max(10, initialTargetKb - 2) : 50);
   const [allowDownscale, setAllowDownscale] = useState(true);
-  const [format, setFormat] = useState<"image/jpeg" | "image/webp" | "image/png">("image/jpeg");
+  const [format, setFormat] = useState<"image/jpeg" | "image/webp" | "image/png" | "image/avif">("image/jpeg");
+  const [inspectId, setInspectId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
   const handleFiles = async (files: File[]) => {
@@ -90,7 +92,7 @@ export function ImageCompressorTool({ initialTargetKb }: { initialTargetKb?: num
         let outW = width;
         let outH = height;
 
-        if (mode === "targetKb") {
+        if (mode === "targetKb" && format !== "image/avif") {
           const res = await compressCanvasToTargetKb(canvas, format, targetKb, allowDownscale, "#ffffff");
           outBlob = res.blob;
           outW = res.width;
@@ -121,10 +123,13 @@ export function ImageCompressorTool({ initialTargetKb }: { initialTargetKb?: num
       }
     }
     setItems(updated);
+    const firstDone = updated.find((u) => u.status === "done");
+    if (firstDone) setInspectId(firstDone.id);
     setBusy(false);
   };
 
   const doneItems = items.filter((i) => i.status === "done" && i.outBlob && i.outName);
+  const inspected = items.find((i) => i.id === inspectId && i.status === "done" && i.outUrl);
   const totalOrig = items.reduce((s, i) => s + i.originalSize, 0);
   const totalOut = doneItems.reduce((s, i) => s + (i.outSize || 0), 0);
 
@@ -132,8 +137,8 @@ export function ImageCompressorTool({ initialTargetKb }: { initialTargetKb?: num
     <div className="space-y-6">
       <ToolDropzone
         multiple
-        label="Drop images to compress (JPG, PNG, WebP, HEIC)"
-        hint="Batch compression runs 100% locally in browser memory"
+        label="Drop images to compress (JPG, PNG, WebP, AVIF, HEIC)"
+        hint="Includes draggable Before / After quality slider & exact KB solver"
         onFiles={handleFiles}
       />
 
@@ -172,8 +177,9 @@ export function ImageCompressorTool({ initialTargetKb }: { initialTargetKb?: num
               onChange={(e) => setFormat(e.target.value as typeof format)}
               className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-1.5 text-xs sm:text-sm font-medium"
             >
-              <option value="image/jpeg">JPG (Smallest Photos & Portals)</option>
+              <option value="image/jpeg">JPG (Smallest Photos &amp; Portals)</option>
               <option value="image/webp">WebP (Best for Websites)</option>
+              <option value="image/avif">AVIF (Next-Gen Web)</option>
               <option value="image/png">PNG (Lossless RGBA)</option>
             </select>
           </div>
@@ -291,7 +297,10 @@ export function ImageCompressorTool({ initialTargetKb }: { initialTargetKb?: num
           {items.length > 0 && (
             <button
               type="button"
-              onClick={() => setItems([])}
+              onClick={() => {
+                setItems([]);
+                setInspectId(null);
+              }}
               className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
             >
               <RotateCcw className="w-3.5 h-3.5" /> Clear All
@@ -300,7 +309,24 @@ export function ImageCompressorTool({ initialTargetKb }: { initialTargetKb?: num
         </div>
       </div>
 
-      {/* Summary Banner */}
+      {/* Interactive Split-Screen Before/After Inspector */}
+      {inspected && inspected.outUrl && (
+        <div className="space-y-2">
+          <div className="flex items-center justify-between text-xs font-semibold">
+            <span>Visual Quality Check: {inspected.file.name}</span>
+            <span className="text-emerald-600 dark:text-emerald-400">
+              {formatBytes(inspected.originalSize)} → {formatBytes(inspected.outSize || 0)}
+            </span>
+          </div>
+          <BeforeAfterSlider
+            beforeUrl={inspected.previewUrl}
+            afterUrl={inspected.outUrl}
+            beforeLabel={`Original (${formatBytes(inspected.originalSize)})`}
+            afterLabel={`Compressed (${formatBytes(inspected.outSize || 0)})`}
+          />
+        </div>
+      )}
+
       {doneItems.length > 0 && totalOrig > 0 && (
         <div className="rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/80 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-sm">
           <div className="flex items-center gap-2 font-semibold text-emerald-800 dark:text-emerald-300">
@@ -316,7 +342,6 @@ export function ImageCompressorTool({ initialTargetKb }: { initialTargetKb?: num
         </div>
       )}
 
-      {/* Results List */}
       {items.length > 0 && (
         <div className="space-y-3">
           {items.map((item) => {
@@ -357,6 +382,19 @@ export function ImageCompressorTool({ initialTargetKb }: { initialTargetKb?: num
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
+                  {item.status === "done" && item.outUrl && (
+                    <button
+                      type="button"
+                      onClick={() => setInspectId(item.id)}
+                      className={`inline-flex items-center gap-1 px-3 py-2 rounded-xl border text-xs font-semibold ${
+                        inspectId === item.id
+                          ? "border-blue-600 bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300"
+                          : "border-slate-300 dark:border-slate-700"
+                      }`}
+                    >
+                      <Eye className="w-3.5 h-3.5" /> Compare
+                    </button>
+                  )}
                   {item.status === "done" && item.outBlob && item.outName && (
                     <button
                       type="button"

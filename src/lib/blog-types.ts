@@ -3,9 +3,16 @@ export interface BlogSectionTable {
   rows: string[][];
 }
 
+export interface BlogSectionImage {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
 export interface BlogSection {
   heading: string;
   paragraphs: string[];
+  image?: BlogSectionImage;
   bullets?: string[];
   table?: BlogSectionTable;
   callout?: {
@@ -25,8 +32,10 @@ export interface BlogArticle {
   readingMinutes: number;
   author: string;
   authorRole: string;
+  coverImage: string;
+  coverAlt: string;
   summary: string;
-  keyTakeaways: string[];
+  keyTakeaways?: string[];
   sections: BlogSection[];
   relatedToolSlugs: string[];
 }

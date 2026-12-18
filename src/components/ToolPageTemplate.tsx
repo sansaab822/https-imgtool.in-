@@ -13,7 +13,7 @@ import {
 import { BLOG_BY_SLUG } from "@/lib/blog";
 import { SITE } from "@/lib/site";
 import { getToolGuide } from "@/lib/tool-guides";
-import { CATEGORY_META, TOOL_BY_SLUG, type ToolDefinition } from "@/lib/tools-registry";
+import { CATEGORY_META, TOOL_BY_SLUG, TOOLS_REGISTRY, type ToolDefinition } from "@/lib/tools-registry";
 import { Breadcrumbs } from "./Breadcrumbs";
 import { JsonLd } from "./JsonLd";
 import { ToolIcon } from "./ToolIcon";
@@ -110,10 +110,25 @@ export function ToolPageTemplate({ tool }: { tool: ToolDefinition }) {
       {/* Rich Editorial Guide & Reference Documentation */}
       <article className="space-y-12">
         {/* Overview */}
-        <section className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-6 sm:p-8 space-y-4">
+        <section className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-6 sm:p-8 space-y-5">
           <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
             Why Use {tool.name} on imgtool.in?
           </h2>
+          {tool.previewImage && (
+            <figure className="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+              <img
+                src={tool.previewImage}
+                alt={tool.previewCaption || `${tool.name} visual workflow example`}
+                loading="lazy"
+                className="w-full max-h-[420px] object-contain mx-auto"
+              />
+              {tool.previewCaption && (
+                <figcaption className="px-4 py-2.5 text-xs text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800 text-center">
+                  {tool.previewCaption}
+                </figcaption>
+              )}
+            </figure>
+          )}
           {guide.introParagraphs.map((p, idx) => (
             <p key={idx} className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
               {p}
@@ -247,7 +262,7 @@ export function ToolPageTemplate({ tool }: { tool: ToolDefinition }) {
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">Related Tools</h2>
               <Link href="/all-image-converters" className="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1">
-                Explore All 49 Tools <ArrowRight className="w-3.5 h-3.5" />
+                Explore All {TOOLS_REGISTRY.length} Tools <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

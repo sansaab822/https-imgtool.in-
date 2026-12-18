@@ -1,29 +1,32 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Download, RotateCcw } from "lucide-react";
 import { canvasToBlob, compressCanvasToTargetKb, downloadBlob, loadImageFromFile, stripExtension } from "@/lib/canvasHelpers";
+import { BeforeAfterSlider } from "./BeforeAfterSlider";
 import { ToolDropzone } from "./ToolDropzone";
 
 export function SignatureCleanerTool() {
   const [imgEl, setImgEl] = useState<HTMLImageElement | null>(null);
+  const [srcUrl, setSrcUrl] = useState("");
+  const [afterUrl, setAfterUrl] = useState("");
   const [fileName, setFileName] = useState("signature");
   const [cutoff, setCutoff] = useState(185);
   const [inkMode, setInkMode] = useState<"black" | "blue" | "original">("black");
   const [autoTrim, setAutoTrim] = useState(true);
   const [outMode, setOutMode] = useState<"transparent-png" | "white-jpg">("transparent-png");
   const [targetKb, setTargetKb] = useState(18);
-  const previewRef = useRef<HTMLCanvasElement>(null);
 
   const handleFiles = async (files: File[]) => {
     const f = files[0];
     if (!f) return;
     const loaded = await loadImageFromFile(f);
     setImgEl(loaded.img);
+    setSrcUrl(loaded.objectUrl);
     setFileName(stripExtension(f.name));
   };
 
-  const buildCleanedCanvas = (): HTMLCanvasElement => {
+  const buildCleanedCanvas = (skipTrimForCompare = false): HTMLCanvasElement => {
     if (!imgEl) return document.createElement("canvas");
     const w = imgEl.naturalWidth;
     const h = imgEl.naturalHeight;
@@ -65,7 +68,7 @@ export function SignatureCleanerTool() {
     ctx.putImageData(imgData, 0, 0);
 
     let resultCanvas = c;
-    if (autoTrim && maxX > minX && maxY > minY) {
+    if (!skipTrimForCompare && autoTrim && maxX > minX && maxY > minY) {
       const pad = 16;
       const sx = Math.max(0, minX - pad);
       const sy = Math.max(0, minY - pad);
@@ -93,16 +96,13 @@ export function SignatureCleanerTool() {
   };
 
   useEffect(() => {
-    if (!imgEl || !previewRef.current) return;
-    const c = buildCleanedCanvas();
-    const pv = previewRef.current;
-    pv.width = c.width;
-    pv.height = c.height;
-    pv.getContext("2d")!.drawImage(c, 0, 0);
-  });
+    if (!imgEl) return;
+    const c = buildCleanedCanvas(true);
+    setAfterUrl(c.toDataURL("image/png"));
+  }, [imgEl, cutoff, inkMode, outMode]);
 
   const handleDownload = async () => {
-    const c = buildCleanedCanvas();
+    const c = buildCleanedCanvas(false);
     if (outMode === "transparent-png") {
       const blob = await canvasToBlob(c, "image/png", 1);
       downloadBlob(blob, `${fileName}-transparent.png`);
@@ -118,8 +118,16 @@ export function SignatureCleanerTool() {
         <ToolDropzone label="Drop a smartphone photo of your signature on white paper" onFiles={handleFiles} />
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-          <div className="lg:col-span-2 checkerboard-bg rounded-2xl p-6 flex justify-center">
-            <canvas ref={previewRef} className="max-w-full max-h-[340px] rounded shadow-sm" />
+          <div className="lg:col-span-2">
+            {srcUrl && afterUrl ? (
+              <BeforeAfterSlider
+                beforeUrl={srcUrl}
+                afterUrl={afterUrl}
+                beforeLabel="Original Paper Photo"
+                afterLabel="Cleaned Ink"
+                checkerboard={outMode === "transparent-png"}
+              />
+            ) : null}
           </div>
 
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 p-4 space-y-4 text-xs">

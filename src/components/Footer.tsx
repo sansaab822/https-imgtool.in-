@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Mail, ShieldCheck } from "lucide-react";
 import { SITE } from "@/lib/site";
+import { TOOLS_REGISTRY } from "@/lib/tools-registry";
 
 export function Footer() {
   return (
@@ -47,7 +48,9 @@ export function Footer() {
               <li><Link href="/crop-image" className="hover:text-white transition-colors">Visual Crop Image</Link></li>
               <li><Link href="/circle-crop-image" className="hover:text-white transition-colors">Circle & Rounded Crop</Link></li>
               <li><Link href="/blur-face" className="hover:text-white transition-colors">Blur & Redact Faces</Link></li>
-              <li><Link href="/bg-remover" className="hover:text-white transition-colors">Background Remover</Link></li>
+              <li><Link href="/bg-remover" className="hover:text-white transition-colors">AI Background Remover</Link></li>
+              <li><Link href="/vectorize-image" className="hover:text-white transition-colors">Vectorize Image to SVG</Link></li>
+              <li><Link href="/face-extractor" className="hover:text-white transition-colors">Face Portrait Extractor</Link></li>
               <li><Link href="/batch-watermark-images" className="hover:text-white transition-colors">Batch Watermark</Link></li>
             </ul>
           </div>
@@ -72,7 +75,9 @@ export function Footer() {
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wider text-white mb-4">Guides & Trust</h3>
             <ul className="space-y-2.5 text-xs sm:text-sm text-slate-400">
-              <li><Link href="/all-image-converters" className="hover:text-white transition-colors">All 49 Tools & Converters</Link></li>
+              <li><Link href="/all-image-converters" className="hover:text-white transition-colors">All {TOOLS_REGISTRY.length} Tools &amp; Converters</Link></li>
+              <li><Link href="/protect-image" className="hover:text-white transition-colors">AES-256 Photo Locker</Link></li>
+              <li><Link href="/qr-code-reader" className="hover:text-white transition-colors">QR Code Scanner</Link></li>
               <li><Link href="/heic-to-jpg" className="hover:text-white transition-colors">HEIC to JPG Converter</Link></li>
               <li><Link href="/image-metadata-viewer" className="hover:text-white transition-colors">EXIF & GPS Privacy Check</Link></li>
               <li><Link href="/blog" className="hover:text-white transition-colors">Editorial Blog (18 Guides)</Link></li>
