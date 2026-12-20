@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import { Download, Loader2, RotateCcw, Sparkles, Wand2 } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Download, Eraser, Eye, Loader2, Paintbrush, RotateCcw, Sparkles, Wand2 } from "lucide-react";
 import { canvasToBlob, downloadBlob, loadImageFromFile, stripExtension } from "@/lib/canvasHelpers";
 import { BeforeAfterSlider } from "./BeforeAfterSlider";
 import { ToolDropzone } from "./ToolDropzone";
@@ -9,22 +9,48 @@ import { ToolDropzone } from "./ToolDropzone";
 const SOLID_SWATCHES = [
   { id: "transparent", label: "Transparent" },
   { id: "#ffffff", label: "White" },
-  { id: "#0f172a", label: "Charcoal" },
+  { id: "#171614", label: "Charcoal" },
   { id: "#dbeafe", label: "Passport Blue" },
-  { id: "#3b82f6", label: "Royal Blue" },
+  { id: "#0f6b56", label: "Studio Pine" },
   { id: "#ef4444", label: "Studio Red" },
-  { id: "#10b981", label: "Emerald" },
   { id: "#f59e0b", label: "Amber" },
-  { id: "#8b5cf6", label: "Violet" },
+  { id: "#f3f0ea", label: "Warm Paper" },
 ];
 
 const GRADIENT_SWATCHES = [
-  { id: "grad-sunset", label: "Sunset", c1: "#ff6b6b", c2: "#ffd93d" },
-  { id: "grad-ocean", label: "Ocean", c1: "#2563eb", c2: "#06b6d4" },
-  { id: "grad-forest", label: "Forest", c1: "#059669", c2: "#84cc16" },
-  { id: "grad-purple", label: "Violet", c1: "#7c3aed", c2: "#ec4899" },
-  { id: "grad-midnight", label: "Midnight", c1: "#0f172a", c2: "#334155" },
+  { id: "grad-stone", label: "Stone", c1: "#e7e5e4", c2: "#fafaf9" },
+  { id: "grad-pine", label: "Forest", c1: "#0f6b56", c2: "#6ee7b7" },
+  { id: "grad-ocean", label: "Ocean", c1: "#1d4ed8", c2: "#38bdf8" },
+  { id: "grad-sunset", label: "Warm", c1: "#ea580c", c2: "#fde047" },
+  { id: "grad-night", label: "Night", c1: "#171614", c2: "#44403c" },
 ];
+
+function trimTransparentBounds(src: HTMLCanvasElement, pad = 10): HTMLCanvasElement {
+  const w = src.width;
+  const h = src.height;
+  const data = src.getContext("2d")!.getImageData(0, 0, w, h).data;
+  let minX = w, minY = h, maxX = 0, maxY = 0;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      if (data[(y * w + x) * 4 + 3] > 20) {
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+    }
+  }
+  if (maxX <= minX || maxY <= minY) return src;
+  const sx = Math.max(0, minX - pad);
+  const sy = Math.max(0, minY - pad);
+  const sw = Math.min(w - sx, maxX - minX + pad * 2);
+  const sh = Math.min(h - sy, maxY - minY + pad * 2);
+  const out = document.createElement("canvas");
+  out.width = sw;
+  out.height = sh;
+  out.getContext("2d")!.drawImage(src, sx, sy, sw, sh, 0, 0, sw, sh);
+  return out;
+}
 
 export function BgRemoverTool() {
   const [sourceFile, setSourceFile] = useState<File | null>(null);
@@ -36,15 +62,22 @@ export function BgRemoverTool() {
   const [statusText, setStatusText] = useState("");
   const [progress, setProgress] = useState(0);
 
-  // Chroma studio options (for white-bg / logo quick mode)
   const [chromaMode, setChromaMode] = useState<"flood" | "global">("flood");
   const [tolerance, setTolerance] = useState(32);
 
-  // Backdrop & Export options
   const [bgValue, setBgValue] = useState("transparent");
-  const [customHex, setCustomHex] = useState("#6366f1");
+  const [customHex, setCustomHex] = useState("#0f6b56");
   const [feather, setFeather] = useState(0);
+  const [autoTrimSubject, setAutoTrimSubject] = useState(false);
   const [format, setFormat] = useState<"image/png" | "image/webp" | "image/jpeg">("image/png");
+
+  // Interactive Erase / Restore brush state
+  const [viewMode, setViewMode] = useState<"compare" | "erase" | "restore">("compare");
+  const [brushSize, setBrushSize] = useState(28);
+  const brushCanvasRef = useRef<HTMLCanvasElement>(null);
+  const origImgRef = useRef<HTMLImageElement | null>(null);
+  const cutoutCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const paintingRef = useRef(false);
 
   const runChromaCutout = useCallback(
     async (file: File): Promise<Blob> => {
@@ -103,15 +136,30 @@ export function BgRemoverTool() {
     [chromaMode, tolerance]
   );
 
+  const hydrateCutoutCanvas = useCallback(async (blob: Blob) => {
+    const url = URL.createObjectURL(blob);
+    const img = await new Promise<HTMLImageElement>((res) => {
+      const i = new Image();
+      i.onload = () => res(i);
+      i.src = url;
+    });
+    const c = document.createElement("canvas");
+    c.width = img.naturalWidth;
+    c.height = img.naturalHeight;
+    c.getContext("2d")!.drawImage(img, 0, 0);
+    URL.revokeObjectURL(url);
+    cutoutCanvasRef.current = c;
+  }, []);
+
   const runRemoval = useCallback(
     async (file: File, activeEngine: "ai" | "chroma") => {
       setBusy(true);
       setCutoutBlob(null);
-      setProgress(12);
+      setProgress(15);
       setStatusText(
         activeEngine === "ai"
-          ? "Loading client-side AI neural segmentation model..."
-          : "Removing uniform backdrop via flood-fill..."
+          ? "Loading client-side segmentation model..."
+          : "Removing uniform background via flood-fill..."
       );
 
       const timer =
@@ -132,12 +180,13 @@ export function BgRemoverTool() {
               output: { format: "image/png", quality: 0.92 },
             });
           } catch {
-            setStatusText("Neural runtime unavailable — applying smart canvas edge cutout...");
+            setStatusText("Neural runtime unavailable — applying fast edge-flood fallback...");
             result = await runChromaCutout(file);
           }
         } else {
           result = await runChromaCutout(file);
         }
+        await hydrateCutoutCanvas(result);
         setProgress(100);
         setCutoutBlob(result);
         setStatusText("Cutout ready!");
@@ -146,20 +195,18 @@ export function BgRemoverTool() {
         setBusy(false);
       }
     },
-    [runChromaCutout]
+    [hydrateCutoutCanvas, runChromaCutout]
   );
 
   const composeDisplay = useCallback(
-    async (blob: Blob) => {
-      const url = URL.createObjectURL(blob);
-      const img = await new Promise<HTMLImageElement>((res) => {
-        const i = new Image();
-        i.onload = () => res(i);
-        i.src = url;
-      });
+    async (skipTrim = false) => {
+      const src = cutoutCanvasRef.current;
+      if (!src) return null;
+
+      const working = !skipTrim && autoTrimSubject ? trimTransparentBounds(src, 12) : src;
       const c = document.createElement("canvas");
-      c.width = img.naturalWidth;
-      c.height = img.naturalHeight;
+      c.width = working.width;
+      c.height = working.height;
       const ctx = c.getContext("2d")!;
 
       if (bgValue !== "transparent") {
@@ -180,11 +227,11 @@ export function BgRemoverTool() {
 
       if (feather > 0) {
         const tmp = document.createElement("canvas");
-        tmp.width = c.width;
-        tmp.height = c.height;
+        tmp.width = working.width;
+        tmp.height = working.height;
         const tctx = tmp.getContext("2d")!;
-        tctx.drawImage(img, 0, 0);
-        const id = tctx.getImageData(0, 0, c.width, c.height);
+        tctx.drawImage(working, 0, 0);
+        const id = tctx.getImageData(0, 0, tmp.width, tmp.height);
         const d = id.data;
         for (let i = 3; i < d.length; i += 4) {
           if (d[i] > 0 && d[i] < 255) d[i] = Math.max(0, d[i] - feather * 5);
@@ -192,37 +239,75 @@ export function BgRemoverTool() {
         tctx.putImageData(id, 0, 0);
         ctx.drawImage(tmp, 0, 0);
       } else {
-        ctx.drawImage(img, 0, 0);
+        ctx.drawImage(working, 0, 0);
       }
-      URL.revokeObjectURL(url);
 
       const finalBlob = await canvasToBlob(c, format, 0.94);
       setDisplayUrl(URL.createObjectURL(finalBlob));
       return finalBlob;
     },
-    [bgValue, customHex, feather, format]
+    [autoTrimSubject, bgValue, customHex, feather, format]
   );
 
   useEffect(() => {
     if (cutoutBlob && !busy) {
-      composeDisplay(cutoutBlob);
+      composeDisplay(true);
+      if (brushCanvasRef.current && cutoutCanvasRef.current) {
+        const b = brushCanvasRef.current;
+        b.width = cutoutCanvasRef.current.width;
+        b.height = cutoutCanvasRef.current.height;
+        b.getContext("2d")!.drawImage(cutoutCanvasRef.current, 0, 0);
+      }
     }
-  }, [cutoutBlob, bgValue, customHex, feather, format, busy, composeDisplay]);
+  }, [cutoutBlob, bgValue, customHex, feather, format, busy, viewMode, composeDisplay]);
+
+  const paintBrushAt = (clientX: number, clientY: number) => {
+    const viewCv = brushCanvasRef.current;
+    const dataCv = cutoutCanvasRef.current;
+    if (!viewCv || !dataCv) return;
+    const rect = viewCv.getBoundingClientRect();
+    const x = ((clientX - rect.left) / rect.width) * dataCv.width;
+    const y = ((clientY - rect.top) / rect.height) * dataCv.height;
+
+    const dctx = dataCv.getContext("2d")!;
+    if (viewMode === "erase") {
+      dctx.save();
+      dctx.globalCompositeOperation = "destination-out";
+      dctx.beginPath();
+      dctx.arc(x, y, brushSize, 0, Math.PI * 2);
+      dctx.fill();
+      dctx.restore();
+    } else if (viewMode === "restore" && origImgRef.current) {
+      dctx.save();
+      dctx.beginPath();
+      dctx.arc(x, y, brushSize, 0, Math.PI * 2);
+      dctx.clip();
+      dctx.drawImage(origImgRef.current, 0, 0, dataCv.width, dataCv.height);
+      dctx.restore();
+    }
+
+    const vctx = viewCv.getContext("2d")!;
+    vctx.clearRect(0, 0, viewCv.width, viewCv.height);
+    vctx.drawImage(dataCv, 0, 0);
+  };
 
   const handleFiles = async (files: File[]) => {
     const f = files[0];
     if (!f) return;
     setSourceFile(f);
     const loaded = await loadImageFromFile(f);
+    origImgRef.current = loaded.img;
     setOrigUrl(loaded.objectUrl);
     setDisplayUrl("");
     setBgValue("transparent");
+    setViewMode("compare");
     await runRemoval(f, engine);
   };
 
   const handleDownload = async () => {
-    if (!cutoutBlob || !sourceFile) return;
-    const finalBlob = await composeDisplay(cutoutBlob);
+    if (!cutoutCanvasRef.current || !sourceFile) return;
+    const finalBlob = await composeDisplay(false);
+    if (!finalBlob) return;
     const ext = format === "image/png" ? "png" : format === "image/webp" ? "webp" : "jpg";
     downloadBlob(finalBlob, `${stripExtension(sourceFile.name)}-no-bg.${ext}`);
   };
@@ -236,13 +321,13 @@ export function BgRemoverTool() {
             setEngine("ai");
             if (sourceFile) runRemoval(sourceFile, "ai");
           }}
-          className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-colors ${
+          className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors ${
             engine === "ai"
-              ? "bg-blue-600 text-white border-blue-600"
-              : "bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800"
+              ? "bg-[#171614] dark:bg-[#f5f3ef] text-white dark:text-[#121110] border-[#171614]"
+              : "bg-[#faf9f7] dark:bg-[#161513] border-[#e5e0d7] dark:border-[#2f2c27]"
           }`}
         >
-          <Sparkles className="w-4 h-4" /> AI Neural Cutout (Portraits &amp; Objects)
+          <Sparkles className="w-4 h-4" /> AI Neural Cutout (Portraits &amp; Products)
         </button>
         <button
           type="button"
@@ -250,67 +335,136 @@ export function BgRemoverTool() {
             setEngine("chroma");
             if (sourceFile) runRemoval(sourceFile, "chroma");
           }}
-          className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-colors ${
+          className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors ${
             engine === "chroma"
-              ? "bg-blue-600 text-white border-blue-600"
-              : "bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800"
+              ? "bg-[#171614] dark:bg-[#f5f3ef] text-white dark:text-[#121110] border-[#171614]"
+              : "bg-[#faf9f7] dark:bg-[#161513] border-[#e5e0d7] dark:border-[#2f2c27]"
           }`}
         >
-          <Wand2 className="w-4 h-4" /> Instant White/Solid BG Stripper (Logos)
+          <Wand2 className="w-4 h-4" /> Instant Solid BG Stripper (Logos)
         </button>
       </div>
 
       {!sourceFile ? (
-        <ToolDropzone label="Drop a portrait, product photo, or logo to remove its background" onFiles={handleFiles} />
+        <ToolDropzone
+          label="Drop a portrait, product photo, or logo to remove its background"
+          hint="Includes manual Erase / Restore touch-up brush + tight subject auto-crop"
+          onFiles={handleFiles}
+        />
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-          <div className="lg:col-span-2 space-y-3">
-            {busy ? (
-              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-12 text-center space-y-4">
-                <Loader2 className="w-10 h-10 animate-spin text-blue-600 mx-auto" />
-                <p className="text-sm font-bold text-slate-800 dark:text-slate-100">{statusText}</p>
-                <div className="max-w-sm mx-auto h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-                  <div className="h-full bg-blue-600 transition-all duration-500" style={{ width: `${progress}%` }} />
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div className="lg:col-span-8 space-y-3">
+            {!busy && cutoutBlob && (
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="inline-flex rounded-lg border border-[#e5e0d7] dark:border-[#2f2c27] bg-[#faf9f7] dark:bg-[#161513] p-1 text-xs font-semibold">
+                  <button
+                    type="button"
+                    onClick={() => setViewMode("compare")}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-md ${
+                      viewMode === "compare" ? "bg-[#171614] text-white" : "text-[#57534e]"
+                    }`}
+                  >
+                    <Eye className="w-3.5 h-3.5" /> Compare
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setViewMode("erase")}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-md ${
+                      viewMode === "erase" ? "bg-[#0f6b56] text-white" : "text-[#57534e]"
+                    }`}
+                  >
+                    <Eraser className="w-3.5 h-3.5" /> Erase Brush
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setViewMode("restore")}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-md ${
+                      viewMode === "restore" ? "bg-[#0f6b56] text-white" : "text-[#57534e]"
+                    }`}
+                  >
+                    <Paintbrush className="w-3.5 h-3.5" /> Restore Brush
+                  </button>
                 </div>
-                <p className="text-xs text-slate-500">Runs inside browser WebAssembly — zero images leave your device.</p>
+
+                {viewMode !== "compare" && (
+                  <label className="text-xs font-medium text-[#57534e] flex items-center gap-2">
+                    Brush: {brushSize}px
+                    <input
+                      type="range"
+                      min={6}
+                      max={80}
+                      value={brushSize}
+                      onChange={(e) => setBrushSize(Number(e.target.value))}
+                      className="w-24 accent-[#0f6b56]"
+                    />
+                  </label>
+                )}
+              </div>
+            )}
+
+            {busy ? (
+              <div className="rounded-2xl border border-[#e5e0d7] dark:border-[#2f2c27] bg-[#faf9f7] dark:bg-[#161513] p-12 text-center space-y-4">
+                <Loader2 className="w-9 h-9 animate-spin text-[#0f6b56] mx-auto" />
+                <p className="text-sm font-semibold">{statusText}</p>
+                <div className="max-w-sm mx-auto h-2 rounded-full bg-[#e5e0d7] dark:bg-[#2f2c27] overflow-hidden">
+                  <div className="h-full bg-[#0f6b56] transition-all duration-500" style={{ width: `${progress}%` }} />
+                </div>
+                <p className="text-xs text-[#6f6960]">Runs inside browser WebAssembly — your photo never leaves your device.</p>
+              </div>
+            ) : viewMode !== "compare" ? (
+              <div className="checkerboard-bg rounded-2xl border border-[#e5e0d7] dark:border-[#2f2c27] p-4 flex justify-center">
+                <canvas
+                  ref={brushCanvasRef}
+                  onPointerDown={(e) => {
+                    paintingRef.current = true;
+                    paintBrushAt(e.clientX, e.clientY);
+                  }}
+                  onPointerMove={(e) => {
+                    if (paintingRef.current) paintBrushAt(e.clientX, e.clientY);
+                  }}
+                  onPointerUp={() => {
+                    paintingRef.current = false;
+                  }}
+                  onPointerLeave={() => {
+                    paintingRef.current = false;
+                  }}
+                  className="max-w-full max-h-[480px] cursor-crosshair rounded touch-none"
+                />
               </div>
             ) : displayUrl && origUrl ? (
-              <div className="space-y-2">
-                <BeforeAfterSlider
-                  beforeUrl={origUrl}
-                  afterUrl={displayUrl}
-                  beforeLabel="Original"
-                  afterLabel="Cutout"
-                  checkerboard={bgValue === "transparent"}
-                />
-                <p className="text-xs text-slate-500 text-center">Drag the center handle left or right to compare edges.</p>
-              </div>
+              <BeforeAfterSlider
+                beforeUrl={origUrl}
+                afterUrl={displayUrl}
+                beforeLabel="Original"
+                afterLabel="Cutout"
+                checkerboard={bgValue === "transparent"}
+              />
             ) : null}
           </div>
 
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 p-4 space-y-4 text-xs">
+          <div className="lg:col-span-4 rounded-xl border border-[#e5e0d7] dark:border-[#2f2c27] bg-[#faf9f7] dark:bg-[#161513] p-5 space-y-4 text-xs">
             {engine === "chroma" && (
-              <div className="space-y-3 pb-3 border-b border-slate-200 dark:border-slate-800">
+              <div className="space-y-3 pb-3 border-b border-[#e5e0d7] dark:border-[#2f2c27]">
                 <div className="flex gap-2">
-                  <button type="button" onClick={() => setChromaMode("flood")} className={`flex-1 py-1.5 rounded-lg font-semibold ${chromaMode === "flood" ? "bg-blue-600 text-white" : "bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700"}`}>
+                  <button type="button" onClick={() => setChromaMode("flood")} className={`flex-1 py-1.5 rounded-lg font-semibold ${chromaMode === "flood" ? "bg-[#0f6b56] text-white" : "bg-white dark:bg-[#1b1a18] border border-[#d8d3ca]"}`}>
                     Edge Flood
                   </button>
-                  <button type="button" onClick={() => setChromaMode("global")} className={`flex-1 py-1.5 rounded-lg font-semibold ${chromaMode === "global" ? "bg-blue-600 text-white" : "bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700"}`}>
+                  <button type="button" onClick={() => setChromaMode("global")} className={`flex-1 py-1.5 rounded-lg font-semibold ${chromaMode === "global" ? "bg-[#0f6b56] text-white" : "bg-white dark:bg-[#1b1a18] border border-[#d8d3ca]"}`}>
                     Global Color
                   </button>
                 </div>
                 <label className="block font-semibold">
                   Tolerance: {tolerance}
-                  <input type="range" min={8} max={85} value={tolerance} onChange={(e) => setTolerance(Number(e.target.value))} className="w-full accent-blue-600 mt-1" />
+                  <input type="range" min={8} max={85} value={tolerance} onChange={(e) => setTolerance(Number(e.target.value))} className="w-full accent-[#0f6b56] mt-1" />
                 </label>
-                <button type="button" onClick={() => runRemoval(sourceFile, "chroma")} className="w-full py-1.5 rounded-lg bg-slate-800 text-white font-semibold">
-                  Re-Run Chroma Cutout
+                <button type="button" onClick={() => runRemoval(sourceFile, "chroma")} className="w-full py-1.5 rounded-lg bg-[#171614] text-white font-semibold">
+                  Re-Run Stripper
                 </button>
               </div>
             )}
 
             <div>
-              <p className="font-bold mb-2">Solid Backdrops</p>
+              <p className="font-semibold mb-2">Solid Backdrops</p>
               <div className="flex flex-wrap gap-2">
                 {SOLID_SWATCHES.map((s) => (
                   <button
@@ -318,8 +472,8 @@ export function BgRemoverTool() {
                     type="button"
                     title={s.label}
                     onClick={() => setBgValue(s.id)}
-                    className={`w-7 h-7 rounded-lg border-2 transition-transform ${
-                      bgValue === s.id ? "border-blue-600 scale-110" : "border-slate-300 dark:border-slate-700"
+                    className={`w-7 h-7 rounded-lg border-2 ${
+                      bgValue === s.id ? "border-[#0f6b56] scale-110" : "border-[#d8d3ca]"
                     } ${s.id === "transparent" ? "checkerboard-bg" : ""}`}
                     style={s.id !== "transparent" ? { backgroundColor: s.id } : undefined}
                   />
@@ -338,7 +492,7 @@ export function BgRemoverTool() {
             </div>
 
             <div>
-              <p className="font-bold mb-2">Studio Gradients</p>
+              <p className="font-semibold mb-2">Studio Gradients</p>
               <div className="grid grid-cols-5 gap-2">
                 {GRADIENT_SWATCHES.map((g) => (
                   <button
@@ -346,7 +500,7 @@ export function BgRemoverTool() {
                     type="button"
                     title={g.label}
                     onClick={() => setBgValue(g.id)}
-                    className={`h-7 rounded-lg border-2 ${bgValue === g.id ? "border-blue-600 scale-105" : "border-transparent"}`}
+                    className={`h-7 rounded-lg border-2 ${bgValue === g.id ? "border-[#0f6b56] scale-105" : "border-transparent"}`}
                     style={{ background: `linear-gradient(135deg, ${g.c1}, ${g.c2})` }}
                   />
                 ))}
@@ -354,21 +508,28 @@ export function BgRemoverTool() {
             </div>
 
             <label className="block font-semibold">
-              Edge Smoothness / Feather: {feather}
-              <input type="range" min={0} max={16} value={feather} onChange={(e) => setFeather(Number(e.target.value))} className="w-full accent-blue-600 mt-1" />
+              Edge Feather: {feather}
+              <input type="range" min={0} max={16} value={feather} onChange={(e) => setFeather(Number(e.target.value))} className="w-full accent-[#0f6b56] mt-1" />
             </label>
 
-            <div>
-              <label className="block font-semibold mb-1">Download Format</label>
-              <select value={format} onChange={(e) => setFormat(e.target.value as typeof format)} className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-semibold">
-                <option value="image/png">PNG (Transparent / Lossless)</option>
-                <option value="image/webp">WebP (Compact + Transparent)</option>
-                <option value="image/jpeg">JPG (Solid Backdrop)</option>
-              </select>
-            </div>
+            <label className="flex items-center gap-2 font-semibold cursor-pointer">
+              <input
+                type="checkbox"
+                checked={autoTrimSubject}
+                onChange={(e) => setAutoTrimSubject(e.target.checked)}
+                className="accent-[#0f6b56]"
+              />
+              Auto-crop empty margin around subject (for listings)
+            </label>
 
-            <button type="button" disabled={busy || !cutoutBlob} onClick={handleDownload} className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-sm font-semibold">
-              <Download className="w-4 h-4" /> Download Result
+            <select value={format} onChange={(e) => setFormat(e.target.value as typeof format)} className="w-full rounded-lg border border-[#d8d3ca] dark:border-[#2f2c27] bg-white dark:bg-[#1b1a18] px-3 py-2 font-semibold">
+              <option value="image/png">PNG (Transparent / Lossless)</option>
+              <option value="image/webp">WebP (Compact + Transparent)</option>
+              <option value="image/jpeg">JPG (Solid Backdrop)</option>
+            </select>
+
+            <button type="button" disabled={busy || !cutoutBlob} onClick={handleDownload} className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-lg bg-[#0f6b56] hover:bg-[#0b5342] disabled:opacity-50 text-white text-sm font-semibold">
+              <Download className="w-4 h-4" /> Download Cutout
             </button>
 
             <button
@@ -377,10 +538,11 @@ export function BgRemoverTool() {
                 setSourceFile(null);
                 setCutoutBlob(null);
                 setDisplayUrl("");
+                cutoutCanvasRef.current = null;
               }}
-              className="w-full inline-flex items-center justify-center gap-1.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-semibold"
+              className="w-full inline-flex items-center justify-center gap-1.5 py-2 rounded-lg border border-[#d8d3ca] dark:border-[#2f2c27] font-semibold text-[#57534e]"
             >
-              <RotateCcw className="w-3.5 h-3.5" /> Try Another Photo
+              <RotateCcw className="w-3.5 h-3.5" /> New Photo
             </button>
           </div>
         </div>
