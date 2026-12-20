@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronRight, Home } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 
 export interface BreadcrumbItem {
   label: string;
@@ -8,20 +8,19 @@ export interface BreadcrumbItem {
 
 export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
   return (
-    <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-1.5 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-      <Link href="/" className="inline-flex items-center gap-1 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-        <Home className="w-3.5 h-3.5" />
-        <span>Home</span>
+    <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-1.5 text-[13px] text-[#6f6960] dark:text-[#9e968b]">
+      <Link href="/" className="hover:text-[#0f6b56] dark:hover:text-[#34d399] transition-colors">
+        Home
       </Link>
       {items.map((item, idx) => (
         <span key={idx} className="inline-flex items-center gap-1.5">
-          <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+          <ChevronRight className="w-3.5 h-3.5 opacity-60" />
           {item.href ? (
-            <Link href={item.href} className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+            <Link href={item.href} className="hover:text-[#0f6b56] dark:hover:text-[#34d399] transition-colors">
               {item.label}
             </Link>
           ) : (
-            <span className="font-medium text-slate-800 dark:text-slate-200">{item.label}</span>
+            <span className="font-medium text-[#171614] dark:text-[#f5f3ef]">{item.label}</span>
           )}
         </span>
       ))}

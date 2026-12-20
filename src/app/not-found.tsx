@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Compass, Home } from "lucide-react";
+import { ArrowRight, Home } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { TOOLS_REGISTRY } from "@/lib/tools-registry";
 
 export const metadata: Metadata = {
-  title: "404 — Page Not Found | imgtool.in",
-  description: "The requested tool or article URL could not be found on imgtool.in.",
+  title: "Page Not Found | imgtool.in",
+  description: "The requested tool or guide could not be found on imgtool.in.",
   robots: { index: false, follow: false },
 };
 
@@ -17,43 +17,40 @@ export default function NotFound() {
   return (
     <>
       <Header />
-      <main className="flex-1 max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
-        <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 sm:p-12 text-center shadow-sm">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-300 text-xs font-bold uppercase tracking-wider mb-5">
-            <Compass className="w-3.5 h-3.5" /> HTTP 404 — Route Not Found
-          </div>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-4">
-            We couldn&apos;t find that page
+      <main className="flex-1 max-w-3xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+        <div className="space-y-6 text-center">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#b45309]">404 · Not found</p>
+          <h1 className="font-editorial text-4xl sm:text-5xl font-semibold text-[#171614] dark:text-[#f5f3ef]">
+            We couldn&apos;t find that page.
           </h1>
-          <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-xl mx-auto mb-8">
-            The link you followed may be outdated or mistyped. Jump straight back to the homepage or pick one of our
-            most-used browser utilities below.
+          <p className="text-[16px] text-[#57534e] dark:text-[#cfc9bf] max-w-lg mx-auto leading-relaxed">
+            The link may be outdated or moved. Head back home or pick one of the tools below.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-3 mb-10">
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-2 pb-8">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#171614] dark:bg-[#f5f3ef] text-white dark:text-[#121110] font-semibold text-sm hover:opacity-90"
             >
-              <Home className="w-4 h-4" /> Go to Homepage
+              <Home className="w-4 h-4" /> Home
             </Link>
             <Link
               href="/all-image-converters"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 font-semibold text-sm transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-[#d8d3ca] dark:border-[#3b3731] bg-white dark:bg-[#1b1a18] text-sm font-medium hover:border-[#0f6b56]"
             >
-              Browse All {TOOLS_REGISTRY.length} Tools <ArrowRight className="w-4 h-4" />
+              All {TOOLS_REGISTRY.length} tools <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-left">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-left pt-6 border-t border-[#e5e0d7] dark:border-[#2f2c27]">
             {popular.map((tool) => (
               <Link
                 key={tool.slug}
                 href={`/${tool.slug}`}
-                className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-blue-500 transition-colors bg-slate-50/70 dark:bg-slate-950/60"
+                className="p-4 rounded-xl border border-[#e5e0d7] dark:border-[#2f2c27] bg-white dark:bg-[#1b1a18] hover:border-[#0f6b56] transition-colors"
               >
-                <p className="text-sm font-bold text-slate-900 dark:text-white">{tool.name}</p>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">{tool.tagline}</p>
+                <p className="text-[14px] font-semibold text-[#171614] dark:text-[#f5f3ef]">{tool.name}</p>
+                <p className="text-[12.5px] text-[#6f6960] dark:text-[#9e968b] mt-1 line-clamp-2">{tool.tagline}</p>
               </Link>
             ))}
           </div>

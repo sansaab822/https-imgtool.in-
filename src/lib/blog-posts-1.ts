@@ -3,71 +3,72 @@ import type { BlogArticle } from "./blog-types";
 export const BLOG_POSTS_PART_1: BlogArticle[] = [
   {
     slug: "lossless-vs-lossy-compression-guide-2026",
-    title: "Lossless vs. Lossy Compression: Why Shrinking a Screenshot as JPEG Usually Backfires",
-    seoTitle: "Lossless vs. Lossy Image Compression Benchmarks (2026) | imgtool.in",
-    seoDescription: "Real KB test results comparing lossless PNG, lossy JPEG, WebP, and AVIF across camera portraits, product cutouts, and UI screenshots.",
+    title: "Lossless vs. Lossy Compression: Why Saving a Screenshot as JPEG Usually Backfires",
+    seoTitle: "Lossless vs. Lossy Image Compression — Measured Test Results | imgtool.in",
+    seoDescription: "Real byte counts comparing PNG, MozJPEG, WebP, and AVIF on a daylight landscape photo, a studio portrait, a product shot, and a flat UI card.",
     category: "Optimization",
     publishedAt: "2026-02-14",
-    updatedAt: "2026-12-10",
+    updatedAt: "2026-12-20",
     readingMinutes: 8,
     author: "Sandeep Singh",
     authorRole: "Founder & Developer, imgtool.in",
-    coverImage: "/images/blog/compression.webp",
-    coverAlt: "Visual comparison of lossless and lossy image file compression curves",
-    summary: "Compressing a crisp dashboard screenshot into a JPEG often makes the file bigger and turns dark text fuzzy. Here is how both codecs behave on real files and when to switch.",
+    coverImage: "/images/showcase/compress-comparison.jpg",
+    coverAlt: "Side-by-side split of the same stone bridge photo encoded at MozJPEG quality 82 (244 KB) and heavy quality 25 (62 KB)",
+    summary: "Shrinking a sharp screenshot into a JPEG often leaves text fuzzy without saving much space. Here is what happened when I ran four real images through PNG, MozJPEG, WebP, and AVIF side by side.",
     keyTakeaways: [
-      "Lossless DEFLATE (PNG) keeps every pixel mathematically identical, making screenshots tiny while turning noisy camera photos into multi-megabyte downloads.",
-      "Lossy codecs (JPEG, WebP, AVIF) discard fine color variance human eyes barely notice, easily shrinking an 8 MB phone shot under 250 KB.",
-      "If you need a huge photo under 50 KB without blocking artifacts, scale pixel dimensions down before pushing quality under 70%."
+      "Lossless PNG keeps every pixel identical, which makes flat UI cards tiny (34 KB in our test) while inflating a 1344 px daylight photo to 2.20 MB.",
+      "Lossy MozJPEG Q82 cut that same daylight photo from 2.20 MB down to 244 KB — an 89% drop — with clean edges on stone masonry and pine needles.",
+      "When a form demands 50 KB or less, crop dead space and reduce pixel dimensions before pushing quality below 70%."
     ],
     sections: [
       {
-        heading: "Why Flat 'Reduce by 80%' Promises Mean Nothing on Their Own",
+        heading: "Why 'Save 80% Instantly' Banners Tell You Very Little",
         paragraphs: [
-          "Almost every image optimizer site slaps a big banner promising 80% savings. That claim is easy to fake: take an uncompressed 5 MB PNG export of a vacation photo, re-save it as a mediocre 50% quality JPEG, and celebrate an 88% reduction while ignoring the muddy grey squares smeared across the sky.",
-          "Instead of chasing a percentage, you only need to match the image's signal type to the codec math designed for it. Photographs and computer graphics break compression encoders in opposite ways."
+          "Almost every image compressor online puts a big green badge on the homepage claiming up to 80% or 90% savings. That number is easy to manufacture. Start with a bloated 2.20 MB PNG copy of a photograph, re-encode it as a rough JPEG, and the percentage looks impressive — even if the sky turns blotchy.",
+          "The better question is simpler: what kind of picture are you holding? Photographs full of fine leaf grain and soft light behave completely differently from screenshots, invoices, or flat brand marks."
         ],
         image: {
-          src: "/images/tools/image-compressor-example.png",
-          alt: "Before and after visual compression clarity check inside imgtool.in",
-          caption: "Comparing file size reduction against edge preservation on an interactive canvas compressor."
+          src: "/images/showcase/compress-zoom-measured.jpg",
+          alt: "Enlarged 320x320 crop of stone bridge masonry comparing MozJPEG quality 82 at 244 KB against quality 25 at 62 KB",
+          caption: "Same 320 × 320 px section enlarged directly from our test encodes. At Q25 (right), 8×8 compression blocks break up the stone joints and water ripples."
         }
       },
       {
-        heading: "When Lossless Wins (and When It Quietly Ruins Load Speed)",
+        heading: "Where Lossless Wins — and Where It Quietly Slows a Page Down",
         paragraphs: [
-          "PNG works by predicting each pixel row from its neighbors and feeding the leftover delta stream into zlib DEFLATE. When a picture has big uniform islands like an invoice scan, an app toolbar, a diagram, or flat illustration strokes, DEFLATE shrinks millions of white pixels down to a handful of bytes.",
-          "Feed that exact same lossless compressor a twilight selfie shot at ISO 800, though, and sensor grain ruins row prediction. Almost no two pixels match cleanly. A modest 1.8 MB iPhone photo blows up into a sluggish 9.4 MB PNG file even though zero visual quality was gained."
+          "PNG compresses images by predicting each horizontal row of pixels from neighboring rows and feeding the differences into DEFLATE. Flat regions like white form backgrounds, crisp charts, and toolbars collapse down to almost nothing. In our test of a 1200 × 675 flat UI card, lossless PNG landed at just 34 KB, and lossless WebP pushed that further down to 15 KB — both mathematically exact.",
+          "Now feed that exact same lossless encoder a natural outdoor photo. Camera grain, water reflections, and tree bark change slightly from every single pixel to the next. Nothing repeats cleanly. Our 1344 × 756 stone bridge photo ballooned to 2.20 MB as a PNG and still weighed 1.11 MB as lossless WebP, even though the visible picture looked identical to a 244 KB MozJPEG."
         ],
         bullets: [
-          "Keep in lossless PNG or lossless WebP: UI screenshots, dark black signatures on transparent pixels, razor-thin tables, charts, and logos.",
-          "Never keep in PNG for web display: DSLR portraits, outdoors real-estate photos, passport pictures, and camera document scans."
+          "Keep in lossless PNG or lossless WebP: app screenshots, black-ink signatures, invoices, charts, diagrams, and crisp logos.",
+          "Switch off PNG for photos: portraits, passport pictures, outdoor travel shots, real-estate photos, and phone-camera scans of certificates."
         ]
       },
       {
-        heading: "JPEG vs. WebP vs. AVIF Under Equal Visual Clarity",
+        heading: "Real Byte Counts Across Four Test Images",
         paragraphs: [
-          "Our eyes are far sharper at spotting tiny brightness shifts than tiny color shifts. Lossy encoders lean into that biology. JPEG slices images into 8x8 pixel tiles, converts them with Discrete Cosine Transform (DCT), zeroes out faint noise texture, and downsamples color channels.",
-          "WebP and AVIF refine that idea with variable block sizes and directional prediction. On a 1600px test set we ran while benchmarking imgtool.in's compressor, modern WebP stayed crisp around 30% lighter than JPEG at matching visual similarity, while AVIF pushed slightly smaller again at the cost of slower encoding inside browser RAM."
+          "I encoded four different images directly on disk using sharp (libvips with mozjpeg, libwebp, and libaom) — zero guesses, zero rounded marketing claims. One honest surprise worth pointing out: on the busy autumn foliage of our stone bridge photo, WebP at quality 85 actually came out slightly larger (294 KB) than MozJPEG at quality 82 (244 KB). On smoother studio skin and indoor shadows, WebP pulled way ahead, cutting our 1200 × 1600 portrait nearly in half compared with JPEG."
         ],
         table: {
-          headers: ["Test File (1600 px Wide)", "PNG Size", "JPEG (82%)", "WebP (82%)", "Practical Pick"],
+          headers: ["Test Asset", "Lossless PNG", "MozJPEG (Q82/85)", "WebP (Q75–82)", "AVIF (Q50–60)"],
           rows: [
-            ["Daylight Portrait Photo", "4.1 MB", "278 KB", "184 KB", "WebP (or JPEG for gov portals)"],
-            ["Analytics UI Screenshot", "218 KB", "294 KB (ringing around text)", "128 KB (sharp)", "Lossless WebP / PNG"],
-            ["Transparent Product Cutout", "1.42 MB", "Loses transparency", "162 KB", "WebP Alpha or PNG"]
+            ["Stone bridge photo (1344×756)", "2.20 MB", "244 KB (Q82)", "214 KB (Q75)", "183 KB (Q60)"],
+            ["Ceramic vase indoor (1200 px)", "922 KB", "69 KB (Q82)", "46 KB (Q82)", "26 KB (Q50)"],
+            ["Studio portrait (1200×1600)", "1.39 MB", "121 KB (Q85)", "63 KB (Q82)", "—"],
+            ["Passport crop (413×531)", "188 KB", "18 KB (Q85)", "11 KB (Q82)", "—"],
+            ["Flat UI card (1200×675)", "34 KB", "28 KB (Q82)", "15 KB (lossless)", "9 KB (Q60)"]
           ]
         }
       },
       {
-        heading: "Fix Oversized Dimensions Before Crushing Quality Sliders",
+        heading: "Resize First, Compress Second",
         paragraphs: [
-          "A typical smartphone spits out 4000 x 3000 frames (12 million pixels). If a portal or card layout only draws 800 px wide, trying to force all 12 million pixels inside 60 KB locks you into extreme quantization where faces turn blotchy.",
-          "Drop width from 4000 px down to 900 px first and 90% of the excess bytes vanish mathematically before compression even starts. You end up with a crisp 82% quality image under your size limit rather than a blurry 18% export."
+          "A modern smartphone records 12 to 48 megapixels per shutter click. Trying to stuff 4000 × 3000 pixels into a 50 KB portal box forces the encoder to throw away huge chunks of color and structure inside every 8×8 tile, leaving faces looking smeared.",
+          "Trim unnecessary background walls and drop the width closer to what the destination actually needs first. In our test above, moving the studio portrait from 1200 × 1600 down to the standard 413 × 531 exam size shrank the MozJPEG from 121 KB straight down to 18 KB — while keeping eyes, eyebrows, and collar fabric crisp."
         ],
         callout: {
-          title: "Skip Manual Trial-and-Error",
-          body: "Drop images directly into our Image Compressor in Exact Target KB mode to let the browser run quality binary search plus smart scaling locally with interactive before/after swipe comparison."
+          title: "Test it on your own files",
+          body: "Open the Image Compressor in Exact Target KB mode to combine proportional resizing with an 8-pass binary quality search right in browser memory, with a live split-slider preview before you save."
         }
       }
     ],
@@ -75,55 +76,60 @@ export const BLOG_POSTS_PART_1: BlogArticle[] = [
   },
   {
     slug: "image-dpi-vs-ppi-print-resolution-guide",
-    title: "Image DPI vs. PPI: Why Crisp Photos Still Fail '300 DPI Required' Checks",
-    seoTitle: "300 DPI Explained: Fix Portal DPI Rejections Without Blurry Scaling | imgtool.in",
-    seoDescription: "Why standard canvas tools wipe your 300 DPI metadata back to 72/96 DPI, the math between inches and pixels, and how binary header patching fixes it.",
+    title: "Image DPI vs. PPI: Why Sharp Photos Still Fail '300 DPI Required' Portals",
+    seoTitle: "300 DPI vs 72 DPI Explained — Fix Rejections Without Blurry Upscaling | imgtool.in",
+    seoDescription: "Why standard browser tools silently reset photos back to 72 or 96 DPI, the exact math between pixels and inches, and how header patching fixes it cleanly.",
     category: "Formats & Web",
     publishedAt: "2026-03-02",
-    updatedAt: "2026-12-12",
+    updatedAt: "2026-12-20",
     readingMinutes: 7,
     author: "Sandeep Singh",
     authorRole: "Founder & Developer, imgtool.in",
     coverImage: "/images/blog/dpi-print-resolution-diagram.jpg",
-    coverAlt: "Diagram showing physical print inches and pixel density at 72 DPI vs 300 DPI",
-    summary: "Uploading a sharp 1500px photo to a visa or PAN form only to get a 'Resolution must be 300 DPI' rejection drives applicants crazy. Here is what the upload checker is actually inspecting.",
+    coverAlt: "Comparison diagram showing sparse 72 DPI screen pixel density versus fine 300 DPI print density",
+    summary: "Uploading a crystal-clear photo to a visa, journal, or PAN application only to hit a 'Must be 300 DPI' error is maddening. Usually the photo itself is fine — only a 4-byte file header is wrong.",
+    keyTakeaways: [
+      "Monitors ignore DPI completely. A 1200 × 1800 px photo looks identical on screen whether tagged 72 DPI or 300 DPI.",
+      "Most online croppers and HTML5 Canvas exports strip the original density header back to 72 or 96 DPI.",
+      "Patching the JFIF APP0 or PNG pHYs bytes sets authentic 200, 300, or 600 DPI metadata without re-compressing or blurring a single pixel."
+    ],
     sections: [
       {
-        heading: "Why Your Laptop Screen Ignores DPI Completely",
+        heading: "Why Your Screen Ignores DPI While Upload Forms Reject It",
         paragraphs: [
-          "Open the same 1200 x 1800 pixel JPEG tagged at 72 DPI next to one tagged at 300 DPI inside Chrome. They render identically down to the single subpixel. Computer monitors read raw pixel dimensions, full stop.",
-          "DPI (Dots Per Inch) and PPI (Pixels Per Inch) only enter the picture as a physical instruction written inside a tiny file header tag. It tells Microsoft Word, Photoshop, or a passport lab printer how tight to pack those pixels across real paper."
-        ],
-        image: {
-          src: "/images/tools/image-resizer-example.png",
-          alt: "Resizing pixel dimensions while targeting physical print specifications",
-          caption: "Balancing exact width and height dimensions alongside target DPI print requirements."
-        }
+          "Put two copies of the same 1200 × 1800 pixel JPEG side by side on a laptop monitor — one tagged 72 DPI, the other tagged 300 DPI. You will not see a single pixel of difference. Browsers care strictly about raw pixel width and height.",
+          "DPI (dots per inch, or PPI when talking about pixels per inch) is just a print instruction tucked inside the file header. It tells Photoshop, Microsoft Word, or a lab printer how tightly to pack those pixels across physical paper. Unfortunately, many Indian portal validators and academic submission forms check that header number automatically before a human ever looks at your image."
+        ]
       },
       {
-        heading: "The Hidden Canvas Bug That Resets Photos to 96 DPI",
+        heading: "The Quiet Canvas Reset Bug on Free Cropping Sites",
         paragraphs: [
-          "Try cropping a clean 300 DPI photo in almost any free online cropper or screenshot tool. Right-click the output in Windows File Explorer, open Properties -> Details, and check Horizontal Resolution. Nine times out of ten, it quietly dropped back to 96 DPI or 72 DPI.",
-          "That happens because browser HTML5 `<canvas>` exports (`toBlob`) generate fresh JPEG JFIF headers with bare defaults (`units = 0`, unset pixel density). Recruitment validators, academic journals, and UTIITSL PAN upload scripts don't zoom into your face to judge clarity; they read bytes 14 to 17 in the JPEG `FFE0` header (or the `pHYs` chunk on PNGs) and immediately reject anything reading 72 or 96."
+          "Take a genuine 300 DPI photo from a camera or studio, crop two millimeters off the edge using a typical browser editor, and check Windows File Explorer → Right-click → Properties → Details. More often than not, Horizontal and Vertical Resolution suddenly read 96 DPI or 72 DPI.",
+          "That happens because a browser's built-in canvas export emits a minimal JPEG header with unset pixel-density units. Older validators on UTIITSL PAN uploads, university forms, and print vendors read bytes 14 through 17 in the JPEG FFE0 marker (or the PNG pHYs chunk) and immediately reject anything below 300 or 600."
         ],
         table: {
-          headers: ["Document / Print Need", "Physical Dimension", "Target Header", "Crisp Pixel Count Needed"],
+          headers: ["Print or Form Need", "Physical Size", "Header Tag", "Pixels Needed at That DPI"],
           rows: [
-            ["Indian Passport / Schengen", "35 x 45 mm", "300 DPI", "413 x 531 px"],
-            ["US Visa / Passport", "2 x 2 inches", "300 DPI", "600 x 600 px"],
-            ["UTIITSL PAN Photo", "213 x 213 px", "300 DPI", "213 x 213 px"],
-            ["UTIITSL PAN Signature", "4.5 x 2 cm", "600 DPI", "1063 x 472 px"],
-            ["4x6 Lab Print Sheet", "4 x 6 inches", "300 DPI", "1200 x 1800 px"],
-            ["Full A4 Printout", "210 x 297 mm", "300 DPI", "2480 x 3508 px"]
+            ["Indian Passport / Schengen", "35 × 45 mm", "300 DPI", "413 × 531 px"],
+            ["US Visa / Passport", "2 × 2 inches", "300 DPI", "600 × 600 px"],
+            ["Protean (NSDL) PAN Photo", "3.5 × 2.5 cm", "300 DPI", "213 × 213 px"],
+            ["UTIITSL PAN Signature", "4.5 × 2 cm", "600 DPI", "1063 × 472 px"],
+            ["4×6 Photo Lab Sheet", "4 × 6 inches", "300 DPI", "1200 × 1800 px"],
+            ["Full A4 Printout", "210 × 297 mm", "300 DPI", "2480 × 3508 px"]
           ]
         }
       },
       {
-        heading: "Patching Header Bytes Instead of Upscaling Pixels",
+        heading: "Changing the Header Bytes vs. Artificially Enlarging Pixels",
         paragraphs: [
-          "When your photo is already 1200 pixels tall, stretching it artificially up to 4000 pixels just blurs eyelids and beard hair. The clean fix is binary patching: altering ONLY those 4 density bytes inside the existing JPEG JFIF or recomputing the PNG `pHYs` CRC32 checksum in browser RAM so zero pixels get re-compressed.",
-          "That exact binary patcher runs inside imgtool.in's Image DPI Converter, PAN Photo tool, and Aadhaar A4 sheet exporter."
-        ]
+          "If your photo is genuinely tiny (say 150 × 200 px), changing its header to 300 DPI will still print blurry — there simply is not enough detail captured. Never confuse metadata with sharpness.",
+          "On the other hand, when your image already has enough real pixels, re-saving it through a heavy photo editor just softens eyelashes and introduces another round of JPEG compression. Patching only the JFIF density bytes (or recomputing the PNG pHYs chunk with a valid CRC32 checksum) fixes Windows Properties and portal checks cleanly while leaving every pixel untouched."
+        ],
+        image: {
+          src: "/images/showcase/passport-sheet-demo.jpg",
+          alt: "Real 35x45mm studio portrait alongside a 300 DPI 4x6 inch eight-copy print sheet",
+          caption: "Combining real pixel density (1800 × 1200 px for 4×6 in) with a genuine 300 DPI header keeps shop prints exact to the millimeter."
+        }
       }
     ],
     relatedToolSlugs: ["image-dpi-converter", "pan-card-photo", "passport-size-photo", "aadhaar-card-print-setting-a4"]
@@ -131,110 +137,116 @@ export const BLOG_POSTS_PART_1: BlogArticle[] = [
   {
     slug: "government-exam-photo-signature-specifications",
     title: "Why Indian Exam Portals Reject Valid Photos (and How to Pass on First Upload)",
-    seoTitle: "Fix SSC, UPSC, IBPS, NEET Photo & Signature Rejections | imgtool.in",
-    seoDescription: "Decode hidden upload validator checks on SSC, IBPS, UPSC, GATE, and NTA forms including KB floors, JPEG headers, and signature paper contrast.",
+    seoTitle: "Fix SSC, UPSC, IBPS, NEET & GATE Photo Upload Rejections | imgtool.in",
+    seoDescription: "Troubleshoot real upload rejections on Indian recruitment portals: wrong magic bytes, KB floors, DPI headers, and dim indoor signature photos.",
     category: "Exam & ID Guides",
     publishedAt: "2026-03-18",
-    updatedAt: "2026-12-14",
+    updatedAt: "2026-12-20",
     readingMinutes: 8,
     author: "Sandeep Singh",
     authorRole: "Founder & Developer, imgtool.in",
-    coverImage: "/images/blog/resize-govt-exam-forms.webp",
-    coverAlt: "Formatting exam application portrait and signature dimensions properly",
-    summary: "Recruitment deadlines get tense enough without portal scripts throwing vague 'Invalid photograph specification' errors. Here are the exact checks tripping candidates up.",
+    coverImage: "/images/editorial/portrait.jpg",
+    coverAlt: "Evenly lit front-facing studio portrait against a clean off-white wall framed for official exam applications",
+    summary: "Nothing drains patience faster than an exam deadline clock paired with a vague 'Invalid photograph' error. Three technical mistakes cause almost every failed upload.",
+    keyTakeaways: [
+      "Renaming sign.png to sign.jpg fails immediately — upload parsers inspect the file's binary magic bytes, not the extension.",
+      "Compressing too aggressively trips hidden minimum KB floors (for instance, 18 KB failing a 20–50 KB bracket).",
+      "Shoot signatures by a bright window with a dark gel pen, then lift grey shadows to clean pure white paper."
+    ],
     sections: [
       {
-        heading: "Three Technical Checks Hidden Behind Portal Errors",
+        heading: "The Three Hidden Checks Behind Generic Error Messages",
         paragraphs: [
-          "Spend twenty minutes testing Indian exam forms like SSC, IBPS, or NTA and you spot the same three validation failures over and over.",
-          "First: magic byte checks. Candidates snap a phone screenshot of their photo or crop a signature in Paint, rename `sign.png` to `sign.jpg`, and wonder why the portal spits out 'Only JPG/JPEG allowed'. Upload parsers read the opening bytes (`FF D8 FF` for real JPEGs vs `89 50 4E 47` for PNG), so a renamed file fails instantly.",
-          "Second: lower KB floors. Compression tools that recklessly crush files to 9 KB trigger 'Minimum 20 KB required' errors on SSC and IBPS forms. Third: dimension lock vs aspect ratio distortion."
-        ],
-        image: {
-          src: "/images/blog/error-screenshot.webp",
-          alt: "Portal rejection warning caused by incorrect file size or dimensions",
-          caption: "Strict portal validation fails whenever file headers, pixel bounds, or byte caps drift outside limits."
-        }
+          "Most recruitment portals rarely explain why they refused a file. After testing common form validators, three exact technical checks cause the bulk of rejections.",
+          "First is magic-byte verification. Plenty of applicants snap a phone screenshot, crop it, and manually rename photo.png to photo.jpg. Server validators peek at the opening bytes (FF D8 FF for a genuine JPEG versus 89 50 4E 47 for PNG) and bounce renamed files instantly.",
+          "Second is minimum file size. When our own 413 × 531 studio portrait was saved at MozJPEG quality 85, it weighed just 18 KB — great under a 50 KB cap, yet 2 KB below a strict 20 KB floor! Raise quality gently to 90–94% whenever a form specifies a minimum bracket.",
+          "Third is skewed aspect ratio. Squishing a wide selfie into a narrow vertical box stretches your face horizontally and triggers both automated checks and manual scrutiny."
+        ]
       },
       {
-        heading: "Core Exam Photo & Signature Targets at a Glance",
+        heading: "Common Baseline Specs (Always Check Your Official PDF First)",
         paragraphs: [
-          "Always verify the current season's official PDF brochure first, as commissions adjust rules across cycles (for example, SSC moving toward live webcam verification on select forms while older portals retain classic uploads). These baseline specifications hold across standard exams:"
+          "Commissions revise upload rules across hiring cycles — SSC, for example, introduced live webcam capture on several newer portals while older state boards still use classic JPG uploads. Treat the table below as a starting reference and confirm against your current notification brochure."
         ],
         table: {
-          headers: ["Exam Body", "Photo Pixel / Size Frame", "Photo KB Bracket", "Signature Rules"],
+          headers: ["Exam Body", "Photo Frame", "Photo KB Bracket", "Signature Rules"],
           rows: [
-            ["SSC CGL / CHSL / GD", "3.5 x 4.5 cm (413 x 531 px)", "20 KB to 50 KB", "4 x 2 cm | 10 KB to 20 KB"],
-            ["IBPS / SBI PO & Clerk", "200 x 230 px", "20 KB to 50 KB", "140 x 60 px | 10 KB to 20 KB"],
-            ["UPSC CSE / CDS / NDA", "350x350 up to 1000x1000 px", "20 KB to 300 KB", "Square ratio | 20 KB to 300 KB"],
-            ["NTA NEET / JEE", "Passport + 4x6 Postcard", "10 KB to 200 KB", "Black ink on unruled white | 4 to 30 KB"],
-            ["GATE / JAM", "480 x 640 px (approx 3.5x4.5)", "5 KB to 200 KB", "160 x 560 px | 5 KB to 150 KB"]
+            ["SSC CGL / CHSL / GD", "3.5 × 4.5 cm (413×531 px)", "20 KB – 50 KB", "4 × 2 cm · 10 KB – 20 KB"],
+            ["IBPS / SBI PO & Clerk", "200 × 230 px", "20 KB – 50 KB", "140 × 60 px · 10 KB – 20 KB"],
+            ["UPSC CSE / CDS / NDA", "350×350 to 1000×1000 px", "20 KB – 300 KB", "20 KB – 300 KB"],
+            ["NTA NEET / JEE", "Passport + 4×6 postcard", "10 KB – 200 KB", "Black ink on white · 4 – 30 KB"],
+            ["GATE / JAM", "480 × 640 px", "5 KB – 200 KB", "160 × 560 px · 5 – 150 KB"]
           ]
         }
       },
       {
-        heading: "Fixing Grey Bedroom Shadows on Signature Photos",
+        heading: "Cleaning Up Dark Phone Photos of Signatures",
         paragraphs: [
-          "Shooting a white paper signature indoors under a yellow tube light produces a murky grey-tan rectangle. Human reviewers and automated ink-density checks reject dark signatures regularly.",
-          "Sign cleanly with a bold black gel pen on plain photocopy paper next to natural window daylight, crop tight around the ink, and run it through Signature Cleaner on White-BG Exam JPEG mode at ~16 KB. The shadow lifts away to crisp `#FFFFFF` paper automatically."
-        ]
+          "Taking a picture of white notebook paper under an indoor tube light turns the background a dull beige-grey. Even if your signature is legible to you, automated ink-contrast checkers flag shadowed rectangles routinely.",
+          "Sign on plain unruled printer paper with a bold black gel pen right next to natural daylight, hold the phone flat parallel to the page so lines do not trapezoid, and run it through Signature Cleaner on pure white JPG mode before trimming to the portal's KB window."
+        ],
+        image: {
+          src: "/images/showcase/signature-cleanup-demo.jpg",
+          alt: "Real raw smartphone signature photo with warm shadow compared beside the cleaned background-removed version",
+          caption: "Lifting uneven paper shadows away from dark ink strokes locally in the browser."
+        }
       }
     ],
     relatedToolSlugs: ["government-photo-resizer", "ssc-photo-date-adder", "signature-to-transparent-png", "compress-image-to-50kb"]
   },
   {
     slug: "how-to-remove-exif-metadata-and-protect-privacy",
-    title: "What Hidden EXIF GPS Tags Reveal (and When WhatsApp Actually Keeps Them)",
-    seoTitle: "Check & Strip EXIF GPS Coordinates From Photos Safely | imgtool.in",
-    seoDescription: "Inspect hidden iPhone and Android GPS latitude, camera serial numbers, and timestamps inside JPG photos and remove them offline before sharing.",
+    title: "What Hidden EXIF GPS Tags Reveal (and When Messaging Apps Actually Keep Them)",
+    seoTitle: "Inspect & Remove EXIF GPS Coordinates From Photos Offline | imgtool.in",
+    seoDescription: "See what latitude, device model, and pre-crop thumbnail data sit inside smartphone JPEGs — and how to strip them locally before sharing.",
     category: "Privacy & Security",
     publishedAt: "2026-04-04",
-    updatedAt: "2026-12-11",
+    updatedAt: "2026-12-20",
     readingMinutes: 6,
     author: "Sandeep Singh",
     authorRole: "Founder & Developer, imgtool.in",
     coverImage: "/images/blog/exif-gps-privacy-diagram.jpg",
-    coverAlt: "Inspecting and removing hidden GPS coordinates and device EXIF tags from a JPEG",
-    summary: "Snapping a bike photo for OLX or sending original files via email quietly broadcasts the exact house coordinates tucked inside JPEG header bytes.",
+    coverAlt: "Diagram illustrating removal of GPS coordinates, lens info, and timestamps from JPEG EXIF metadata",
+    summary: "Posting a quick phone photo of a laptop or bicycle for sale can quietly include the exact latitude and longitude of your home driveway inside the file header.",
     keyTakeaways: [
-      "Smartphone cameras save decimal GPS latitude and longitude accurate within a few meters inside the APP1 EXIF block.",
-      "Sending photos as 'Document' in WhatsApp/Telegram or via email preserves full GPS metadata.",
-      "Always inspect classified listings and forum uploads before posting, and pair EXIF cleanup with black-box redaction if visible IDs appear."
+      "Phone cameras embed GPS latitude and longitude accurate within a few meters inside the JPEG APP1 block.",
+      "Regular WhatsApp gallery sends strip metadata, whereas 'Send as Document', email attachments, and cloud folders keep raw EXIF intact.",
+      "Older editors occasionally leave the uncropped original image tucked inside the tiny embedded APP1 EXIF thumbnail."
     ],
     sections: [
       {
-        heading: "Testing What a Single Phone Photo Actually Carries",
+        heading: "What a Single Original Phone JPEG Actually Stores",
         paragraphs: [
-          "Open any fresh outdoor shot from an iPhone or Android inside our EXIF Metadata Viewer and look below the lens aperture readout. Inside the APP1 (`Exif\\0\\0`) TIFF block sits `GPSLatitude` and `GPSLongitude` down to thousandths of an arc-second.",
-          "Drop those six numbers into Google Maps and the pin lands directly on your balcony or apartment driveway. Even exact capture time (`DateTimeOriginal`) plus sub-seconds and exact device string (`iPhone 15 Pro`) stay glued onto the bytes."
+          "Drop an unmodified outdoor photo from an iPhone or Android into an EXIF reader and scroll past the shutter speed and aperture numbers. Inside the APP1 Exif block you will often find GPSLatitude, GPSLongitude, altitude, exact capture timestamp (DateTimeOriginal), and the phone model string.",
+          "Paste those latitude and longitude coordinates straight into a map app and the pin frequently drops within five meters of your front door, office window, or regular morning stop."
         ]
       },
       {
-        heading: "The Messaging App Myth: Regular Shares vs. 'Send as Document'",
+        heading: "Why 'WhatsApp Strips It Anyway' Is Only Half True",
         paragraphs: [
-          "Most people assume messaging apps strip location from every picture. That is only half true. When you attach a normal gallery photo in WhatsApp, Instagram, or X, their compression pipeline strips APP1 blocks.",
-          "The second someone asks you to 'send it as Document for HD quality' over WhatsApp or Telegram, or attaches a JPEG to Gmail, raw unmodified file bytes travel intact—GPS pin, camera notes, and hidden embedded thumbnail included."
+          "Most social networks and standard chat photo uploads re-compress images on their servers, which discards APP1 headers as a side effect. That builds a false habit.",
+          "The moment someone asks you to 'send it as a Document so quality stays crisp' in WhatsApp or Telegram — or when you attach a file directly to Gmail, upload to a local forum, or drop a Drive link — raw bytes arrive unchanged. Every GPS coordinate and timestamp travels right along."
         ],
         table: {
-          headers: ["Tag Field", "Sample Captured Value", "Why It Matters"],
+          headers: ["Metadata Field", "Example Stored Value", "Privacy Exposure"],
           rows: [
-            ["GPSLatitude / Longitude", "28.613939 N, 77.209023 E", "Pinpoints your home, desk, or child's school"],
-            ["DateTimeOriginal", "2026:11:19 07:48:22", "Reveals routine daily commute timing"],
-            ["Make / Model", "Samsung Galaxy S24 / Pixel", "Links files across anonymous accounts"],
-            ["APP1 Thumbnail", "Tiny 160x120 preview", "Sometimes retains pre-crop version of edited JPGs!"]
+            ["GPSLatitude / Longitude", "Exact decimal coordinates", "Can pinpoint home, parking spot, or school"],
+            ["DateTimeOriginal", "2026:11:19 07:48:22", "Shows routine times you are at a location"],
+            ["Make / Model / Lens", "Exact smartphone model", "Links anonymous uploads across sites"],
+            ["Embedded APP1 Thumbnail", "Small 160 × 120 preview", "Can retain uncropped pixels after sloppy edits"]
           ]
         }
       },
       {
-        heading: "How Local EXIF Stripping Removes Footprints Safely",
+        heading: "Cleaning Metadata Locally Before You Share",
         paragraphs: [
-          "Notice row four in that table: an old Adobe or gallery editor sometimes leaves the original uncropped face inside the tiny embedded APP1 EXIF thumbnail even after you cropped it out of the main picture.",
-          "Re-drawing the picture onto browser canvas cleanly drops all APP1, XMP, and thumbnail baggage in one click. For Aadhaar scans or private documents you also want encrypted on disk, pair EXIF stripping with our offline Protect Image AES-256 Locker."
+          "Because HTML5 Canvas re-encodes visible pixels cleanly without copying APP1, XMP, or embedded thumbnail segments, running a photo through our EXIF Metadata Viewer and exporting a fresh copy clears every hidden block inside your browser memory.",
+          "If sensitive details are actually visible inside the picture itself (a house number, email address, or card digits), pair metadata cleanup with a solid blackout box before sharing."
         ],
         image: {
           src: "/images/blog/client-side-ram-architecture.jpg",
-          alt: "Zero upload client-side browser memory processing workflow",
-          caption: "Inspecting and stripping metadata directly inside browser RAM keeps sensitive originals off third-party clouds."
+          alt: "Flowchart showing traditional cloud upload servers versus local browser RAM processing",
+          caption: "Cleaning metadata in local browser RAM avoids handing the unstripped original to an external server."
         }
       }
     ],
@@ -242,46 +254,47 @@ export const BLOG_POSTS_PART_1: BlogArticle[] = [
   },
   {
     slug: "split-and-extract-pdf-pages-guide",
-    title: "How to Split, Reorder, and Cleanly Crop Multi-Page PDFs Without Cloud Queues",
-    seoTitle: "Split, Merge, and Crop PDF Pages Privately in Browser | imgtool.in",
-    seoDescription: "Extract single pages from 80-page statements, trim shipping label whitespace cleanly with pdf-lib CropBox, and combine scans in RAM.",
+    title: "How to Split, Reorder, and Crop Multi-Page PDFs Without Losing Sharp Text",
+    seoTitle: "Split, Merge & Crop PDF Pages Locally in Your Browser | imgtool.in",
+    seoDescription: "Extract exact pages from bank statements or contracts with pdf-lib, trim A4 courier labels cleanly for thermal printers, and keep selectable text intact.",
     category: "PDF Workflows",
     publishedAt: "2026-04-16",
-    updatedAt: "2026-12-09",
+    updatedAt: "2026-12-20",
     readingMinutes: 6,
     author: "Sandeep Singh",
     authorRole: "Founder & Developer, imgtool.in",
-    coverImage: "/images/tools/pdf-crop-example.png",
-    coverAlt: "Visual PDF cropping workflow trimming extra whitespace margins around labels",
-    summary: "Uploading bank statements or property registries to an ad-filled server just to pull out page 4 makes zero sense when PDF.js and pdf-lib do it faster locally.",
+    coverImage: "/images/editorial/docs.jpg",
+    coverAlt: "Overhead daylight flatlay of neatly stacked white A4 paper sheets, steel ruler, black pen, and glasses on an oak desk",
+    summary: "Uploading bank statements or lease agreements to an unknown server just to pull out two pages makes little sense when your browser can copy those pages structurally in milliseconds.",
+    keyTakeaways: [
+      "Structural splitting with pdf-lib keeps fonts selectable and vectors crisp instead of flattening pages into bulky bitmaps.",
+      "Use visual PDF Crop to trim full A4 courier shipping labels cleanly down to thermal 4×6 sticker bounds.",
+      "Check whether a document is a scanned photo PDF or native text PDF before running compression."
+    ],
     sections: [
       {
-        heading: "Why Pulling Pages Out via 'Print to PDF' Hurts Quality",
+        heading: "Why 'Print to PDF' Often Bloats or Blurs Pages",
         paragraphs: [
-          "A common shortcut when someone only needs pages 3 through 5 of a 40-page statement is hitting Ctrl+P -> Save as PDF. Depending on your OS print driver, Chrome or Windows frequently flattens selectable vector text into giant bitmaps or inserts odd white margins around letter boxes.",
-          "Structural splitting with `pdf-lib` works differently: it copies exact underlying vector objects, font tables, and form annotations onto a fresh PDF index without touching page sharpness or shrinking selectable text."
-        ],
-        image: {
-          src: "/images/tools/pdf-to-image-tool.png",
-          alt: "Rendering visual PDF thumbnails locally before splitting or extracting",
-          caption: "Inspecting live page thumbnails locally before extracting custom page ranges or rendering JPG/PNG pages."
-        }
-      },
-      {
-        heading: "Picking Between Split Range, Page Delete, and Visual Crop",
-        paragraphs: [
-          "Before clicking export, match the task to the right operation so your final file stays lightweight and crisp:"
-        ],
-        bullets: [
-          "Need pages 1, 4, and 7-9 out of a long contract? Enter `1, 4, 7-9` inside Split PDF after previewing thumbnails.",
-          "Splitting every receipt inside a 20-page expense batch into separate files? Choose Extract Every Page -> One ZIP.",
-          "Trimming courier shipping labels (`Amazon`, `Flipkart`, `Meesho`) down from full A4 paper to thermal 4x6 stickers? Open PDF Crop, drag the box visually, and apply to All Pages."
+          "The reflex move when you only need pages 3 to 5 of a 40-page statement is pressing Ctrl+P and picking Save as PDF. Depending on browser version and printer drivers, that shortcut frequently flattens crisp vector tables into raster images, breaks copy-paste selection, or adds unexpected white margins.",
+          "Structural splitting works directly on the PDF object tree. Using pdf-lib inside browser memory, extracting pages 3–5 copies the original font subsets, lines, and vector text straight into a fresh PDF container — sharper, lighter, and instant."
         ]
       },
       {
-        heading: "Removing Known Owner Passwords Safely",
+        heading: "Choosing the Right PDF Operation",
         paragraphs: [
-          "Bank statements and e-Aadhaar PDFs block merging or splitting until unlocked. Using our PDF Unlock tool with your own known password reads the decrypted stream locally in browser memory and saves an unrestricted working copy so you can combine or print immediately."
+          "Match your exact job to the tool so you avoid extra round-trips or swollen file sizes:"
+        ],
+        bullets: [
+          "Extracting selected pages from a long contract: type ranges like 1, 4, 7-9 inside Split PDF after previewing thumbnails.",
+          "Breaking a batch receipt packet into single files: choose Extract Every Page and download one clean ZIP.",
+          "Trimming courier labels (Amazon, Flipkart, Meesho) down from A4 to 4×6 thermal stickers: open PDF Crop, draw the cut box once, and apply it across all pages.",
+          "Removing an owner print restriction or known e-statement open password: use PDF Unlock with your legitimate password to save an editable working copy."
+        ]
+      },
+      {
+        heading: "A Quick Privacy Habit for Statements & IDs",
+        paragraphs: [
+          "Financial statements, salary slips, and e-Aadhaar PDFs contain almost everything needed for identity misuse. Keeping those operations inside local browser memory means no temporary copy sits inside a third-party cloud bucket or CDN log after you close the tab."
         ]
       }
     ],
@@ -289,42 +302,46 @@ export const BLOG_POSTS_PART_1: BlogArticle[] = [
   },
   {
     slug: "how-to-watermark-multiple-images",
-    title: "Protecting Portfolio Proofs: Diagonal Tiled Watermarks vs. Easy-to-Crop Corners",
-    seoTitle: "Batch Watermark Images Without Looking Cluttered | imgtool.in",
-    seoDescription: "Stamp crisp semi-transparent text or PNG logo batches cleanly across dozens of photos in one ZIP without heavy photo editing apps.",
+    title: "Protecting Proofs Without Ruining Photos: Diagonal Tiles vs. Corner Logos",
+    seoTitle: "Batch Watermark Photos Cleanly Without Distracting Clutter | imgtool.in",
+    seoDescription: "How to place clean semi-transparent text or logo watermarks across mixed portrait and landscape batches — plus dated ID-copy watermarking tips.",
     category: "Optimization",
     publishedAt: "2026-04-29",
-    updatedAt: "2026-12-06",
+    updatedAt: "2026-12-20",
     readingMinutes: 6,
     author: "Sandeep Singh",
     authorRole: "Founder & Developer, imgtool.in",
-    coverImage: "/images/blog/upload-interface.webp",
-    coverAlt: "Batch uploading and processing dozens of photos cleanly in browser RAM",
-    summary: "Slapping a solid white badge in the bottom-right corner takes attackers three seconds to crop off. Here is how to watermark proofs cleanly so photos stay showcase-worthy yet protected.",
+    coverImage: "/images/editorial/product.jpg",
+    coverAlt: "Natural daylight ceramic vase with eucalyptus leaves on an oak table suitable for product proof watermarking",
+    summary: "A giant opaque box stuck in the bottom-right corner distracts buyers and takes three seconds to crop off. Here is a cleaner two-tier approach for client proofs and ID verification scans.",
+    keyTakeaways: [
+      "Small corner marks work for public blog and social images where gentle attribution is enough.",
+      "Light diagonal tiled text (around 15–22% opacity) protects unpaid client proofs and KYC copies without hiding visual clarity.",
+      "Always scale watermark font size proportionally to image width so portrait and landscape folders match."
+    ],
     sections: [
       {
-        heading: "Where Photographers and Sellers Go Wrong With Corner Badges",
+        heading: "Why Bottom-Corner Badges Fail Against Cropping",
         paragraphs: [
-          "Look at classifieds or wedding proof galleries where a huge opaque logo sits in the lower-right margin. Potential buyers find it distracting, while image scrapers trim 8% off the bottom edge and walk away with a spotless clean frame.",
-          "Effective watermarking works in two completely distinct tiers: subtle corner branding for public Instagram/blog posts where sharing is welcomed, and subtle diagonal 20% opacity tiled text across main subjects for unpaid client proofs and KYC verification docs."
+          "Browse online marketplaces or wedding proof galleries and you still see heavy white rectangular logos sitting inside the lower margin. Paying clients hate how loud they look, while anyone copying the picture simply trims 8% off the bottom edge and ends up with a clean frame.",
+          "Think of watermarking as two distinct jobs. On public marketing shots where sharing helps your brand, place a quiet logo mark inside a safe corner with gentle opacity. On unpaid client proofs or private ID scans, run a light diagonal pattern across the middle at roughly 15% to 22% opacity — polite to view, exhausting to strip."
         ]
       },
       {
-        heading: "Using Watermarks on Aadhaar/PAN Verification Copies",
+        heading: "Smart Dated Watermarks on Aadhaar or PAN Copies",
         paragraphs: [
-          "When renting an apartment or onboarding onto an HR portal, stamping a dated diagonal note directly across empty regions of your ID scan (`Submitted for ABC Flat Rental - Dec 2026`) makes unauthorized reuse practically impossible while keeping your portrait and ID card legible.",
-          "If your signature or logo needs a transparent backdrop before stamping across product listings, pass it through Background Remover or Signature Cleaner first so no ugly white box covers up pixels underneath."
+          "Whenever a landlord, hotel desk, or onboarding form asks for a scanned ID copy, stamping a crisp dated note across blank regions — for example, 'Copy for Flat Lease Verification — Dec 2026' — discourages reuse far better than leaving a spotless blank scan floating around someone's email inbox."
         ],
-        image: {
-          src: "/images/tools/bg-remover-tool.png",
-          alt: "Prepping clean transparent logos before batch watermarking product photos",
-          caption: "Clean transparent PNG logos layer seamlessly over e-commerce product shots without rectangular boxes."
-        }
+        bullets: [
+          "Place the dated note across empty space or lightly along the card edge so your photo and required fields stay readable.",
+          "Strip white backgrounds from signature or logo PNGs first so no rectangular halo hides the image beneath.",
+          "Use percentage-based sizing on mixed camera folders containing both 1080×1920 vertical phone frames and 2400×1600 horizontal shots."
+        ]
       },
       {
-        heading: "Consistent Sizing Across Portrait and Landscape Folders",
+        heading: "Keep Original Clean Masters Separate",
         paragraphs: [
-          "Mixed product folders often mix `1080x1920` tall phone shots beside `2400x1600` DSLR horizontal shots. Hardcoding `36px` fixed text makes it gigantic on thumbnails and microscopic on RAW exports. Batch Watermark Studio scales watermark proportions cleanly relative to image width and packs all stamped outputs into one ZIP."
+          "Never overwrite your original un-watermarked folder. Export stamped copies with a clean suffix inside a ZIP archive so you can re-export crisp clean finals the moment a client approves or prints."
         ]
       }
     ],
@@ -332,97 +349,108 @@ export const BLOG_POSTS_PART_1: BlogArticle[] = [
   },
   {
     slug: "jpg-vs-png-vs-webp-vs-avif-format-comparison",
-    title: "JPG vs. PNG vs. WebP vs. AVIF: Picking One Format Without Breaking Portals",
-    seoTitle: "JPG vs PNG vs WebP vs AVIF Format Guide (2026 Tests) | imgtool.in",
-    seoDescription: "Head-to-head comparison of compression ratio, browser decode speed, transparency alpha channels, and where AVIF/WebP fail desktop or government forms.",
+    title: "JPG, PNG, WebP or AVIF: Which Format to Pick, Measured on Real Files",
+    seoTitle: "JPG vs PNG vs WebP vs AVIF — Real Measured Guide | imgtool.in",
+    seoDescription: "Actual disk-measured comparisons of PNG, MozJPEG, WebP, and AVIF across photographs and flat graphics, plus where WebP/AVIF still break older forms.",
     category: "Formats & Web",
     publishedAt: "2026-05-12",
-    updatedAt: "2026-12-13",
+    updatedAt: "2026-12-20",
     readingMinutes: 8,
     author: "Sandeep Singh",
     authorRole: "Founder & Developer, imgtool.in",
-    coverImage: "/images/blog/format-comparison-guide.jpg",
-    coverAlt: "Comparison chart contrasting JPG, PNG, WebP, and AVIF file properties and weights",
-    summary: "Modern web formats save massive bandwidth, but handing a raw .avif file to an older Word doc, print kiosk, or government upload page still ends in errors.",
+    coverImage: "/images/showcase/format-benchmark.jpg",
+    coverAlt: "Measured bar chart showing PNG 2.20 MB, WebP Q75 214 KB, MozJPEG Q82 244 KB, and AVIF Q60 183 KB on the stone bridge test photo",
+    summary: "Modern web formats save serious bandwidth on websites, yet handing a raw .avif file to a print kiosk or older form still ends in an error. Here are the measured numbers and practical rules.",
+    keyTakeaways: [
+      "On our 1344 × 756 stone bridge photo, AVIF Q60 led at 183 KB, WebP Q75 landed at 214 KB, MozJPEG Q82 hit 244 KB, and PNG sat at 2.20 MB.",
+      "On a smooth ceramic product shot (1200 px), AVIF Q50 dropped to just 26 KB — under one-third the size of JPEG (69 KB).",
+      "Keep JPG for exam portals, print kiosks, and email compatibility; save WebP or AVIF for fast websites."
+    ],
     sections: [
       {
-        heading: "Two Different Worlds: Fast Web Delivery vs. Universal Compatibility",
+        heading: "Two Separate Jobs: Web Speed vs. Universal Compatibility",
         paragraphs: [
-          "Chrome, Safari, Firefox, and Edge all decode WebP and AVIF natively now, which makes Google PageSpeed Insights push heavily toward 'Serve images in next-gen formats'. For websites, blogs, and Shopify galleries, converting hero images to WebP cuts bytes roughly a third below equivalent JPEG immediately.",
-          "Step outside a modern browser, though, into hospital upload forms, scholarship portals, print shop CorelDRAW machines, or older office tools, and `.webp` or `.avif` uploads trigger silent rejection."
-        ],
-        image: {
-          src: "/images/blog/ImageConvert.webp",
-          alt: "Batch image conversion workflow switching between JPG, PNG, and WebP locally",
-          caption: "Switching batches reliably between archival WebP/AVIF and portal-safe JPG/PNG without quality cliffs."
-        }
+          "Every major browser decodes WebP and AVIF natively today, so publishing hero photos and blog images in modern formats is one of the easiest Core Web Vitals wins available.",
+          "Step outside browsers, however — into hospital uploads, scholarship forms, CorelDRAW print shops, or older desktop software — and WebP or AVIF files regularly fail with vague format errors. Having two habits instead of one universal rule saves constant frustration: serve WebP/AVIF on websites, and keep clean JPG/PNG copies for forms and print."
+        ]
       },
       {
-        heading: "Format Behavior Matrix Across Real Criteria",
+        heading: "Side-by-Side Comparison Matrix",
         paragraphs: [
-          "Check every dimension before choosing a single default container for an entire project:"
+          "Every file size below comes from our actual sharp/libvips test set on disk rather than generalized textbook estimates."
         ],
         table: {
-          headers: ["Property", "JPG / JPEG", "PNG", "WebP", "AVIF"],
+          headers: ["Property", "JPG (MozJPEG)", "PNG", "WebP", "AVIF"],
           rows: [
-            ["Transparency (Alpha)", "No (flattens white/black)", "Yes (Lossless 32-bit)", "Yes (Lossy & Lossless)", "Yes (Lossy & Lossless)"],
-            ["Animation Support", "No", "Rare APNG", "Yes", "Yes"],
-            ["Gov / Bank Form Support", "100% Universal", "Selective", "Frequently rejected", "Almost never supported"],
-            ["Typical Size (1200px Photo)", "185 KB (q82)", "1.9 MB", "124 KB (q82)", "96 KB (q72)"],
-            ["Browser Encode Speed", "Instant", "Fast", "Fast", "Moderate (CPU heavy)"]
+            ["Transparency (Alpha)", "No", "Yes (lossless)", "Yes (both)", "Yes (both)"],
+            ["Gov / Bank Portal Support", "Universal", "Selective", "Often rejected", "Rarely accepted"],
+            ["Stone bridge (1344×756)", "244 KB (Q82)", "2.20 MB", "214 KB (Q75)", "183 KB (Q60)"],
+            ["Indoor ceramic (1200 px)", "69 KB (Q82)", "922 KB", "46 KB (Q82)", "26 KB (Q50)"],
+            ["Flat UI card (1200×675)", "28 KB (Q82)", "34 KB", "15 KB (lossless)", "9 KB (Q60)"],
+            ["Encode Speed in Browser", "Instant", "Fast", "Fast", "Slower (CPU heavy)"]
           ]
         }
       },
       {
-        heading: "Where Vector SVG Beats All Four Raster Formats",
+        heading: "When Vector SVG Beats All Four Pixel Formats",
         paragraphs: [
-          "Icons, simple geometric illustrations, clean monochrome badges, and flat brand marks don't belong in raster pixel grids at all. Converting a flat high-contrast logo through Image to SVG Vector Tracer produces tiny mathematical paths that render tack-sharp on both a 32px tab favicon and a 10-foot conference banner."
-        ]
+          "Simple monochrome icons, crisp badges, and geometric company logos do not belong inside a fixed pixel grid. Tracing high-contrast flat marks into SVG paths keeps file sizes tiny and renders sharp edges equally well at 24 pixels in a browser tab or across a six-foot trade banner."
+        ],
+        image: {
+          src: "/images/blog/format-comparison-guide.jpg",
+          alt: "Overview chart comparing JPEG, PNG, WebP, and AVIF strengths across web delivery and transparency",
+          caption: "Use JPG for universal portals, PNG for alpha graphics, WebP as the balanced web default, and AVIF when every kilobyte counts."
+        }
       }
     ],
     relatedToolSlugs: ["image-converter", "webp-to-jpg", "avif-to-jpg", "vectorize-image"]
   },
   {
     slug: "how-to-compress-image-under-50kb-100kb-without-blur",
-    title: "Kilobyte vs. Kibibyte: Why 49.5 KB Sometimes Still Fails a '50 KB Max' Portal",
-    seoTitle: "Compress Photos Under 50KB & 100KB With Razor-Sharp Eyes | imgtool.in",
-    seoDescription: "Learn why Windows shows 49 KB when servers reject for >50,000 bytes, and how proportional cropping + binary quality search keeps faces crisp.",
+    title: "Kilobyte vs. Kibibyte: Why a 49.6 KB Photo Can Still Fail a '50 KB Max' Form",
+    seoTitle: "Compress Photos Under 50KB & 100KB Without Blur (KB vs KiB Trap) | imgtool.in",
+    seoDescription: "Why Windows shows 49.6 KB when servers reject files above 50,000 bytes, plus practical framing tips to keep portraits sharp below tight caps.",
     category: "Optimization",
     publishedAt: "2026-05-26",
-    updatedAt: "2026-12-15",
+    updatedAt: "2026-12-20",
     readingMinutes: 7,
     author: "Sandeep Singh",
     authorRole: "Founder & Developer, imgtool.in",
-    coverImage: "/images/blog/seo-image-optimization-featured.webp",
-    coverAlt: "Optimizing photo sharpness while compressing cleanly beneath strict 50KB limits",
-    summary: "Seeing '49.6 KB' in Windows Explorer yet getting 'File exceeds 50 KB' on a form is not a hallucination. It comes down to base-1000 vs base-1024 byte math.",
+    coverImage: "/images/showcase/compress-zoom-measured.jpg",
+    coverAlt: "Close-up masonry crop showing clean detail at higher quality versus visible JPEG blocks under heavy compression",
+    summary: "Seeing '49.6 KB' inside Windows Explorer only to get rejected with 'File must be under 50 KB' is not a bug on your end. It comes down to 1,000 bytes versus 1,024 bytes.",
+    keyTakeaways: [
+      "Windows counts 1 KB as 1,024 bytes (really KiB), while many web upload scripts enforce 50,000 decimal bytes.",
+      "Aim slightly below every hard limit: 46 KB for a 50 KB cap, 94 KB for 100 KB, and 17.5 KB for 20 KB.",
+      "Plain walls and tighter head crops free up roughly a third of the file budget for sharp facial features."
+    ],
     sections: [
       {
-        heading: "The 50,000 vs. 51,200 Byte Counting Trap",
+        heading: "The 50,000 vs. 51,200 Byte Counting Gap",
         paragraphs: [
-          "Windows File Explorer displays kibibytes (`1 KiB = 1,024 bytes`), calling a `50,800`-byte photo `49.6 KB`. Many backend validation scripts written in Java, PHP, or Node instead enforce `file.size <= 50 * 1000` (`50,000` decimal bytes).",
-          "That `1,200`-byte gap explains why dozens of applicants stare at a `49.6 KB` passport file wondering why the upload bar throws red errors ten minutes before midnight. Always dial target compressors slightly under ceiling (`46–48 KB` for 50 KB limits, or `18 KB` for 20 KB signature rules)."
+          "Windows File Explorer labels a 50,800-byte photo as 49.6 KB because it divides by 1,024 (kibibytes). Meanwhile, plenty of portal scripts written in Java, PHP, or JavaScript check whether file size stays below 50 × 1,000 = 50,000 bytes.",
+          "That quiet 1,200-byte difference trips up thousands of applicants every recruitment season. Always leave a 5% breathing cushion below any stated ceiling instead of aiming right at 49.9 KB."
         ]
       },
       {
-        heading: "Three Quick Adjustments That Save 35% of Bytes Before Compression",
+        heading: "Three Quick Fixes Before Pushing Quality Down",
         paragraphs: [
-          "Tight kilobyte ceilings punish noisy backgrounds. Empty textured brick walls, bright curtain folds, or huge shoulders consume real Huffman frequency bytes that could have kept your facial features sharp."
+          "Compression math hates clutter. Patterned curtains, brick walls, and oversized shoulders soak up bytes that should be spent keeping eyes and hair crisp."
         ],
         bullets: [
-          "Crop close from crown hairline down cleanly to collarbones (head occupying ~70% of height).",
-          "Swap chaotic wall textures to flat white/light blue inside AI Background Remover before compressing.",
-          "Pick progressive downscaling if dimensions exceed 1200 px; a sharp `450x580` photo at `44 KB` beats a blocked `3000x4000` file at `15%` quality every single time."
+          "Crop closer to head and shoulders first (head roughly 65–75% of height on ID frames).",
+          "Stand against a smooth light wall instead of textured wallpaper or foliage.",
+          "Step pixel width down toward the display requirement before dropping JPEG quality under 72%. A crisp 413 × 531 portrait at 18–32 KB beats a blocky 3000 × 4000 file at quality 12 every time."
         ]
       },
       {
-        heading: "Comparing Output Sharpness Visually First",
+        heading: "Watch Out for Hidden Minimum Floors Too",
         paragraphs: [
-          "Always zoom into iris reflections and hairline strands using an interactive split-slider before downloading. Our dedicated 50KB and 100KB tools embed binary quality search plus `<BeforeAfterSlider />` preview so blurry results never slip onto official applications."
+          "In our own passport portrait benchmark, cropping to 413 × 531 px and saving at MozJPEG quality 85 produced an 18 KB file — crystal clear, yet slightly below portals requiring a 20 KB minimum. Check both ends of the rule (for example, 20 KB to 50 KB) and nudge quality up slightly when your photo lands too light."
         ],
         callout: {
-          title: "Safe Target Formula",
-          body: "Strict 20 KB limit -> Aim 17.5 KB. Strict 50 KB limit -> Aim 46 KB. Strict 100 KB limit -> Aim 94 KB."
+          title: "Safe Target Cheatsheet",
+          body: "20 KB cap → target 17.5 KB. 50 KB cap → target 46 KB. 100 KB cap → target 94 KB. If a form requires 20–50 KB, target 32–44 KB."
         }
       }
     ],
@@ -430,50 +458,55 @@ export const BLOG_POSTS_PART_1: BlogArticle[] = [
   },
   {
     slug: "blur-vs-pixelate-vs-black-box-redaction-security",
-    title: "Gaussian Blur vs. Pixelate vs. Solid Blackout: Which Censoring Can Actually Be Reversed?",
-    seoTitle: "Why Blur & Pixelation Fail for Secret Redaction (Security Proof) | imgtool.in",
-    seoDescription: "Security breakdown showing why weak Gaussian blur and tiny pixel blocks let recovery tools reconstruct Aadhaar digits and printed numbers.",
+    title: "Blur vs. Pixelate vs. Solid Blackout: Which Redaction Can Actually Be Reversed?",
+    seoTitle: "Blur vs Pixelate vs Solid Black Box — Redaction Security Guide | imgtool.in",
+    seoDescription: "A real three-panel test on a mock vehicle plate explaining why mild Gaussian blur and tiny mosaic grids leak guessable text, while solid blackout destroys pixels permanently.",
     category: "Privacy & Security",
     publishedAt: "2026-06-09",
-    updatedAt: "2026-12-10",
+    updatedAt: "2026-12-20",
     readingMinutes: 7,
     author: "Sandeep Singh",
     authorRole: "Founder & Developer, imgtool.in",
-    coverImage: "/images/blog/redaction-security-comparison.jpg",
-    coverAlt: "Side-by-side security test comparing Gaussian blur, mosaic pixelation, and solid black box redaction",
-    summary: "Swirling or lightly blurring Aadhaar digits, credit card numbers, or emails in a phone markup app leaks readable entropy. Here is why solid flat masks remain the only safe standard.",
+    coverImage: "/images/showcase/redaction-demo.jpg",
+    coverAlt: "Three-panel real crop comparison showing Gaussian blur, mosaic pixelate, and solid blackout box on a silver car mock license plate",
+    summary: "Lightly blurring an ID digit, OTP, or license plate feels safe until you compare how much readable contrast stays behind. Solid flat blackout remains the only irreversible option.",
+    keyTakeaways: [
+      "Gaussian blur and fine pixelation preserve predictable tonal averages that match fixed-width fonts like ID digits and plates.",
+      "Solid flat black rectangles (#000000 at 100% opacity) overwrite the underlying RGB pixels completely.",
+      "Always pair redaction with EXIF stripping so no unedited thumbnail stays hidden inside the JPEG header."
+    ],
     sections: [
       {
-        heading: "Why 'Reversing Blur' Is Simple Math, Not Hollywood Fiction",
+        heading: "Why 'De-Blurring' Works on Numbers and Short Text",
         paragraphs: [
-          "Both Gaussian blur and square mosaic pixelation act as deterministic mathematical filters over fixed grid templates. On standardized fixed-width fonts like Aadhaar numbers, OTP messages, and bank routing codes, blurred gray pixel shades correlate uniquely with exact characters `0` through `9`.",
-          "Researchers routinely train dictionary-matching attacks that sweep through digits `0000`–`9999`, blur/pixelate every candidate template at matching block sizes, and match pixel averages until the secret string pops cleanly out of the censored rectangle."
+          "You do not need magic software to read lightly censored numbers. Both Gaussian blur and small-block mosaic filters are predictable math applied to a grid. On standard uniform fonts — Aadhaar numbers, card digits, license plates, or printed emails — each blurred character leaves a subtly distinct brightness signature.",
+          "Look closely at panel 1 of the test photo above. Even with Gaussian blur applied across our mock plate, the spacing and dark/light rhythm of the characters remain faintly visible. Attackers exploit that exact predictability by blurring candidate strings with matching settings and comparing pixel blocks until the closest match wins."
         ]
       },
       {
-        heading: "Security Comparison Across All Three Methods",
+        heading: "Which Method Fits Which Real-World Photo",
         paragraphs: [
-          "Match your redaction style cleanly to whether data is casual street anonymity or truly confidential PII:"
+          "Match your censoring style to the real risk instead of reaching for mild blur by habit:"
         ],
         table: {
-          headers: ["Redaction Mode", "Reconstructible?", "Ideal Real-World Use"],
+          headers: ["Method", "Can It Leak Data?", "Where It Makes Sense"],
           rows: [
-            ["Mild Gaussian Blur", "Frequently YES for numbers & URLs", "Soft background privacy behind non-sensitive objects"],
-            ["Large-Block Pixelation (16px+)", "Occasionally for predictable digit grids", "Street crowd faces, license plates at distance"],
-            ["Solid Flat Black Fill (`#000000`)", "ZERO Recovery Possible", "Aadhaar/PAN numbers, OTPs, home addresses, bank balances"]
+            ["Gaussian Blur", "Yes on sharp digits, short text & logos", "Soft background privacy or casual social snapshots"],
+            ["Mosaic Pixelation", "Risky with small blocks on known fonts", "Crowd faces or distant backgrounds at coarse block size"],
+            ["Solid Flat Blackout (100% opaque)", "No — original RGB data overwritten", "Aadhaar/PAN numbers, OTPs, phone numbers, bank balances, addresses"]
           ]
         }
       },
       {
-        heading: "Two Additional Leaks People Miss While Redacting",
+        heading: "Two Common Redaction Mistakes Beyond the Brush",
         paragraphs: [
-          "Even solid black markers fail if applied with a translucent brush (`alpha = 0.85`, notoriously abused in older iOS Markup screenshots where brightening contrast reveals text right underneath the black stroke!) or if the original unredacted screenshot stays cached inside the JPEG EXIF thumbnail.",
-          "imgtool.in's Blur & Redact studio draws 100% opaque solid RGB `#000000` flat rects directly onto flattened Canvas buffers and strips every EXIF APP1 block automatically on save."
+          "First: translucent markers. Phone markup highlighters default below 100% opacity, meaning anyone bumping exposure and contrast in a basic viewer can read faint dark text straight through the 'black' swipe. Always use a true opaque flat rectangle.",
+          "Second: leftover EXIF thumbnails. Some desktop photo editors crop or paint over the main frame while leaving the original unredacted mini-preview embedded inside the JPEG APP1 block. Re-exporting from a flattened HTML5 Canvas drops all APP1 metadata automatically."
         ],
         image: {
-          src: "/images/blog/exif-gps-privacy-diagram.jpg",
-          alt: "Paired EXIF metadata cleaning alongside permanent flat pixel redaction",
-          caption: "Permanent flat-canvas blackout deletes underlying RGB pixels while metadata stripping clears EXIF thumbnails."
+          src: "/images/blog/redaction-security-comparison.jpg",
+          alt: "Technical comparison chart showing Gaussian blur, mosaic pixelate, and irreversible solid blackout masking guidelines",
+          caption: "When publishing anything containing personal identifiers, confirm the redaction is 100% opaque and re-check the exported image before sending."
         }
       }
     ],

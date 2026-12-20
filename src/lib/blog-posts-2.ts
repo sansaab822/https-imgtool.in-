@@ -3,88 +3,100 @@ import type { BlogArticle } from "./blog-types";
 export const BLOG_POSTS_PART_2: BlogArticle[] = [
   {
     slug: "ssc-upsc-ibps-pan-card-photo-rules-complete-checklist",
-    title: "SSC, UPSC, IBPS & PAN Photo Checklist: Framing, Lighting, and Size Sanity Check",
-    seoTitle: "SSC, UPSC, IBPS & PAN Card Photo Checklist (NSDL/UTIITSL) | imgtool.in",
-    seoDescription: "Exact millimeter proportions, NSDL 213x213 300 DPI rules, UTIITSL 600 DPI signatures, glasses glare pitfalls, and SSC date-strip guidance.",
+    title: "SSC, UPSC, IBPS & PAN Photo Checklist: Framing, Lighting, and File Specs",
+    seoTitle: "SSC, UPSC, IBPS & PAN Card Photo Checklist (Protean & UTIITSL) | imgtool.in",
+    seoDescription: "Exact millimeter framing, 300/600 DPI PAN rules for Protean (NSDL) and UTIITSL, glasses glare pitfalls, and a pre-upload sanity checklist.",
     category: "Exam & ID Guides",
     publishedAt: "2026-06-22",
-    updatedAt: "2026-12-15",
+    updatedAt: "2026-12-20",
     readingMinutes: 8,
     author: "Sandeep Singh",
     authorRole: "Founder & Developer, imgtool.in",
-    coverImage: "/images/tools/passport-photo-example.png",
-    coverAlt: "Official 35x45mm biometric head proportion and studio background layout",
-    summary: "Every year candidates get application notices for glazed spectacles, cropped ear tips, or missing 300 DPI metadata on PAN forms. Walk through this 2-minute checklist before hitting Submit.",
+    coverImage: "/images/showcase/passport-sheet-demo.jpg",
+    coverAlt: "Clean studio portrait framed at 35x45mm 300 DPI alongside a tiled 4x6 print sheet",
+    summary: "Applications rarely get rejected over complicated rules — it is usually flash glare on glasses, a slightly trimmed ear, a wrong DPI tag, or submitting an NSDL-sized file on UTIITSL.",
     keyTakeaways: [
-      "Protean (NSDL) e-PAN enforces strict `213 x 213 px`, `300 DPI`, under `30 KB` photo bounds; UTIITSL asks for `600 DPI` black-ink signatures.",
-      "Avoid studio flash glare across eyeglasses; removing glasses altogether avoids automated AI glare flags on visa and exam portals.",
-      "Wait to add Date-of-Photo captions until verifying whether the specific notice requires plain unmarked portraits or dated labels."
+      "Protean (NSDL) expects 213 × 213 px at 300 DPI under 30 KB; UTIITSL expects 600 DPI black-and-white scans for signatures.",
+      "Stand three feet away from a plain wall in soft window daylight to avoid dark flash halos behind your ears.",
+      "Confirm whether the specific exam brochure wants a plain portrait or a printed Name/Date strip before adding text."
     ],
     sections: [
       {
-        heading: "Protean (NSDL) vs. UTIITSL PAN Card Differences",
+        heading: "Protean (NSDL) vs. UTIITSL: Do Not Mix the Two Presets",
         paragraphs: [
-          "Applying for a PAN card online routes applicants through one of two distinct portals, Protean (formerly NSDL) or UTIITSL, and their validation engines refuse each other's presets.",
-          "Protean asks for a square `3.5 x 2.5 cm` / `213 x 213 px` (`300 DPI`) portrait JPEG strictly beneath `30 KB`, paired with a `2 x 4.5 cm` (`1023 x 445 px`) signature under `60 KB`. UTIITSL similarly checks `213 x 213 px` at `300 DPI` on photos while demanding high-density `600 DPI` monochrome black-and-white scanning on signatures under `60 KB`."
+          "Applying for or updating a PAN card online sends you through either Protean (formerly NSDL) or UTIITSL, and their upload validators enforce slightly different density and dimension checks.",
+          "Uploading a 200 DPI color signature onto UTIITSL often triggers immediate rejection, even when it looks perfectly legible on screen. Match the exact portal before exporting."
         ],
         table: {
-          headers: ["Portal Asset", "NSDL (Protean)", "UTIITSL Spec", "Critical Trap"],
+          headers: ["Asset", "Protean (NSDL)", "UTIITSL", "Common Rejection Cause"],
           rows: [
-            ["Applicant Photograph", "213 x 213 px | 300 DPI | <30 KB", "213 x 213 px | 300 DPI | <30 KB", "Re-saving elsewhere wipes 300 DPI tag"],
-            ["Applicant Signature", "1023 x 445 px (2x4.5cm) | 200 DPI | <60 KB", "4.5 x 2 cm B&W | 600 DPI | <60 KB", "Blue pen / gray paper gets flagged on UTIITSL"]
+            ["Photograph", "213 × 213 px · 300 DPI · <30 KB", "213 × 213 px · 300 DPI · <30 KB", "Online editors resetting DPI back to 72/96"],
+            ["Signature", "1023 × 445 px (2×4.5 cm) · 200 DPI · <60 KB", "4.5 × 2 cm B&W · 600 DPI · <60 KB", "Faint blue ink or grey shadow on paper"]
           ]
         }
       },
       {
-        heading: "Studio Framing Mistakes That Trigger Manual Rejection",
+        heading: "Lighting & Framing Errors Human Reviewers Flag",
         paragraphs: [
-          "Even when file size and resolution pass automated script checks, human scrutinizers reject photos containing three visual defects: heavy shadow halos directly behind ears (caused by standing inches in front of a living room wall with flash), thick sunglasses or mirror reflection across spectacles, and slanted head posture.",
-          "Take the source shot three feet away from a plain matte white wall in balanced frontal window light, crop cleanly so head and neck take ~70% of vertical frame height, and fix dull background tones cleanly using AI Background Remover switched onto pure `#FFFFFF` white."
+          "Even when your file clears every automated byte check, manual scrutineers bounce photos with four recurring defects: heavy shadow directly behind the head from standing close to a wall with flash, white glare spots covering eyes inside eyeglasses, tilted shoulders or cropped ear tips, and dark patterned backgrounds.",
+          "Here is the easiest phone setup that passes consistently: stand facing a bright window (never with the window behind you), step three feet forward from a plain matte white or cream wall, ask someone to hold the camera at eye level using 2× zoom so proportions look natural, and keep a relaxed closed-mouth expression. Remove spectacles briefly if indoor reflections bounce off the lenses."
         ],
         image: {
-          src: "/images/blog/resize-govt-exam-forms.webp",
-          alt: "Aligning face framing and clean studio white backdrop for exam portals",
-          caption: "Centered ear-to-ear framing against flat white illumination avoids automated rejection flags."
+          src: "/images/editorial/portrait.jpg",
+          alt: "Example front-facing studio portrait against a flat neutral wall with even natural lighting and both ears visible",
+          caption: "Even frontal light, calm neutral wall, relaxed shoulders, and both ears clearly visible."
         }
+      },
+      {
+        heading: "Two-Minute Sanity Check Before Clicking Submit",
+        paragraphs: [
+          "Open your final exported file directly in File Explorer or Preview before uploading. Confirm the extension is genuine .jpg (not renamed PNG), inspect file size in both bytes and KB, verify the DPI tag in Properties → Details if applying for PAN or a visa, and double-check the brochure before adding any Name/Date banner on exam portraits."
+        ]
       }
     ],
     relatedToolSlugs: ["pan-card-photo", "government-photo-resizer", "ssc-photo-date-adder", "bg-remover"]
   },
   {
     slug: "heic-vs-jpg-iphone-photos-compatibility-guide",
-    title: "iPhone .HEIC Photos Failing Uploads? How Client-Side Decoding Converts Apple Files Safely",
-    seoTitle: "Why iPhone HEIC Photos Fail Windows & Forms (+ Clean JPG Fix) | imgtool.in",
-    seoDescription: "Understand Apple HEIF/HEIC container benefits, display P3 colorspace shifts, and instant offline HEIC to JPG conversion inside Chrome or Firefox.",
+    title: "iPhone .HEIC Photos Failing Uploads? How to Convert Safely Without Cloud Queues",
+    seoTitle: "Why iPhone HEIC Files Fail Windows & Forms (+ Local JPG Fix) | imgtool.in",
+    seoDescription: "Understand Apple HEIC/HEIF containers, why portals reject them, how to change the iPhone Camera setting, and how offline browser decoding works.",
     category: "Formats & Web",
     publishedAt: "2026-07-08",
-    updatedAt: "2026-12-09",
+    updatedAt: "2026-12-20",
     readingMinutes: 6,
     author: "Sandeep Singh",
     authorRole: "Founder & Developer, imgtool.in",
-    coverImage: "/images/blog/heic-to-jpg-compatibility.jpg",
-    coverAlt: "iPhone HEIC photo compatibility bridge into standard JPG for Windows and portals",
-    summary: "iPhones save sharp half-size photos using HEIF compression, until you plug the cable into Windows or try uploading a mark sheet photo to a college portal.",
+    coverImage: "/images/editorial/phone.jpg",
+    coverAlt: "Person outdoors holding a smartphone in landscape mode photographing sunlit terracotta arches",
+    summary: "iPhones capture crisp half-size photos in HEIC format — right until you plug into a Windows PC or try uploading a document snapshot to a college portal.",
+    keyTakeaways: [
+      "HEIC wraps H.265/HEVC intra-frame compression plus portrait depth maps, saving roughly half the phone storage of standard JPEG.",
+      "Outside Apple devices, many government, HR, and university portals reject .heic extensions immediately.",
+      "Switching iOS Camera Formats to 'Most Compatible' fixes future photos; use local WebAssembly conversion for folders you already shot."
+    ],
     sections: [
       {
-        heading: "Why Apple Swapped JPEG for HEIC",
+        heading: "Why Apple Left JPEG Behind",
         paragraphs: [
-          "Introduced in iOS 11, Apple's High Efficiency Image Container (`.heic`) wraps modern H.265/HEVC intra-frame compression alongside 10-bit Display P3 color depth and iOS portrait depth maps. A 12-megapixel camera frame shrinks roughly 45% smaller than a classic 8-bit JPEG while retaining richer shadow gradations.",
-          "The problem sits entirely outside Apple's garden. Microsoft Windows doesn't preview `.heic` thumbnails cleanly without third-party store codecs, and almost every HR, university, and tax upload portal drops an 'Unsupported File Extension' alert immediately."
+          "Starting with iOS 11, Apple adopted High Efficiency Image Container (.heic) to store 10-bit color ranges, Live Photo stills, and portrait depth data inside dramatically smaller files. For everyday iPhone storage and iCloud backups, that trade-off works wonderfully.",
+          "The friction only shows up when files leave Apple's ecosystem. Windows machines often ask for a paid codec store add-on just to show thumbnails, and older web upload forms hardcode an allowlist of .jpg and .png only."
         ],
         image: {
-          src: "/images/blog/ImageConvert.webp",
-          alt: "Local browser conversion pipeline transforming HEIC streams cleanly into standard JPG",
-          caption: "Converting iPhone HEIC captures cleanly into crisp 92% sRGB JPEGs without remote storage."
+          src: "/images/blog/heic-to-jpg-compatibility.jpg",
+          alt: "Flow diagram illustrating client-side conversion from iPhone HEIC photos to standard JPG for Windows, Android, and portals",
+          caption: "Decoding HEIC directly inside browser RAM keeps private family photos off third-party conversion servers."
         }
       },
       {
-        heading: "Fixing Future Captures Directly on iPhone vs. Batch Converting Existing Folders",
+        heading: "Stop New Captures From Saving HEIC vs. Converting Old Batches",
         paragraphs: [
-          "On your iPhone itself, opening Settings -> Camera -> Formats -> Most Compatible forces every new shutter click into standard `.jpg` right on the phone (at slightly larger iCloud storage cost). For hundreds of photos already sitting in Downloads or AirDrop folders, `imgtool.in`'s HEIC to JPG Converter uses an in-browser WebAssembly HEVC decoder (`heic2any`) so private family pictures never upload across the internet."
+          "If you regularly upload phone photos onto office portals or Windows laptops, open iPhone Settings → Camera → Formats and switch from High Efficiency to Most Compatible. Every new photo saves directly as standard JPEG from then on.",
+          "For existing folders of AirDropped or backed-up HEIC pictures, use our HEIC to JPG converter. It runs a WebAssembly HEVC decoder directly in your tab, strips Apple sidecar headaches, and packages converted 92% sRGB JPEGs into one downloadable ZIP without uploading personal photos anywhere."
         ],
         callout: {
-          title: "Tip for iPhone Safari Users",
-          body: "When picking photos from iOS Photos inside mobile Safari, iOS often converts HEIC to JPEG automatically unless you specifically pick 'Actual Size / Current Format' from Options at the bottom of the iOS photo picker."
+          title: "Quick iPhone Safari note",
+          body: "When uploading straight from Apple Photos inside Safari, iOS automatically transcodes HEIC to JPEG in most standard file pickers unless you explicitly tap Options → Current format."
         }
       }
     ],
@@ -92,44 +104,55 @@ export const BLOG_POSTS_PART_2: BlogArticle[] = [
   },
   {
     slug: "passport-photo-sizes-by-country-india-us-uk-schengen",
-    title: "Global Passport & Visa Photo Specs: India, US, UK, Schengen, Canada & DIY 4x6 Printing",
-    seoTitle: "Passport Photo Size Chart by Country (India, US, UK, Schengen) | imgtool.in",
-    seoDescription: "Exact millimeter, inch, and 300 DPI pixel tables for Indian Passport/OCI, US 2x2 DS-160, Schengen Visa, UK, and Canada PR—plus ₹10 4x6 lab printing.",
+    title: "Passport & Visa Photo Sizes by Country: India, US, UK, Schengen, Canada & 4×6 Printing",
+    seoTitle: "Passport Photo Size Chart: India, US, UK, Schengen & Canada | imgtool.in",
+    seoDescription: "Exact millimeter cuts, 300 DPI pixel grids, and biometric head-height rules for Indian Passport/OCI, US DS-160, Schengen, UK, and Canada PR — plus 4x6 sheet printing.",
     category: "Exam & ID Guides",
     publishedAt: "2026-07-24",
-    updatedAt: "2026-12-14",
+    updatedAt: "2026-12-20",
     readingMinutes: 8,
     author: "Sandeep Singh",
     authorRole: "Founder & Developer, imgtool.in",
     coverImage: "/images/blog/correct-cropping.webp",
-    coverAlt: "Biometric head alignment lines for clean passport photo cropping",
-    summary: "Printing 8 copies of a passport sheet costs ₹10 at a neighborhood photo lab if you tile them onto a proper 4x6 inch 300 DPI canvas beforehand. Here are the global biometric specs.",
+    coverAlt: "Real passport portrait showing 2x2 inch dimensions and eye-height biometric framing lines",
+    summary: "Consulates reject more passport photos for wrong head-to-frame height than background color. Here are the verified sizes — and how to fit 8 copies on one inexpensive 4×6 lab print.",
+    keyTakeaways: [
+      "Indian Passport/Schengen/UK use 35 × 45 mm (413 × 531 px at 300 DPI); US/Indian OCI use 2 × 2 inches (600 × 600 px).",
+      "Canada PR uses a noticeably taller 50 × 70 mm frame (591 × 827 px at 300 DPI).",
+      "Tile eight copies onto one calibrated 1800 × 1200 px (4×6 in) 300 DPI sheet and ask any print shop for 'Actual Size / No Border Crop'."
+    ],
     sections: [
       {
-        heading: "Biometric Specs by Country (300 DPI Equivalent)",
+        heading: "Biometric Dimensions at a Glance (300 DPI Equivalents)",
         paragraphs: [
-          "International consulates reject photos more often for wrong head-to-frame height percentages than background color. Use the reference dimensions below when framing faces:"
+          "Match both the outer cut size and the head-height rule before printing or uploading to an embassy portal. Always check your destination consulate's latest checklist right before submission, especially for eyeglasses and neutral background color."
         ],
         table: {
-          headers: ["Destination", "Physical Cut Size", "300 DPI Pixel Grid", "Key Biometric Mandate"],
+          headers: ["Destination", "Physical Size", "300 DPI Pixels", "Key Requirement"],
           rows: [
-            ["India (Passport / Visa)", "2x2 in (OCI/Visa) / 35x45 mm", "600x600 / 413x531 px", "Pure white background; 70% face coverage"],
-            ["United States (DS-160)", "2 x 2 inches (51 x 51 mm)", "600 x 600 px (up to 1200)", "Eye line 56–69% from bottom edge; plain white"],
-            ["Schengen Visa (EU)", "35 x 45 mm", "413 x 531 px", "Head length 32–36 mm (chin to crown)"],
-            ["United Kingdom", "35 x 45 mm", "413 x 531 px", "Plain light grey or cream neutral backdrop"],
-            ["Canada PR / Visa", "50 x 70 mm", "591 x 827 px", "Neutral expression; mouth closed; clean shoulders"]
+            ["India (Passport / Form)", "35 × 45 mm", "413 × 531 px", "Plain white backdrop · clear shoulders"],
+            ["India OCI / Visa & US DS-160", "2 × 2 in (51 × 51 mm)", "600 × 600 px", "Eyes 56–69% up from bottom · white bg"],
+            ["Schengen Visa (EU)", "35 × 45 mm", "413 × 531 px", "Head 32–36 mm chin to crown · neutral"],
+            ["United Kingdom", "35 × 45 mm", "413 × 531 px", "Light grey or cream neutral backdrop"],
+            ["Canada PR / Visa", "50 × 70 mm", "591 × 827 px", "Neutral expression · closed mouth"]
           ]
-        },
-        image: {
-          src: "/images/tools/passport-photo-example.png",
-          alt: "Tiled multi-copy passport print sheet arranged on 4x6 inch paper",
-          caption: "Tiling spaced 35x45mm cutouts evenly across a calibrated 300 DPI 4x6 or A4 photo sheet."
         }
       },
       {
-        heading: "Saving Money With Exact 4x6 & A4 Lab Sheets",
+        heading: "Why Tiling Onto a 4×6 Sheet Beats Paying Full Studio Rates",
         paragraphs: [
-          "Shoot against an evenly lit white bedroom wall using your phone's rear camera at 2x zoom (stepping back five feet eliminates nose wide-angle distortion). Trim with Face Extractor or our interactive Passport Photo Maker, switch background cleanup if needed, and export a 1200 x 1800 px `4x6` sheet holding eight razor-sharp cuts ready to print at any glossy kiosk for standard photo-print pricing."
+          "Once you have a sharp front-facing portrait taken at 2× zoom about five feet from a plain wall, you do not need expensive software to prepare a print sheet. Tiling eight spaced copies onto a calibrated 4×6 inch canvas (1800 × 1200 px at 300 DPI) costs roughly ₹10 at a neighborhood photo lab — just tell the operator to print 'Actual Size / Do Not Fit or Crop'."
+        ],
+        image: {
+          src: "/images/showcase/passport-sheet-demo.jpg",
+          alt: "Real 35x45mm studio portrait beside an eight-copy 4x6 inch 300 DPI print sheet layout",
+          caption: "Subtle outer cut margins make scissor trimming straightforward without clipping ear clearance."
+        }
+      },
+      {
+        heading: "Checking Head Proportions Before Exporting",
+        paragraphs: [
+          "Most rejections happen because applicants crop too close (cutting hair volume or chin shadows) or stand too far away (leaving half the frame empty wall). Keep crown-to-chin spanning roughly 65% to 75% of the frame height, check that both ears remain symmetrically visible, and leave a crisp sliver of backdrop above the top of your hair."
         ]
       }
     ],
@@ -137,39 +160,50 @@ export const BLOG_POSTS_PART_2: BlogArticle[] = [
   },
   {
     slug: "how-client-side-browser-processing-protects-your-documents",
-    title: "Inside Zero-Upload Architecture: Verifying Whether an Online Tool Actually Keeps Files Local",
-    seoTitle: "How Browser-Side Processing Works (Network Tab Verification Guide) | imgtool.in",
-    seoDescription: "Don't trust 'We delete files after 1 hour' claims blindly. Learn how DevTools Network tabs and Airplane Mode prove genuine local Canvas/WASM compute.",
+    title: "How to Check If an 'Offline' Tool Actually Uploads Your Files (15-Second Test)",
+    seoTitle: "Verify Zero-Upload Browser Tools With DevTools & Airplane Mode | imgtool.in",
+    seoDescription: "A plain-English explanation of client-side Canvas, WebAssembly, and WebCrypto processing — plus two quick tests that catch fake 'auto-deleted' upload sites.",
     category: "Privacy & Security",
     publishedAt: "2026-08-10",
-    updatedAt: "2026-12-12",
+    updatedAt: "2026-12-20",
     readingMinutes: 7,
     author: "Sandeep Singh",
     authorRole: "Founder & Developer, imgtool.in",
     coverImage: "/images/blog/client-side-ram-architecture.jpg",
-    coverAlt: "Architectural diagram showing local HTML5 Canvas, PDF.js, and WebCrypto processing without backend uploads",
-    summary: "Every third web utility claims '100% secure automatic deletion', yet a quick peek in Chrome DevTools reveals multi-megabyte POST uploads firing behind the spinner.",
+    coverAlt: "Comparison diagram showing files uploaded to remote cloud storage versus processed locally in browser RAM",
+    summary: "Plenty of free utilities slap 'We delete files after 1 hour' on the footer while silently uploading full Aadhaar scans and bank PDFs over POST requests. Here is how to check in 15 seconds.",
+    keyTakeaways: [
+      "Server-side 'auto delete' still asks you to trust CDN caches, logs, backups, and cloud bucket permissions.",
+      "Press F12 → Network → Fetch/XHR before dropping a test file to spot hidden multi-megabyte uploads.",
+      "Even simpler: load the page, switch off Wi-Fi, and run the tool. True local utilities finish without blinking."
+    ],
     sections: [
       {
-        heading: "Why 'Auto-Deleted After 1 Hour' Isn't Good Enough for Identity Scans",
+        heading: "Why 'Deleted After One Hour' Still Means Someone Else Held Your Copy",
         paragraphs: [
-          "Traditional server-side PDF mergers and background removers upload your Aadhaar PDF, medical report, or salary slip into temporary cloud buckets (`S3` or `tmp`) across shared infrastructure. You take a complete stranger's word that access logs, CDN proxies, backup snapshots, or crash dumps don't retain fragments.",
-          "Modern browsers already include hardware-accelerated 2D Canvas, WebGL/WebGPU (`Three.js`), `window.crypto.subtle` AES-256 cryptography, and WebAssembly engines capable of decoding PDFs, MP4 video frames, and AI segmentation models directly inside your laptop or phone RAM."
+          "When a traditional file converter shrinks an image or merges a bank statement, your browser uploads the raw file onto a remote server queue. Even well-intentioned teams deal with access logs, temporary disk folders, proxy buffers, and backup snapshots.",
+          "For public memes or landscape wallpapers, that risk is tiny. For e-Aadhaar cards, salary slips, PAN scans, property agreements, and family portraits, avoiding the upload altogether is dramatically safer. Modern browsers already bundle fast 2D Canvas, WebAssembly codecs, PDF rendering, and hardware-accelerated WebCrypto AES-256 right inside device memory."
         ]
       },
       {
-        heading: "The 15-Second Verification Test Anyone Can Run",
+        heading: "Two Quick Tests Anyone Can Run (Including on imgtool.in)",
         paragraphs: [
-          "Never believe a privacy badge blindly on imgtool.in or anywhere else—verify it directly in two ways:"
+          "Never take a green privacy badge at face value — test it directly:"
         ],
         bullets: [
-          "DevTools Network Audit: Open `F12` -> Network tab -> filter by `Fetch/XHR` -> drop a 15 MB PDF or selfie into any tool. On true client-side utilities like imgtool.in, zero file upload `POST` requests leave your tab.",
-          "Physical Airplane Test: Load `/image-compressor` or `/protect-image` cleanly, turn Wi-Fi completely OFF, then process files and download outputs normally. Cloud queues stall immediately; browser-native tools finish instantly."
+          "DevTools Network check: Press F12, open the Network tab, filter by Fetch/XHR, and drop a large sample image or PDF into the tool. True local tools show zero outgoing POST upload payloads.",
+          "Airplane-mode check: Open any page like /image-compressor or /merge-pdf, wait for it to finish loading, turn Wi-Fi completely off, then compress or merge files and download the output normally. Server-backed sites stall instantly."
+        ]
+      },
+      {
+        heading: "The One Exception to Know Honestly",
+        paragraphs: [
+          "First-time AI Background Removal downloads its neural segmentation model weights once from a CDN into your browser cache (just like downloading a web font or JS library). Your actual photograph is never sent anywhere — all mask inference runs locally on your own CPU/GPU inside the tab."
         ],
         image: {
           src: "/images/blog/exif-gps-privacy-diagram.jpg",
-          alt: "Verifying local privacy with zero network file transmission",
-          caption: "Testing network isolation ensures GPS tags, ID cards, and private documents stay strictly in tab memory."
+          alt: "Diagram showing EXIF metadata stripped directly on device with zero file transmission",
+          caption: "Once code loads, file decoding, metadata cleaning, and PDF assembly stay inside local tab memory."
         }
       }
     ],
@@ -177,115 +211,124 @@ export const BLOG_POSTS_PART_2: BlogArticle[] = [
   },
   {
     slug: "social-media-image-sizes-guide-2026",
-    title: "Aspect Ratios That Don't Get Cropped: Practical 2026 Dimensions for Instagram, YouTube & LinkedIn",
-    seoTitle: "Social Media Image & Video Thumbnail Sizes Checklist (2026) | imgtool.in",
-    seoDescription: "Exact feed ratios, WhatsApp link previews, YouTube 16:9 thumbnails, Reels 9:16 frames, and preventing heavy social platform re-compression.",
+    title: "Social Media Image Sizes That Avoid Awkward Auto-Cropping (2026 Reference)",
+    seoTitle: "Social Media Image Sizes: Instagram, YouTube, LinkedIn & WhatsApp | imgtool.in",
+    seoDescription: "Exact pixel dimensions and safe aspect ratios for Instagram 4:5 posts, Reels/Shorts 9:16, YouTube 1280x720 thumbnails, and LinkedIn previews.",
     category: "Optimization",
     publishedAt: "2026-08-24",
-    updatedAt: "2026-12-11",
+    updatedAt: "2026-12-20",
     readingMinutes: 6,
     author: "Sandeep Singh",
     authorRole: "Founder & Developer, imgtool.in",
-    coverImage: "/images/blog/hero-background.webp",
-    coverAlt: "Clean multi-ratio layout workspace for resizing social banners and video stills",
-    summary: "Instagram crunches oversized 4000px images clumsily, often blurring crisp product text. Uploading exact target widths keeps compression clean on their end.",
+    coverImage: "/images/showcase/crop-aspect-demo.jpg",
+    coverAlt: "Landscape photograph overlaid with 16:9 YouTube, 1:1 square, and 4:5 Instagram portrait crop frames",
+    summary: "Uploading raw 4000 px phone shots directly into Instagram or LinkedIn invites aggressive server re-compression and clipped edges. Pre-sizing cleanly takes ten seconds.",
+    keyTakeaways: [
+      "Instagram tall feed posts perform cleanly at 4:5 (1080 × 1350 px); avoid extreme wide crops that shrink into narrow bands on phones.",
+      "Keep critical faces and titles inside the central 1:1 square if a post may appear inside both grid previews and feeds.",
+      "Export YouTube thumbnails at 1280 × 720 px in crisp JPG/PNG under 2 MB for legible small mobile text."
+    ],
     sections: [
       {
-        heading: "Platform Reference Table (Current Safe Margins)",
+        heading: "Practical Reference Dimensions",
         paragraphs: [
-          "Match your export ratio cleanly before hitting Publish so platform thumbnails don't slice heads off in profile grids:"
+          "Exact pixel sizes shift slightly every year as apps refresh profile grids, so focus on clean native ratios and adequate sharpness rather than chasing obscure decimals."
         ],
         table: {
-          headers: ["Platform Slot", "Ratio", "Pixel Sweet Spot", "Best Workflow Tool"],
+          headers: ["Placement", "Aspect Ratio", "Recommended Pixels", "Helpful Tip"],
           rows: [
-            ["Instagram Tall Feed Post", "4 : 5", "1080 x 1350 px", "Crop Image (4:5) + Resize"],
-            ["Reels / Shorts / WhatsApp Status", "9 : 16", "1080 x 1920 px", "Slideshow Maker (9:16) / Crop"],
-            ["YouTube Video Thumbnail", "16 : 9", "1280 x 720 px", "Extract Video Frames + Add Text"],
-            ["LinkedIn Article / Link Share", "1.91 : 1", "1200 x 628 px", "Resize / Add Text Callout"],
-            ["Profile Avatar Circle", "1 : 1", "512 x 512 px", "Face Extractor / Circle Crop"]
+            ["Instagram Feed (Tall)", "4 : 5", "1080 × 1350 px", "Maximizes screen presence without getting clipped"],
+            ["Instagram Square / Carousel", "1 : 1", "1080 × 1080 px", "Predictable grid tile centering"],
+            ["Reels / Shorts / Status", "9 : 16", "1080 × 1920 px", "Keep text out of bottom caption & right button strips"],
+            ["YouTube Thumbnail", "16 : 9", "1280 × 720 px", "Stay under 2 MB; use high-contrast bold titles"],
+            ["LinkedIn / Blog Share Card", "1.91 : 1", "1200 × 630 px", "Matches standard OpenGraph link previews"],
+            ["Profile Avatar", "1 : 1", "512 × 512 px", "Leave headroom for circular avatar masks"]
           ]
-        },
-        image: {
-          src: "/images/tools/image-resizer-example.png",
-          alt: "Resizing and aspect-fitting photos cleanly onto social canvas sizes",
-          caption: "Exporting exact 1080px / 1280px widths avoids harsh server-side downscaling on Instagram and X."
         }
       },
       {
-        heading: "Why Exporting 1080px Sharp Beats Dumping Raw 4000px Camera Files",
+        heading: "Why Pre-Sizing to 1080 px Beats Uploading Raw 12 MP Files",
         paragraphs: [
-          "Upload a giant 7 MB camera photo directly into Instagram or WhatsApp Status and their aggressive server scaler clamps down hard, leaving muddy text around captions. Pre-sizing to clean `1080 px` width in sRGB JPG (`85–90%`) or PNG (for bold text quotes via Meme Generator / Add Text) hands their pipeline minimal work so final sharpness shines through cleanly."
+          "Hand a 6 MB, 4000 px camera file to Instagram or WhatsApp Status and the platform's automated scaler shrinks it aggressively under heavy time pressure — often leaving text edges fuzzy and gradients banded.",
+          "Resizing locally to 1080 px width first (and saving at sRGB JPEG quality 86–90%, or clean PNG for sharp graphic quote cards) keeps fine detail firmly in your control before upload."
         ]
       }
     ],
-    relatedToolSlugs: ["crop-image", "slideshow-maker", "extract-frames-from-video", "add-text-to-image"]
+    relatedToolSlugs: ["crop-image", "image-resizer", "extract-frames-from-video", "add-text-to-image"]
   },
   {
     slug: "how-to-make-signature-transparent-digital-documents",
-    title: "Making Handwritten Signatures Transparent Without Ugly White Paper Rectangles",
-    seoTitle: "Clean Phone Signature Photos Into Transparent PNGs | imgtool.in",
-    seoDescription: "Lift dull smartphone paper shadows away from handwritten blue or black ink signatures to sign Word Docs, invoices, and PDFs cleanly.",
+    title: "Making a Handwritten Signature Transparent Without Grey Paper Rectangles",
+    seoTitle: "Turn a Phone Signature Photo Into a Clean Transparent PNG | imgtool.in",
+    seoDescription: "Remove uneven indoor room shadows from blue or black ink signatures so they sit cleanly on Word Docs, PDFs, invoices, and exam forms.",
     category: "Exam & ID Guides",
     publishedAt: "2026-09-07",
-    updatedAt: "2026-12-13",
+    updatedAt: "2026-12-20",
     readingMinutes: 6,
     author: "Sandeep Singh",
     authorRole: "Founder & Developer, imgtool.in",
-    coverImage: "/images/blog/signature-transparent-cleanup.jpg",
-    coverAlt: "Converting a grey paper smartphone signature photo into crisp isolated transparent ink",
-    summary: "Pasting an ordinary phone photo of your signature over a Word or PDF contract leaves an embarrassing pale grey box covering up printed text beneath.",
+    coverImage: "/images/showcase/signature-cleanup-demo.jpg",
+    coverAlt: "Side-by-side result converting a shadowed smartphone photo of a black-ink signature into a clean alpha transparent PNG",
+    summary: "Dropping an ordinary phone photo of your signature onto a PDF leaves a patchy grey rectangle hiding printed lines underneath. Here is how clean thresholding isolates just the ink.",
     keyTakeaways: [
-      "Sign with medium-bold black or blue gel ink on blank copy paper beside indirect daylight.",
-      "Transparent PNG strips bright paper to zero alpha so signatures float seamlessly over horizontal signature lines.",
-      "Keep pure-white `#FFFFFF` JPG mode under 20 KB whenever submitting to government recruitment portals instead."
+      "Sign on blank unruled copy paper with a dark gel pen beside natural window light — skip overhead yellow bulbs.",
+      "Transparent PNG drops the paper background to zero alpha for contracts, Word files, and invoices.",
+      "Switch to pure white JPG output under 20 KB whenever submitting to government recruitment portals."
     ],
     sections: [
       {
-        heading: "How Luminance Thresholding Isolates Ink Strokes Smoothly",
+        heading: "Why Simple 'Select White & Delete' Leaves Jagged Edges",
         paragraphs: [
-          "Why does setting a simple magic-wand tolerance break thin signature loops? Paper lighting isn't perfectly flat white: corners drop toward RGB `(195, 192, 184)` while center highlights sit at `(240, 239, 235)`. A hard cutoff wipes paper on the left while leaving ugly grey islands near the right edge or turning smooth pen curves jagged.",
-          "Signature Cleaner evaluates perceived brightness across every pixel smoothly, fading background paper down to pure `alpha = 0` transparency while ramping edge ink softly so strokes look naturally inked onto contracts. You can also flip faded gel pen lines into uniform dark pure black or royal blue ink—and vectorize clean transparent stamps further with Image to SVG Vector Tracer."
+          "Paper photographed indoors is never flat RGB (255, 255, 255). Look at the raw left half of the signature comparison above: the side near the window reads bright cool grey, while the opposite corner dips noticeably darker into warm beige shadow.",
+          "A naive single-value magic wand either leaves dark islands clinging to corners or chews jagged holes out of thin cursive loops. Perceived-luminance thresholding combined with soft alpha feathering separates ink stroke density smoothly from gentle paper gradients, keeping handwritten curves natural."
+        ]
+      },
+      {
+        heading: "Choosing Transparent PNG vs. Pure-White Exam JPG",
+        paragraphs: [
+          "Export format depends strictly on where you plan to paste the signature:"
         ],
-        image: {
-          src: "/images/tools/bg-remover-example.png",
-          alt: "Clean foreground isolation showing transparent checkerboard backing",
-          caption: "Soft edge alpha feathering keeps pen serifs natural when layered over grey or cream contract paper."
-        }
+        bullets: [
+          "PDF contracts, Word letters, offer acceptances, and invoices: choose Transparent PNG so the signature floats cleanly right over horizontal signature lines without covering text.",
+          "SSC, IBPS, PAN, and university upload boxes: choose pure white (#FFFFFF) JPG. Exam validators often display transparent PNGs on solid black canvases or reject PNG extensions outright.",
+          "High-resolution printed letterhead stamps: pass your cleaned transparent PNG through Vectorize Image to SVG for infinitely sharp scaling."
+        ]
       }
     ],
     relatedToolSlugs: ["signature-to-transparent-png", "vectorize-image", "pan-card-photo", "bg-remover"]
   },
   {
     slug: "reduce-pdf-file-size-without-losing-readability",
-    title: "Shrinking Bloated 18 MB Scanned PDFs Under 1 MB Without Turning Small Print Blurry",
-    seoTitle: "How to Compress Scanned PDFs Cleanly Under 1MB / 500KB | imgtool.in",
-    seoDescription: "Understand why phone scanner apps generate giant multi-megabyte PDFs and balance page resolution DPI against JPEG compression cleanly.",
+    title: "Shrinking Huge Scanned PDFs Under 1 MB Without Making Fine Print Blurry",
+    seoTitle: "Compress Scanned PDFs Under 1 MB or 500 KB Cleanly | imgtool.in",
+    seoDescription: "Why phone scanner apps create bloated 18 MB PDFs, the practical 150 DPI balance for sharp readable certificates, and when not to compress a vector PDF.",
     category: "PDF Workflows",
     publishedAt: "2026-09-21",
-    updatedAt: "2026-12-10",
+    updatedAt: "2026-12-20",
     readingMinutes: 7,
     author: "Sandeep Singh",
     authorRole: "Founder & Developer, imgtool.in",
-    coverImage: "/images/tools/merge-pdf-example.png",
-    coverAlt: "Optimizing and compiling lightweight clean PDF pages locally",
-    summary: "Snapping six pages of certificates on a phone scanner app routinely turns into a sluggish 24 MB PDF rejected by every university and job portal.",
+    coverImage: "/images/editorial/laptop.jpg",
+    coverAlt: "Minimalist silver laptop beside a white coffee cup and glass carafe on a sunlit wooden desk",
+    summary: "Snapping six certificates in a phone scanner app routinely leaves you holding an 18 MB PDF that fails every portal limit. Balancing render DPI fixes it cleanly.",
+    keyTakeaways: [
+      "Phone-scanned PDFs are bloated because each page wraps a massive 12-megapixel camera bitmap inside a PDF page.",
+      "Re-rendering A4 scan pages gently at 150 DPI (~1240 × 1754 px) with balanced JPEG keeps small marks and serial numbers legible.",
+      "Do not raster-compress tiny native text PDFs exported straight from MS Word or Google Docs — they are already compact vectors."
+    ],
     sections: [
       {
-        heading: "Why Phone-Scanned PDFs Eat So Much Space",
+        heading: "What Actually Makes a Six-Page PDF Weigh 18 Megabytes",
         paragraphs: [
-          "Open an 18 MB six-page mark-sheet PDF built with a mobile phone camera. Under the hood, there isn't compact text inside at all—there are six raw uncompressed 4000 x 3000 pixel color bitmaps (`12 megapixels` each!) packed side by side.",
-          "Readable A4 text never requires 4000 pixels across. Rendering scanned pages gently onto `150 DPI` (`~1240 x 1754 px`) canvases at `75%`–`82%` balanced JPEG drops that identical six-page PDF straight from `18 MB` under `850 KB` while small footnote numbers stay legible."
-        ],
-        image: {
-          src: "/images/tools/image-to-pdf-example.png",
-          alt: "Sizing and optimizing scanned certificate pages neatly inside PDF containers",
-          caption: "Pre-sizing page photos smoothly onto A4 canvases keeps multi-page document weight crisp and compact."
-        }
+          "Open a multi-page certificate bundle shot with a smartphone camera and inspect its size. Almost none of that weight comes from text — the PDF is simply bundling six raw 4000 × 3000 px color camera images side by side.",
+          "Readable A4 document print rarely benefits from 4000 pixels across. Stepping scanned pages down to roughly 1240 × 1754 px (150 DPI on A4 paper) at 75–82% JPEG quality usually trims an 18 MB packet straight below 1 MB while leaving rubber stamps, dates, and small footnotes easy to verify."
+        ]
       },
       {
-        heading: "When Compress PDF Re-Rasterizes vs. Staying Structural",
+        heading: "When You Should Skip PDF Compression Completely",
         paragraphs: [
-          "If your source PDF already consists of tiny native selectable computer fonts (e.g., an MS Word Save-As-PDF measuring 180 KB), avoid blind raster re-compression! Re-rendering tiny vector text onto canvas pixels can actually bloat crisp vector PDFs slightly. Use Compress PDF specifically on bloated camera/scanner documents, large portfolio decks, and certificate packs exceeding upload limits."
+          "Honest caveat: if your file started life as a clean digital export from Microsoft Word, Google Docs, or a bank portal and already weighs under 300 KB, skip raster PDF compression. Turning crisp vector fonts into image bitmaps can occasionally make the file larger and disables Ctrl+F text search.",
+          "Reserve Compress PDF specifically for heavy camera scans, portfolio slide decks, and oversized image-packed application packets."
         ]
       }
     ],
@@ -293,41 +336,46 @@ export const BLOG_POSTS_PART_2: BlogArticle[] = [
   },
   {
     slug: "favicon-and-app-icon-checklist-for-modern-websites",
-    title: "The Practical 2026 Favicon Checklist: Binary Multi-Size .ICO, Apple Touch, PWA & SVG",
-    seoTitle: "Favicon Checklist 2026: Real .ICO, Apple 180px & PWA Manifest | imgtool.in",
-    seoDescription: "Why renaming a single 512px PNG to .ico fails Google Search snippets, plus the 4 icon assets and exact HTML head links every site needs.",
+    title: "The Practical 2026 Favicon Checklist: .ICO, SVG, Apple Touch & PWA Icons",
+    seoTitle: "Favicon & App Icon Checklist: Multi-Size .ICO, 180px Apple & SVG | imgtool.in",
+    seoDescription: "Why renaming favicon.png to favicon.ico fails parsers and Search snippets, plus the four minimal icon files and HTML head tags every site actually needs.",
     category: "Formats & Web",
     publishedAt: "2026-10-05",
-    updatedAt: "2026-12-12",
+    updatedAt: "2026-12-20",
     readingMinutes: 6,
     author: "Sandeep Singh",
     authorRole: "Founder & Developer, imgtool.in",
-    coverImage: "/images/blog/fav.webp",
-    coverAlt: "Multi-size website favicon, Apple touch icon, and PWA manifest asset suite",
-    summary: "Renaming favicon.png to favicon.ico breaks legacy parsers and blurry downscaled 512px bookmarks look muddy in Google Search. Ship the exact 4 icon files cleanly.",
+    coverImage: "/images/editorial/laptop.jpg",
+    coverAlt: "Clean desk workspace with laptop near a sunlit window illustrating modern web development workflows",
+    summary: "Renaming a 512 px PNG file to favicon.ico leaves blurry icons in desktop tabs and Google Search. Shipping four clean assets covers every browser and phone.",
+    keyTakeaways: [
+      "Pack genuine 16 × 16, 32 × 32, and 48 × 48 pixel layers inside one real binary .ico file.",
+      "Always place the 180 × 180 Apple Touch icon on an opaque solid background — transparent corners turn black on iOS.",
+      "Add a crisp SVG icon for sharp scaling across high-DPI browser tabs and dark-mode switches."
+    ],
     sections: [
       {
-        heading: "Why One Renamed PNG Hurts Tab Crispness",
+        heading: "Why One Oversized PNG Breaks Tab Sharpness",
         paragraphs: [
-          "Modern sites display brand marks across wildly different sizes: crisp 16x16 desktop tab badges, 48x48 Google Search mobile snippet thumbnails, 180x180 rounded iPhone Home Screen tiles (`apple-touch-icon`), and 192/512px Android PWA splash badges.",
-          "Packing `16px`, `32px`, and `48px` cleanly inside one genuine `ICONDIR` binary `.ico` container alongside separate `180px` Apple Touch PNG (on solid opaque backdrop—iOS turns transparent gaps ugly black!) and vector SVG gives every crawler and OS a native crisp mark."
+          "A single site mark shows up in four completely different contexts: tiny 16×16 desktop tabs, 48×48 Google mobile search result thumbnails, 180×180 rounded iPhone Home Screen tiles, and 192/512 px Android install icons.",
+          "Dropping a 512×512 PNG renamed as .ico forces legacy parsers to either reject it or mush thin lines together at 16 px. Building a real multi-layer ICONDIR binary .ico alongside a clean opaque Apple Touch PNG and lightweight vector SVG handles every platform crisply."
         ],
         image: {
           src: "/images/blog/format-comparison-guide.jpg",
-          alt: "Selecting crisp vector and PNG formats for icons across desktop and mobile",
-          caption: "Pairing true multi-size binary ICO icons with clean 180px/512px PNGs avoids blurry downscaling."
+          alt: "Overview comparing raster PNG and web formats for crisp icons and web graphics",
+          caption: "Keep icons lightweight, square, and high-contrast so they stay recognizable even at 16 × 16 px."
         }
       },
       {
-        heading: "Minimum Verified HTML <head> Snippet",
+        heading: "Minimal Clean Head Snippet",
         paragraphs: [
-          "Drop the generated ZIP bundle from Favicon & App Icon Pack straight into your public folder and include these four lines cleanly inside `<head>`:"
+          "Drop the generated files directly into your public directory and wire these four standard tags inside the document head:"
         ],
         bullets: [
-          "<link rel=\"icon\" href=\"/favicon.ico\" sizes=\"any\" />",
-          "<link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />",
-          "<link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\" />",
-          "<link rel=\"manifest\" href=\"/manifest.json\" />"
+          "link rel=\"icon\" href=\"/favicon.ico\" sizes=\"any\"",
+          "link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\"",
+          "link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\"",
+          "link rel=\"manifest\" href=\"/manifest.json\""
         ]
       }
     ],
@@ -335,38 +383,43 @@ export const BLOG_POSTS_PART_2: BlogArticle[] = [
   },
   {
     slug: "aadhaar-pan-document-printing-a4-layout-guide",
-    title: "Printing Front & Back IDs to Exact Credit-Card Size on One A4 Sheet (Zero Guesswork)",
-    seoTitle: "Aadhaar, PAN & Voter ID Exact CR80 Print Layout on A4 | imgtool.in",
-    seoDescription: "Format crisp 85.6 x 54 mm Aadhaar and ID front/back printouts cleanly at 300 DPI onto an A4 sheet without stretching or leaking PDFs online.",
+    title: "Printing Front & Back IDs to Exact Credit-Card Size on One A4 Sheet",
+    seoTitle: "Aadhaar, PAN & Voter ID Exact CR80 Print Layout on A4 (300 DPI) | imgtool.in",
+    seoDescription: "Avoid stretched half-page ID printouts in Word. Format exact 85.6 × 54 mm CR80 front/back cards onto one calibrated 300 DPI A4 sheet locally.",
     category: "Exam & ID Guides",
     publishedAt: "2026-10-19",
-    updatedAt: "2026-12-15",
+    updatedAt: "2026-12-20",
     readingMinutes: 6,
     author: "Sandeep Singh",
     authorRole: "Founder & Developer, imgtool.in",
     coverImage: "/images/blog/aadhaar-a4-print-layout.jpg",
-    coverAlt: "Exact 85.6x54mm CR80 front and back ID card positioning on a 300 DPI A4 sheet",
-    summary: "Printing an e-Aadhaar front and back cutout inside MS Word routinely stretches cards huge across half the page. Here is how CR80 millimeter sizing locks onto 300 DPI A4 paper.",
+    coverAlt: "Technical diagram showing exact 85.6 by 54 mm front and back ID card positioning with cut guides on an A4 sheet",
+    summary: "Pasting an e-Aadhaar screenshot into MS Word almost always prints a stretched giant card that misses your laminating pouch. Exact CR80 millimeter math fixes it on the first sheet.",
+    keyTakeaways: [
+      "Standard ID cards (Aadhaar PVC, PAN, Voter ID, debit cards) measure 85.60 × 53.98 mm (ISO/IEC 7810 ID-1 CR80).",
+      "At 300 DPI, CR80 maps to 1011 × 638 px inside a 2480 × 3508 px A4 sheet.",
+      "Always print with Scale set to 100% (Actual Size) — never 'Fit to Printable Area'."
+    ],
     sections: [
       {
-        heading: "Why 'Pasting Screenshots in Word' Prints Giant Stretched Cards",
+        heading: "Why Screenshots Print Twice as Large in MS Word",
         paragraphs: [
-          "Standard smart IDs—including Aadhaar PVC, PAN, Voter ID, and debit cards—measure **85.60 x 53.98 mm** (ISO/IEC 7810 ID-1 CR80 standard). At `300 DPI`, those millimeters map cleanly to **1011 x 638 pixels**.",
-          "Pasting an e-Aadhaar screenshot taken on a 1440p monitor directly into Word causes Windows default `96 DPI` scaling to print an absurdly bloated half-page card that never fits inside laminating pouches."
-        ],
-        image: {
-          src: "/images/tools/pdf-crop-example.png",
-          alt: "Extracting clean cropped card portions from e-Aadhaar PDF sheets",
-          caption: "Cropping front and back card bounds neatly before tiling onto a calibrated A4 300 DPI print layout."
-        }
+          "Windows screenshots default to 96 DPI metadata. Paste a high-resolution card screenshot straight into Word and the layout engine guesses its physical width from pixels ÷ 96 — routinely inflating a wallet-sized card across half the page.",
+          "Using an actual 300 DPI A4 canvas (2480 × 3508 px) locks both front and back cutouts straight to 85.6 × 54 mm (1011 × 638 px each) with faint corner crop marks ready for clean scissor cuts."
+        ]
       },
       {
-        heading: "One-Minute Safe Workflow: Unlock -> Print at Actual Size",
+        heading: "Three-Step Local Print Workflow",
         paragraphs: [
-          "1. Downloaded a password-locked e-Aadhaar PDF? Strip the print password locally with PDF Unlock using your own UIDAI 8-character password (first 4 uppercase name letters + birth year) or extract high-res pages inside PDF to JPG.",
-          "2. Drop both Front and Back crops into Aadhaar A4 Print Layout, which places them cleanly side-by-side at calibrated CR80 millimeter size across a `2480 x 3508 px` (`300 DPI`) A4 page.",
-          "3. When hitting Ctrl+P on your printer dialog, pick Paper = A4 and Scale = 100% ('Actual Size', NOT Fit to Printable Area). Or lock confidential scans afterward with our offline AES-256 Locker before backing them onto thumb drives."
-        ]
+          "1. If you are working from a password-locked e-Aadhaar PDF, remove the open password locally in PDF Unlock using your own UIDAI password (first four uppercase letters of your name + birth year), or extract crisp page images with PDF to JPG.",
+          "2. Place Front and Back crops into Aadhaar A4 Print Layout, check spacing, and download your calibrated 300 DPI A4 PNG/PDF directly from browser memory.",
+          "3. In your printer dialog, select Paper Size = A4 and Scale = 100% / Actual Size. If you plan to store backup ID scans on a drive afterward, encrypt them offline using our AES-256 Photo Locker."
+        ],
+        image: {
+          src: "/images/editorial/docs.jpg",
+          alt: "Overhead flatlay of blank A4 paper sheets, ruler, glasses, and pen on an oak desk",
+          caption: "Measuring output against a ruler once confirms your printer driver kept 100% Actual Size scaling."
+        }
       }
     ],
     relatedToolSlugs: ["aadhaar-card-print-setting-a4", "pdf-password-remover", "pdf-to-jpg", "protect-image"]

@@ -5,7 +5,6 @@ import {
   BookOpen,
   CheckCircle2,
   ChevronDown,
-  Cpu,
   Lightbulb,
   ShieldCheck,
   WifiOff,
@@ -69,7 +68,7 @@ export function ToolPageTemplate({ tool }: { tool: ToolDefinition }) {
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
       <JsonLd data={[softwareSchema, faqSchema, breadcrumbSchema]} />
 
       <Breadcrumbs
@@ -79,90 +78,91 @@ export function ToolPageTemplate({ tool }: { tool: ToolDefinition }) {
         ]}
       />
 
-      {/* Tool Header */}
-      <div className="mb-8">
-        <div className="flex flex-wrap items-center gap-2 mb-3">
-          <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs font-bold ${categoryMeta.accentClass}`}>
-            <ToolIcon name={tool.icon} className="w-3.5 h-3.5" />
+      {/* Calm Tool Header */}
+      <header className="mb-8 space-y-3">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12px]">
+          <span className="font-semibold uppercase tracking-[0.12em] text-[#0f6b56] dark:text-[#34d399]">
             {categoryMeta.label}
           </span>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
-            <ShieldCheck className="w-3.5 h-3.5" /> 100% Client-Side RAM
+          <span className="inline-flex items-center gap-1 text-[#57534e] dark:text-[#cfc9bf]">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#0f6b56] dark:text-[#34d399]" /> Zero uploads — runs in browser
           </span>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium">
-            <WifiOff className="w-3.5 h-3.5" /> Works Offline After Load
+          <span className="inline-flex items-center gap-1 text-[#6f6960] dark:text-[#9e968b]">
+            <WifiOff className="w-3.5 h-3.5" /> Works offline after load
           </span>
         </div>
 
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+        <h1 className="font-editorial text-3xl sm:text-[44px] font-semibold text-[#171614] dark:text-[#f5f3ef] leading-[1.1] tracking-[-0.015em]">
           {tool.name}
         </h1>
-        <p className="mt-2.5 text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">
+        <p className="text-[16.5px] sm:text-[17.5px] text-[#4a4640] dark:text-[#cfc9bf] max-w-2xl leading-relaxed">
           {tool.tagline}
         </p>
-      </div>
+      </header>
 
       {/* Interactive Tool Workstation */}
-      <section aria-label={`${tool.name} interactive tool`} className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-5 sm:p-7 shadow-sm mb-14">
+      <section
+        aria-label={`${tool.name} interactive tool`}
+        className="rounded-2xl border border-[#e5e0d7] dark:border-[#2f2c27] bg-white dark:bg-[#1b1a18] p-5 sm:p-8 mb-16 shadow-xs"
+      >
         <ToolRenderer tool={tool} />
       </section>
 
-      {/* Rich Editorial Guide & Reference Documentation */}
-      <article className="space-y-12">
+      {/* Practical Editorial Documentation */}
+      <article className="space-y-14 max-w-4xl">
         {/* Overview */}
-        <section className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-6 sm:p-8 space-y-5">
-          <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            Why Use {tool.name} on imgtool.in?
+        <section className="space-y-5">
+          <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#171614] dark:text-[#f5f3ef]">
+            About {tool.name}
           </h2>
           {tool.previewImage && (
-            <figure className="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+            <figure className="rounded-2xl overflow-hidden border border-[#e5e0d7] dark:border-[#2f2c27] bg-white dark:bg-[#1b1a18]">
               <img
                 src={tool.previewImage}
-                alt={tool.previewCaption || `${tool.name} visual workflow example`}
+                alt={tool.previewCaption || `${tool.name} visual example`}
                 loading="lazy"
-                className="w-full max-h-[420px] object-contain mx-auto"
+                className="w-full h-auto object-cover"
               />
               {tool.previewCaption && (
-                <figcaption className="px-4 py-2.5 text-xs text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800 text-center">
+                <figcaption className="px-4 py-2.5 text-[12.5px] text-[#6f6960] dark:text-[#9e968b] border-t border-[#e5e0d7] dark:border-[#2f2c27]">
                   {tool.previewCaption}
                 </figcaption>
               )}
             </figure>
           )}
           {guide.introParagraphs.map((p, idx) => (
-            <p key={idx} className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+            <p key={idx} className="text-[15.5px] text-[#2f2c27] dark:text-[#dcd6cb] leading-[1.75]">
               {p}
             </p>
           ))}
         </section>
 
-        {/* Engineering & How To Steps */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <section className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-6 sm:p-8 space-y-4">
-            <h2 className="text-xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-              <Cpu className="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0" />
-              <span>{guide.engineeringHeading}</span>
+        {/* How It Works + Steps */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 pt-8 border-t border-[#e5e0d7] dark:border-[#2f2c27]">
+          <section className="space-y-3.5">
+            <h2 className="font-editorial text-2xl font-semibold text-[#171614] dark:text-[#f5f3ef]">
+              {guide.engineeringHeading}
             </h2>
             {guide.engineeringBody.map((p, idx) => (
-              <p key={idx} className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+              <p key={idx} className="text-[15px] text-[#4a4640] dark:text-[#cfc9bf] leading-[1.7]">
                 {p}
               </p>
             ))}
           </section>
 
-          <section className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-6 sm:p-8 space-y-4">
-            <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
-              Step-by-Step Instructions
+          <section className="space-y-4">
+            <h2 className="font-editorial text-2xl font-semibold text-[#171614] dark:text-[#f5f3ef]">
+              How to use it
             </h2>
             <ol className="space-y-4">
               {guide.steps.map((st, idx) => (
-                <li key={idx} className="flex items-start gap-3.5">
-                  <span className="w-7 h-7 rounded-full bg-blue-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">
+                <li key={idx} className="flex items-start gap-3">
+                  <span className="w-6 h-6 rounded-full bg-[#171614] dark:bg-[#f5f3ef] text-white dark:text-[#121110] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
                     {idx + 1}
                   </span>
                   <div>
-                    <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">{st.title}</h3>
-                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5 leading-relaxed">
+                    <h3 className="text-[14.5px] font-semibold text-[#171614] dark:text-[#f5f3ef]">{st.title}</h3>
+                    <p className="text-[13.5px] text-[#57534e] dark:text-[#cfc9bf] mt-0.5 leading-relaxed">
                       {st.detail}
                     </p>
                   </div>
@@ -172,27 +172,34 @@ export function ToolPageTemplate({ tool }: { tool: ToolDefinition }) {
           </section>
         </div>
 
-        {/* Technical Specification Table */}
-        <section className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-6 sm:p-8">
-          <h2 className="text-xl font-extrabold text-slate-900 dark:text-white mb-4">
+        {/* Spec Table */}
+        <section className="pt-8 border-t border-[#e5e0d7] dark:border-[#2f2c27] space-y-4">
+          <h2 className="font-editorial text-2xl font-semibold text-[#171614] dark:text-[#f5f3ef]">
             {guide.specTable.caption}
           </h2>
-          <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
-            <table className="w-full text-left border-collapse text-xs sm:text-sm">
+          <div className="overflow-x-auto rounded-xl border border-[#e5e0d7] dark:border-[#2f2c27] bg-white dark:bg-[#1b1a18]">
+            <table className="w-full text-left border-collapse text-[13.5px]">
               <thead>
-                <tr className="bg-slate-100 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+                <tr className="bg-[#f2efe9] dark:bg-[#23211e] border-b border-[#e5e0d7] dark:border-[#2f2c27]">
                   {guide.specTable.headers.map((h) => (
-                    <th key={h} className="px-4 py-3 font-bold text-slate-800 dark:text-slate-200">
+                    <th key={h} className="px-4 py-3 font-semibold text-[#171614] dark:text-[#f5f3ef]">
                       {h}
                     </th>
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+              <tbody className="divide-y divide-[#ece7de] dark:divide-[#26231f]">
                 {guide.specTable.rows.map((row, rIdx) => (
-                  <tr key={rIdx} className="odd:bg-white even:bg-slate-50/70 dark:odd:bg-slate-900/40 dark:even:bg-slate-950/40">
+                  <tr key={rIdx}>
                     {row.map((cell, cIdx) => (
-                      <td key={cIdx} className={`px-4 py-3 ${cIdx === 0 ? "font-semibold text-slate-900 dark:text-white" : "text-slate-600 dark:text-slate-300"}`}>
+                      <td
+                        key={cIdx}
+                        className={`px-4 py-3 ${
+                          cIdx === 0
+                            ? "font-medium text-[#171614] dark:text-[#f5f3ef]"
+                            : "text-[#4a4640] dark:text-[#cfc9bf]"
+                        }`}
+                      >
                         {cell}
                       </td>
                     ))}
@@ -203,32 +210,32 @@ export function ToolPageTemplate({ tool }: { tool: ToolDefinition }) {
           </div>
         </section>
 
-        {/* Practical Pro Tips & Honest Limitations */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <section className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-emerald-50/50 dark:bg-emerald-950/20 p-6 sm:p-8 space-y-3">
-            <h2 className="text-xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-              <Lightbulb className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-              Practical Pro Tips
+        {/* Practical Tips & Honest Caveats */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <section className="rounded-xl border border-[#cce3db] dark:border-[#1e4a3d] bg-[#ebf4f1]/60 dark:bg-[#132922]/60 p-6 space-y-3">
+            <h2 className="text-[16px] font-semibold text-[#0b4638] dark:text-[#a7f3d0] flex items-center gap-2">
+              <Lightbulb className="w-4 h-4 shrink-0" />
+              Practical tips
             </h2>
-            <ul className="space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+            <ul className="space-y-2.5 text-[14px] text-[#23433a] dark:text-[#d1fae5]">
               {guide.proTips.map((tip, i) => (
-                <li key={i} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-1" />
+                <li key={i} className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#0f6b56] dark:text-[#34d399] shrink-0 mt-0.5" />
                   <span className="leading-relaxed">{tip}</span>
                 </li>
               ))}
             </ul>
           </section>
 
-          <section className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-amber-50/50 dark:bg-amber-950/20 p-6 sm:p-8 space-y-3">
-            <h2 className="text-xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-              <AlertCircle className="w-5 h-5 text-amber-600 dark:text-amber-400" />
-              Known Limitations & Engineering Notes
+          <section className="rounded-xl border border-[#ebd9b8] dark:border-[#533c1b] bg-[#fbf6ea] dark:bg-[#231b11] p-6 space-y-3">
+            <h2 className="text-[16px] font-semibold text-[#78350f] dark:text-[#fcd34d] flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 shrink-0" />
+              Good to know &amp; limitations
             </h2>
-            <ul className="space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+            <ul className="space-y-2.5 text-[14px] text-[#5c3a14] dark:text-[#fde68a]">
               {guide.limitations.map((lim, i) => (
                 <li key={i} className="flex items-start gap-2.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0 mt-2" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#b45309] shrink-0 mt-2" />
                   <span className="leading-relaxed">{lim}</span>
                 </li>
               ))}
@@ -236,19 +243,19 @@ export function ToolPageTemplate({ tool }: { tool: ToolDefinition }) {
           </section>
         </div>
 
-        {/* FAQs */}
-        <section className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-6 sm:p-8 space-y-4">
-          <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white">
-            Frequently Asked Questions
+        {/* FAQ */}
+        <section className="pt-8 border-t border-[#e5e0d7] dark:border-[#2f2c27] space-y-4">
+          <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#171614] dark:text-[#f5f3ef]">
+            Frequently asked questions
           </h2>
-          <div className="divide-y divide-slate-200 dark:divide-slate-800">
+          <div className="divide-y divide-[#e5e0d7] dark:divide-[#2f2c27] border-y border-[#e5e0d7] dark:border-[#2f2c27]">
             {guide.faqs.map((faq, idx) => (
               <details key={idx} open={idx === 0} className="group py-4">
-                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-sm sm:text-base text-slate-900 dark:text-white">
+                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-[15px] text-[#171614] dark:text-[#f5f3ef]">
                   <span>{faq.q}</span>
-                  <ChevronDown className="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform shrink-0" />
+                  <ChevronDown className="w-4 h-4 text-[#6f6960] group-open:rotate-180 transition-transform shrink-0" />
                 </summary>
-                <p className="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <p className="mt-2 text-[14.5px] text-[#4a4640] dark:text-[#cfc9bf] leading-[1.7]">
                   {faq.a}
                 </p>
               </details>
@@ -256,13 +263,13 @@ export function ToolPageTemplate({ tool }: { tool: ToolDefinition }) {
           </div>
         </section>
 
-        {/* Related Tools & Guides */}
-        <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-6 sm:p-7">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">Related Tools</h2>
-              <Link href="/all-image-converters" className="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1">
-                Explore All {TOOLS_REGISTRY.length} Tools <ArrowRight className="w-3.5 h-3.5" />
+        {/* Related Tools & Reading */}
+        <section className="grid grid-cols-1 lg:grid-cols-3 gap-8 pt-6">
+          <div className="lg:col-span-2 space-y-4">
+            <div className="flex items-baseline justify-between">
+              <h2 className="font-editorial text-2xl font-semibold text-[#171614] dark:text-[#f5f3ef]">Related tools</h2>
+              <Link href="/all-image-converters" className="text-[13px] font-semibold text-[#0f6b56] dark:text-[#34d399] hover:underline inline-flex items-center gap-1">
+                All {TOOLS_REGISTRY.length} tools <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -270,36 +277,36 @@ export function ToolPageTemplate({ tool }: { tool: ToolDefinition }) {
                 <Link
                   key={rt.slug}
                   href={`/${rt.slug}`}
-                  className="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-500 transition-colors flex items-start gap-3 bg-slate-50/70 dark:bg-slate-950/60"
+                  className="p-3.5 rounded-xl border border-[#e5e0d7] dark:border-[#2f2c27] hover:border-[#0f6b56] transition-colors flex items-start gap-3 bg-white dark:bg-[#1b1a18]"
                 >
-                  <span className="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
-                    <ToolIcon name={rt.icon} className="w-4 h-4" />
-                  </span>
+                  <ToolIcon name={rt.icon} className="w-4 h-4 text-[#0f6b56] dark:text-[#34d399] shrink-0 mt-1" />
                   <div className="min-w-0">
-                    <p className="text-sm font-bold text-slate-900 dark:text-white truncate">{rt.name}</p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 mt-0.5">{rt.tagline}</p>
+                    <p className="text-[14px] font-semibold text-[#171614] dark:text-[#f5f3ef] truncate">{rt.name}</p>
+                    <p className="text-[12.5px] text-[#6f6960] dark:text-[#9e968b] line-clamp-2 mt-0.5">{rt.tagline}</p>
                   </div>
                 </Link>
               ))}
             </div>
           </div>
 
-          <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-6 sm:p-7">
-            <h2 className="text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2 mb-4">
-              <BookOpen className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-              <span>Recommended Guides</span>
+          <div className="space-y-4">
+            <h2 className="font-editorial text-2xl font-semibold text-[#171614] dark:text-[#f5f3ef] flex items-center gap-2">
+              <BookOpen className="w-4.5 h-4.5 text-[#0f6b56] dark:text-[#34d399]" />
+              <span>Related guides</span>
             </h2>
-            <div className="space-y-3">
+            <div className="divide-y divide-[#e5e0d7] dark:divide-[#2f2c27] border-t border-[#e5e0d7] dark:border-[#2f2c27]">
               {relatedBlogs.map((post) => (
                 <Link
                   key={post.slug}
                   href={`/blog/${post.slug}`}
-                  className="block p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-500 transition-colors bg-slate-50/70 dark:bg-slate-950/60"
+                  className="block py-3 group"
                 >
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
-                    {post.category} · {post.readingMinutes} min read
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#0f6b56] dark:text-[#34d399]">
+                    {post.category} · {post.readingMinutes} min
                   </span>
-                  <p className="text-sm font-bold text-slate-900 dark:text-white mt-1 line-clamp-2">{post.title}</p>
+                  <p className="text-[14px] font-semibold text-[#171614] dark:text-[#f5f3ef] group-hover:text-[#0f6b56] mt-0.5 line-clamp-2">
+                    {post.title}
+                  </p>
                 </Link>
               ))}
             </div>

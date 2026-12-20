@@ -38,6 +38,7 @@ export function ImageCompressorTool({ initialTargetKb }: { initialTargetKb?: num
   const [mode, setMode] = useState<"quality" | "targetKb">(initialTargetKb ? "targetKb" : "quality");
   const [quality, setQuality] = useState(82);
   const [targetKb, setTargetKb] = useState(initialTargetKb ? Math.max(10, initialTargetKb - 2) : 50);
+  const [maxWidth, setMaxWidth] = useState<number>(0);
   const [allowDownscale, setAllowDownscale] = useState(true);
   const [format, setFormat] = useState<"image/jpeg" | "image/webp" | "image/png" | "image/avif">("image/jpeg");
   const [inspectId, setInspectId] = useState<string | null>(null);
@@ -85,12 +86,15 @@ export function ImageCompressorTool({ initialTargetKb }: { initialTargetKb?: num
       }
       try {
         const { img, width, height, objectUrl } = await loadImageFromFile(entry.file);
-        const canvas = drawScaledCanvas(img, width, height, format === "image/jpeg" ? "#ffffff" : undefined);
+        const capScale = maxWidth > 0 && width > maxWidth ? maxWidth / width : 1;
+        const drawW = Math.max(1, Math.round(width * capScale));
+        const drawH = Math.max(1, Math.round(height * capScale));
+        const canvas = drawScaledCanvas(img, drawW, drawH, format === "image/jpeg" ? "#ffffff" : undefined);
         URL.revokeObjectURL(objectUrl);
 
         let outBlob: Blob;
-        let outW = width;
-        let outH = height;
+        let outW = drawW;
+        let outH = drawH;
 
         if (mode === "targetKb" && format !== "image/avif") {
           const res = await compressCanvasToTargetKb(canvas, format, targetKb, allowDownscale, "#ffffff");
@@ -143,53 +147,71 @@ export function ImageCompressorTool({ initialTargetKb }: { initialTargetKb?: num
       />
 
       {/* Controls Bar */}
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/70 p-4 sm:p-5 space-y-4">
+      <div className="rounded-xl border border-[#e5e0d7] dark:border-[#2f2c27] bg-[#faf9f7] dark:bg-[#161513] p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex rounded-xl bg-white dark:bg-slate-950 p-1 border border-slate-200 dark:border-slate-800">
+          <div className="inline-flex rounded-lg bg-white dark:bg-[#1b1a18] p-1 border border-[#e5e0d7] dark:border-[#2f2c27]">
             <button
               type="button"
               onClick={() => setMode("quality")}
-              className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${
+              className={`px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-semibold transition-colors ${
                 mode === "quality"
-                  ? "bg-blue-600 text-white"
-                  : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                  ? "bg-[#171614] dark:bg-[#f5f3ef] text-white dark:text-[#121110]"
+                  : "text-[#57534e] dark:text-[#cfc9bf] hover:bg-[#f2efe9] dark:hover:bg-[#23211e]"
               }`}
             >
-              Visual Quality Mode
+              Quality Slider
             </button>
             <button
               type="button"
               onClick={() => setMode("targetKb")}
-              className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${
+              className={`px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-semibold transition-colors ${
                 mode === "targetKb"
-                  ? "bg-blue-600 text-white"
-                  : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                  ? "bg-[#171614] dark:bg-[#f5f3ef] text-white dark:text-[#121110]"
+                  : "text-[#57534e] dark:text-[#cfc9bf] hover:bg-[#f2efe9] dark:hover:bg-[#23211e]"
               }`}
             >
-              Exact Target KB Mode
+              Exact Target KB
             </button>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <label className="text-xs font-semibold text-slate-600 dark:text-slate-300">Output Format:</label>
-            <select
-              value={format}
-              onChange={(e) => setFormat(e.target.value as typeof format)}
-              className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-1.5 text-xs sm:text-sm font-medium"
-            >
-              <option value="image/jpeg">JPG (Smallest Photos &amp; Portals)</option>
-              <option value="image/webp">WebP (Best for Websites)</option>
-              <option value="image/avif">AVIF (Next-Gen Web)</option>
-              <option value="image/png">PNG (Lossless RGBA)</option>
-            </select>
+          <div className="flex flex-wrap items-center gap-3">
+            <label className="flex items-center gap-2 text-xs font-semibold text-[#57534e] dark:text-[#cfc9bf]">
+              Max Width:
+              <select
+                value={maxWidth}
+                onChange={(e) => setMaxWidth(Number(e.target.value))}
+                className="rounded-lg border border-[#d8d3ca] dark:border-[#2f2c27] bg-white dark:bg-[#1b1a18] px-2.5 py-1.5 text-xs sm:text-sm font-medium text-[#171614] dark:text-[#f5f3ef]"
+              >
+                <option value={0}>Keep original</option>
+                <option value={1920}>1920 px (Full HD)</option>
+                <option value={1600}>1600 px (Large Web)</option>
+                <option value={1200}>1200 px (Blog / Card)</option>
+                <option value={1080}>1080 px (Social)</option>
+                <option value={800}>800 px (Compact)</option>
+              </select>
+            </label>
+
+            <label className="flex items-center gap-2 text-xs font-semibold text-[#57534e] dark:text-[#cfc9bf]">
+              Format:
+              <select
+                value={format}
+                onChange={(e) => setFormat(e.target.value as typeof format)}
+                className="rounded-lg border border-[#d8d3ca] dark:border-[#2f2c27] bg-white dark:bg-[#1b1a18] px-2.5 py-1.5 text-xs sm:text-sm font-medium text-[#171614] dark:text-[#f5f3ef]"
+              >
+                <option value="image/jpeg">JPG (Photos &amp; Portals)</option>
+                <option value="image/webp">WebP (Websites)</option>
+                <option value="image/avif">AVIF (Smallest Web)</option>
+                <option value="image/png">PNG (Lossless RGBA)</option>
+              </select>
+            </label>
           </div>
         </div>
 
         {mode === "quality" ? (
           <div className="space-y-2">
             <div className="flex items-center justify-between text-xs sm:text-sm">
-              <span className="font-semibold text-slate-700 dark:text-slate-200">Compression Quality</span>
-              <span className="font-bold text-blue-600 dark:text-blue-400">{quality}%</span>
+              <span className="font-semibold text-[#171614] dark:text-[#f5f3ef]">Compression Quality</span>
+              <span className="font-bold text-[#0f6b56] dark:text-[#34d399]">{quality}%</span>
             </div>
             <input
               type="range"
@@ -197,7 +219,7 @@ export function ImageCompressorTool({ initialTargetKb }: { initialTargetKb?: num
               max={95}
               value={quality}
               onChange={(e) => setQuality(Number(e.target.value))}
-              className="w-full accent-blue-600"
+              className="w-full accent-[#0f6b56]"
             />
             <div className="flex flex-wrap gap-2 pt-1">
               {[
@@ -212,8 +234,8 @@ export function ImageCompressorTool({ initialTargetKb }: { initialTargetKb?: num
                   onClick={() => setQuality(p.v)}
                   className={`px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors ${
                     quality === p.v
-                      ? "bg-blue-600 text-white border-blue-600"
-                      : "bg-white dark:bg-slate-950 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300"
+                      ? "bg-[#0f6b56] text-white border-[#0f6b56]"
+                      : "bg-white dark:bg-[#1b1a18] border-[#e5e0d7] dark:border-[#2f2c27] text-[#4a4640] dark:text-[#cfc9bf]"
                   }`}
                 >
                   {p.label}
@@ -222,47 +244,50 @@ export function ImageCompressorTool({ initialTargetKb }: { initialTargetKb?: num
             </div>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+              <label className="block text-xs font-semibold text-[#171614] dark:text-[#f5f3ef] mb-1.5">
                 Maximum File Size (KB)
               </label>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <input
                   type="number"
                   min={5}
                   max={5000}
                   value={targetKb}
                   onChange={(e) => setTargetKb(Math.max(5, Number(e.target.value)))}
-                  className="w-32 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm font-bold"
+                  className="w-28 rounded-lg border border-[#d8d3ca] dark:border-[#2f2c27] bg-white dark:bg-[#1b1a18] px-3 py-1.5 text-sm font-bold"
                 />
                 <div className="flex flex-wrap gap-1.5">
-                  {[20, 48, 96, 195].map((kb) => (
+                  {[20, 48, 96, 195, 480, 980].map((kb) => (
                     <button
                       key={kb}
                       type="button"
                       onClick={() => setTargetKb(kb)}
                       className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold border ${
                         targetKb === kb
-                          ? "bg-blue-600 text-white border-blue-600"
-                          : "bg-white dark:bg-slate-950 border-slate-200 dark:border-slate-700"
+                          ? "bg-[#0f6b56] text-white border-[#0f6b56]"
+                          : "bg-white dark:bg-[#1b1a18] border-[#e5e0d7] dark:border-[#2f2c27]"
                       }`}
                     >
-                      {kb} KB
+                      {kb >= 980 ? "1 MB" : `${kb} KB`}
                     </button>
                   ))}
                 </div>
               </div>
+              <p className="mt-1.5 text-[11.5px] text-[#6f6960] dark:text-[#9e968b]">
+                Presets leave a slight decimal cushion (e.g. 48 KB for 50 KB portals) so strict 50,000-byte validators pass.
+              </p>
             </div>
 
-            <label className="flex items-center gap-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 cursor-pointer">
+            <label className="flex items-center gap-2 text-xs sm:text-sm text-[#4a4640] dark:text-[#cfc9bf] cursor-pointer pb-1">
               <input
                 type="checkbox"
                 checked={allowDownscale}
                 onChange={(e) => setAllowDownscale(e.target.checked)}
-                className="rounded accent-blue-600 w-4 h-4"
+                className="rounded accent-[#0f6b56] w-4 h-4"
               />
-              <span>Auto-scale oversized dimensions cleanly to prevent blur</span>
+              <span>Auto-scale oversized dimensions cleanly to avoid blocking</span>
             </label>
           </div>
         )}
@@ -272,10 +297,10 @@ export function ImageCompressorTool({ initialTargetKb }: { initialTargetKb?: num
             type="button"
             disabled={items.length === 0 || busy}
             onClick={runCompression}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-semibold text-sm shadow-sm transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0f6b56] hover:bg-[#0b5342] disabled:opacity-50 text-white font-semibold text-sm transition-colors"
           >
             {busy && <Loader2 className="w-4 h-4 animate-spin" />}
-            <span>{busy ? "Compressing in RAM..." : `Compress ${items.length || ""} Image${items.length === 1 ? "" : "s"}`}</span>
+            <span>{busy ? "Compressing locally..." : `Compress ${items.length || ""} Image${items.length === 1 ? "" : "s"}`}</span>
           </button>
 
           {doneItems.length > 1 && (
@@ -287,10 +312,10 @@ export function ImageCompressorTool({ initialTargetKb }: { initialTargetKb?: num
                   "imgtool-compressed-images.zip"
                 )
               }
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#171614] dark:bg-[#f5f3ef] text-white dark:text-[#121110] font-semibold text-sm transition-opacity hover:opacity-90"
             >
               <Archive className="w-4 h-4" />
-              <span>Download All ({doneItems.length}) as ZIP</span>
+              <span>Download All ({doneItems.length}) ZIP</span>
             </button>
           )}
 
@@ -301,7 +326,7 @@ export function ImageCompressorTool({ initialTargetKb }: { initialTargetKb?: num
                 setItems([]);
                 setInspectId(null);
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg border border-[#d8d3ca] dark:border-[#2f2c27] text-xs font-semibold text-[#57534e] dark:text-[#cfc9bf] hover:bg-[#f2efe9] dark:hover:bg-[#23211e]"
             >
               <RotateCcw className="w-3.5 h-3.5" /> Clear All
             </button>
@@ -399,7 +424,7 @@ export function ImageCompressorTool({ initialTargetKb }: { initialTargetKb?: num
                     <button
                       type="button"
                       onClick={() => downloadBlob(item.outBlob!, item.outName!)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#0f6b56] hover:bg-[#0b5342] text-white text-xs font-semibold transition-colors"
                     >
                       <Download className="w-3.5 h-3.5" /> Download
                     </button>

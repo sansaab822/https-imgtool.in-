@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { BookOpen } from "lucide-react";
 import { BlogIndexClient } from "@/components/BlogIndexClient";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
@@ -7,13 +6,13 @@ import { BLOG_ARTICLES } from "@/lib/blog";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Guides, Benchmarks & Tutorials — Image, PDF & Exam Specs | imgtool.in",
+  title: "Blog & Practical Guides — Image Compression, Formats, Print & PDF | imgtool.in",
   description:
-    "In-depth technical guides and practical benchmarks on image compression, JPG vs WebP vs AVIF, 300 DPI print resolution, EXIF privacy, and government exam photo rules.",
+    "Original, measured guides on image compression, JPG vs WebP vs AVIF, 300 DPI headers, safe document redaction, and Indian exam photo rules.",
   alternates: { canonical: `${SITE.url}/blog` },
   openGraph: {
-    title: "Guides & Tutorials | imgtool.in",
-    description: "Practical guides on image optimization, privacy redaction, PDF workflows, and exam portal specifications.",
+    title: "Blog & Practical Guides | imgtool.in",
+    description: "Measured guides on image optimization, privacy redaction, PDF editing, and exam photo specs.",
     url: `${SITE.url}/blog`,
     type: "website",
   },
@@ -23,26 +22,26 @@ export default function BlogIndexPage() {
   const blogSchema = {
     "@context": "https://schema.org",
     "@type": "Blog",
-    name: `${SITE.name} Editorial Guides`,
+    name: `${SITE.name} Blog`,
     url: `${SITE.url}/blog`,
-    description: "Technical tutorials, format comparisons, and portal checklists maintained by Sandeep Singh.",
+    description: "Measured photo, format, print, and privacy guides written by Sandeep Singh.",
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
       <JsonLd data={blogSchema} />
-      <Breadcrumbs items={[{ label: "Guides & Blog" }]} />
+      <Breadcrumbs items={[{ label: "Blog" }]} />
 
-      <div className="max-w-3xl mb-10">
-        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/70 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-xs font-bold mb-4">
-          <BookOpen className="w-3.5 h-3.5" /> {BLOG_ARTICLES.length} Original Technical Guides
-        </span>
-        <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-          Practical Guides, Benchmarks &amp; Specifications
+      <div className="max-w-2xl mb-10">
+        <p className="text-xs font-semibold uppercase tracking-wider text-[#0f6b56] dark:text-[#34d399] mb-2">
+          Field Notes &amp; Benchmarks
+        </p>
+        <h1 className="font-editorial text-4xl sm:text-5xl font-semibold text-[#171614] dark:text-[#f5f3ef] tracking-tight">
+          Guides written from real tests
         </h1>
-        <p className="mt-3 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-          Clear, tested walkthroughs explaining compression trade-offs, binary 300 DPI rules, safe document redaction,
-          and Indian exam photo formatting—written for real-world results.
+        <p className="mt-3 text-base text-[#57534e] dark:text-[#cfc9bf] leading-relaxed">
+          Plain-language notes on file compression, format trade-offs, 300 DPI print math, safe redaction, and exam
+          upload errors — backed by real byte measurements instead of guesswork.
         </p>
       </div>
 

@@ -1,14 +1,15 @@
 export const SITE = {
-  name: "IMG Tool",
+  name: "imgtool.in",
   shortName: "imgtool.in",
   domain: "imgtool.in",
   url: "https://imgtool.in",
-  tagline: "Private Browser-Side Image, Exam Photo & PDF Studio",
+  tagline: "Free photo, ID & PDF tools that never leave your browser.",
   description:
-    "59 free, privacy-first image, Indian government exam photo, format converter, vector, and PDF tools that run 100% locally in your browser with zero server uploads.",
+    "Compress, resize, crop, convert, redact, format passport & exam photos, and edit PDFs directly in your browser. Zero cloud uploads, no account required, and honest measured guides.",
   founder: "Sandeep Singh",
   location: "India",
   email: "contact@imgtool.in",
+  replyWindow: "Within 24–48 hours",
   gaId: "G-GLVTW6Y2WH",
   adsenseClient: "ca-pub-9944098162008719",
   copyrightYear: 2026,

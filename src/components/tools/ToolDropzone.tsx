@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ShieldCheck, UploadCloud } from "lucide-react";
+import { Clipboard, ShieldCheck, Upload } from "lucide-react";
 import { consumePendingToolFiles } from "@/lib/quickFileHandoff";
 
 interface ToolDropzoneProps {
@@ -16,8 +16,8 @@ interface ToolDropzoneProps {
 export function ToolDropzone({
   accept = "image/*,.heic,.heif",
   multiple = false,
-  label = "Drop files here or click to browse",
-  hint = "Processed 100% locally in browser RAM — zero server upload",
+  label = "Choose files or drop them here",
+  hint = "Processed directly in your browser — nothing is uploaded",
   onFiles,
   compact = false,
 }: ToolDropzoneProps) {
@@ -29,9 +29,33 @@ export function ToolDropzone({
     if (handed.length > 0) {
       onFiles(multiple ? handed : [handed[0]]);
     }
-    // Run once when tool workstation mounts after homepage Quick Drop handoff
+    // Consume handed files once on mount after homepage quick-drop
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    const handlePaste = (e: ClipboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) {
+        return;
+      }
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      const pasted: File[] = [];
+      for (const item of Array.from(items)) {
+        if (item.kind === "file") {
+          const f = item.getAsFile();
+          if (f) pasted.push(f);
+        }
+      }
+      if (pasted.length > 0) {
+        e.preventDefault();
+        onFiles(multiple ? pasted : [pasted[0]]);
+      }
+    };
+    window.addEventListener("paste", handlePaste);
+    return () => window.removeEventListener("paste", handlePaste);
+  }, [multiple, onFiles]);
 
   const handleSelected = (list: FileList | null) => {
     if (!list || list.length === 0) return;
@@ -60,11 +84,11 @@ export function ToolDropzone({
         handleSelected(e.dataTransfer.files);
       }}
       className={`group cursor-pointer rounded-2xl border-2 border-dashed transition-all text-center ${
-        compact ? "p-5" : "p-8 sm:p-11"
+        compact ? "p-5" : "p-8 sm:p-12"
       } ${
         dragging
-          ? "border-blue-500 bg-blue-50/80 dark:bg-blue-950/40 scale-[1.01]"
-          : "border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-900/50 hover:border-blue-500 hover:bg-blue-50/40 dark:hover:bg-blue-950/20"
+          ? "border-[#0f6b56] bg-[#ebf4f1] dark:bg-[#132922]"
+          : "border-[#d8d3ca] dark:border-[#3b3731] bg-[#faf9f7] dark:bg-[#161513] hover:border-[#0f6b56] hover:bg-[#f2f7f5] dark:hover:bg-[#132922]/60"
       }`}
     >
       <input
@@ -78,14 +102,20 @@ export function ToolDropzone({
           e.target.value = "";
         }}
       />
-      <div className="mx-auto w-12 h-12 rounded-2xl bg-blue-600/10 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
-        <UploadCloud className="w-6 h-6" />
+      <div className="mx-auto w-11 h-11 rounded-xl bg-[#ebf4f1] dark:bg-[#132922] text-[#0f6b56] dark:text-[#34d399] flex items-center justify-center mb-3.5 group-hover:scale-105 transition-transform">
+        <Upload className="w-5 h-5" />
       </div>
-      <p className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">{label}</p>
-      <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs text-emerald-700 dark:text-emerald-400 font-medium">
-        <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-        <span>{hint}</span>
-      </p>
+      <p className="text-[15px] sm:text-base font-semibold text-[#171614] dark:text-[#f5f3ef]">{label}</p>
+      <div className="mt-2.5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-[#6f6960] dark:text-[#9e968b]">
+        <span className="inline-flex items-center gap-1.5 text-[#0f6b56] dark:text-[#34d399] font-medium">
+          <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+          {hint}
+        </span>
+        <span className="inline-flex items-center gap-1">
+          <Clipboard className="w-3 h-3 shrink-0" />
+          or paste with Ctrl+V
+        </span>
+      </div>
     </div>
   );
 }

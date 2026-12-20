@@ -3,26 +3,24 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import {
-  ChevronDown,
-  Menu,
-  Moon,
-  Search,
-  ShieldCheck,
-  Sun,
-  X,
-} from "lucide-react";
+import { ChevronDown, Menu, Moon, Search, Sun, X } from "lucide-react";
 import { BLOG_ARTICLES } from "@/lib/blog";
 import { CATEGORY_META, getToolsByCategory, TOOLS_REGISTRY, type ToolCategory } from "@/lib/tools-registry";
 import { ToolIcon } from "./ToolIcon";
 
-const NAV_CATEGORIES: ToolCategory[] = ["image", "exam-id", "converter", "pdf"];
+type MenuGroup = "photo" | "exam" | "pdf";
+
+const MENU_GROUPS: Array<{ id: MenuGroup; label: string; category: ToolCategory; extraCategory?: ToolCategory; viewAllHref: string }> = [
+  { id: "photo", label: "Photo Tools", category: "image", extraCategory: "converter", viewAllHref: "/all-image-converters" },
+  { id: "exam", label: "ID & Exam", category: "exam-id", viewAllHref: "/government-photo-resizer" },
+  { id: "pdf", label: "PDF", category: "pdf", viewAllHref: "/merge-pdf" },
+];
 
 export function Header() {
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [openDropdown, setOpenDropdown] = useState<ToolCategory | null>(null);
+  const [openMenu, setOpenMenu] = useState<MenuGroup | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [dark, setDark] = useState(false);
@@ -34,7 +32,7 @@ export function Header() {
 
   useEffect(() => {
     setMobileOpen(false);
-    setOpenDropdown(null);
+    setOpenMenu(null);
     setSearchOpen(false);
   }, [pathname]);
 
@@ -45,7 +43,7 @@ export function Header() {
         setSearchOpen((prev) => !prev);
       } else if (e.key === "Escape") {
         setSearchOpen(false);
-        setOpenDropdown(null);
+        setOpenMenu(null);
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -67,7 +65,7 @@ export function Header() {
     try {
       localStorage.setItem("imgtool-theme", next ? "dark" : "light");
     } catch {
-      // ignore storage restriction
+      // ignore storage errors
     }
   };
 
@@ -93,89 +91,107 @@ export function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/90 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          {/* Brand Logo */}
-          <Link href="/" className="flex items-center gap-2.5 group shrink-0" aria-label="imgtool.in home">
-            <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-teal-600 flex items-center justify-center shadow-sm shadow-blue-600/20 group-hover:scale-105 transition-transform">
-              <svg viewBox="0 0 24 24" className="w-5 h-5 text-white" fill="none" stroke="currentColor" strokeWidth="2.1">
-                <rect x="3" y="4" width="18" height="15" rx="3" />
-                <circle cx="8.5" cy="9.5" r="1.5" fill="currentColor" stroke="none" />
-                <path d="M5 17l5-5 4 4 3-3 4 4" strokeLinecap="round" strokeLinejoin="round" />
+      <header className="sticky top-0 z-40 border-b border-[#e5e0d7] dark:border-[#2f2c27] bg-[#faf9f7]/95 dark:bg-[#121110]/95 backdrop-blur-sm">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+          {/* Brand Wordmark */}
+          <Link href="/" className="flex items-center gap-2.5 shrink-0 group" aria-label="imgtool.in home">
+            <span className="w-8 h-8 rounded-lg bg-[#0f6b56] dark:bg-[#34d399] flex items-center justify-center shrink-0 transition-transform group-hover:scale-[1.03]">
+              <svg viewBox="0 0 24 24" className="w-4.5 h-4.5 text-white dark:text-[#121110]" fill="none" stroke="currentColor" strokeWidth="2.2">
+                <path d="M4 8V5a1 1 0 0 1 1-1h3" strokeLinecap="round" />
+                <path d="M20 8V5a1 1 0 0 0-1-1h-3" strokeLinecap="round" />
+                <path d="M4 16v3a1 1 0 0 0 1 1h3" strokeLinecap="round" />
+                <path d="M20 16v3a1 1 0 0 1-1 1h-3" strokeLinecap="round" />
+                <circle cx="12" cy="12" r="3" />
               </svg>
             </span>
-            <div className="flex flex-col leading-none">
-              <span className="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">
-                imgtool<span className="text-blue-600 dark:text-blue-400">.in</span>
-              </span>
-              <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">
-                <ShieldCheck className="w-2.5 h-2.5" /> 100% Local Browser Studio
-              </span>
-            </div>
+            <span className="text-[19px] font-bold tracking-tight text-[#171614] dark:text-[#f5f3ef]">
+              imgtool<span className="text-[#0f6b56] dark:text-[#34d399]">.in</span>
+            </span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1" aria-label="Primary tool categories">
-            {NAV_CATEGORIES.map((cat) => {
-              const meta = CATEGORY_META[cat];
-              const tools = getToolsByCategory(cat);
-              const isOpen = openDropdown === cat;
+          {/* Primary Navigation — clean, calm, restrained */}
+          <nav className="hidden md:flex items-center gap-1" aria-label="Main navigation">
+            {MENU_GROUPS.map((group) => {
+              const primaryTools = getToolsByCategory(group.category).slice(0, group.extraCategory ? 8 : 10);
+              const converterTools = group.extraCategory ? getToolsByCategory(group.extraCategory).slice(0, 6) : [];
+              const isOpen = openMenu === group.id;
+
               return (
                 <div
-                  key={cat}
+                  key={group.id}
                   className="relative"
-                  onMouseEnter={() => setOpenDropdown(cat)}
-                  onMouseLeave={() => setOpenDropdown(null)}
+                  onMouseEnter={() => setOpenMenu(group.id)}
+                  onMouseLeave={() => setOpenMenu(null)}
                 >
                   <button
                     type="button"
-                    onClick={() => setOpenDropdown(isOpen ? null : cat)}
-                    className={`inline-flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-semibold transition-colors ${
+                    onClick={() => setOpenMenu(isOpen ? null : group.id)}
+                    aria-expanded={isOpen}
+                    className={`inline-flex items-center gap-1 px-3 py-2 rounded-lg text-[14px] font-medium transition-colors ${
                       isOpen
-                        ? "bg-slate-100 dark:bg-slate-800 text-blue-600 dark:text-blue-400"
-                        : "text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70"
+                        ? "text-[#0f6b56] dark:text-[#34d399] bg-[#f2efe9] dark:bg-[#23211e]"
+                        : "text-[#4a4640] dark:text-[#cfc9bf] hover:text-[#171614] dark:hover:text-white hover:bg-[#f2efe9]/70 dark:hover:bg-[#23211e]/70"
                     }`}
                   >
-                    <span>{meta.shortLabel}</span>
-                    <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isOpen ? "rotate-180" : ""}`} />
+                    <span>{group.label}</span>
+                    <ChevronDown className={`w-3.5 h-3.5 opacity-70 transition-transform ${isOpen ? "rotate-180" : ""}`} />
                   </button>
 
                   {isOpen && (
-                    <div className="absolute left-0 top-full pt-2 w-[540px] z-50">
-                      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl p-4">
-                        <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100 dark:border-slate-800">
+                    <div className="absolute left-0 top-full pt-2 z-50">
+                      <div
+                        className={`rounded-xl border border-[#e5e0d7] dark:border-[#2f2c27] bg-white dark:bg-[#1b1a18] shadow-xl shadow-stone-900/8 p-4 ${
+                          group.extraCategory ? "w-[560px]" : "w-[310px]"
+                        }`}
+                      >
+                        <div className={group.extraCategory ? "grid grid-cols-2 gap-5" : ""}>
                           <div>
-                            <p className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
-                              {meta.label}
+                            <p className="px-2 pb-2 text-[11px] font-semibold uppercase tracking-wider text-[#6f6960] dark:text-[#9e968b]">
+                              {CATEGORY_META[group.category].shortLabel}
                             </p>
-                            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{meta.description}</p>
+                            <div className="space-y-0.5">
+                              {primaryTools.map((t) => (
+                                <Link
+                                  key={t.slug}
+                                  href={`/${t.slug}`}
+                                  className="flex items-center gap-2.5 px-2 py-1.5 rounded-lg text-[13.5px] font-medium text-[#171614] dark:text-[#f5f3ef] hover:bg-[#f2efe9] dark:hover:bg-[#23211e] transition-colors"
+                                >
+                                  <ToolIcon name={t.icon} className="w-4 h-4 text-[#0f6b56] dark:text-[#34d399] shrink-0" />
+                                  <span className="truncate">{t.shortName}</span>
+                                </Link>
+                              ))}
+                            </div>
                           </div>
-                        </div>
-                        <div className="grid grid-cols-2 gap-1.5 max-h-[360px] overflow-y-auto pr-1">
-                          {tools.map((t) => (
-                            <Link
-                              key={t.slug}
-                              href={`/${t.slug}`}
-                              className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/80 transition-colors group"
-                            >
-                              <span className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                                <ToolIcon name={t.icon} className="w-4 h-4" />
-                              </span>
-                              <div className="min-w-0">
-                                <div className="flex items-center gap-1.5">
-                                  <span className="text-xs font-semibold text-slate-800 dark:text-slate-100 truncate">
-                                    {t.shortName}
-                                  </span>
-                                  {t.badge && (
-                                    <span className="px-1.5 py-0.5 text-[9px] font-bold uppercase rounded bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
-                                      {t.badge}
-                                    </span>
-                                  )}
-                                </div>
-                                <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1">{t.tagline}</p>
+
+                          {group.extraCategory && (
+                            <div className="border-l border-[#e5e0d7] dark:border-[#2f2c27] pl-4">
+                              <p className="px-2 pb-2 text-[11px] font-semibold uppercase tracking-wider text-[#6f6960] dark:text-[#9e968b]">
+                                Format Converters
+                              </p>
+                              <div className="space-y-0.5">
+                                {converterTools.map((t) => (
+                                  <Link
+                                    key={t.slug}
+                                    href={`/${t.slug}`}
+                                    className="flex items-center gap-2.5 px-2 py-1.5 rounded-lg text-[13.5px] font-medium text-[#171614] dark:text-[#f5f3ef] hover:bg-[#f2efe9] dark:hover:bg-[#23211e] transition-colors"
+                                  >
+                                    <ToolIcon name={t.icon} className="w-4 h-4 text-[#0f6b56] dark:text-[#34d399] shrink-0" />
+                                    <span className="truncate">{t.shortName}</span>
+                                  </Link>
+                                ))}
                               </div>
-                            </Link>
-                          ))}
+                            </div>
+                          )}
+                        </div>
+
+                        <div className="mt-3 pt-2.5 border-t border-[#e5e0d7] dark:border-[#2f2c27] flex items-center justify-between px-2">
+                          <Link
+                            href="/all-image-converters"
+                            className="text-xs font-semibold text-[#0f6b56] dark:text-[#34d399] hover:underline"
+                          >
+                            Browse all {TOOLS_REGISTRY.length} tools →
+                          </Link>
+                          <span className="text-[11px] text-[#6f6960] dark:text-[#9e968b]">Local browser RAM</span>
                         </div>
                       </div>
                     </div>
@@ -185,55 +201,71 @@ export function Header() {
             })}
 
             <Link
-              href="/all-image-converters"
-              className="px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors"
-            >
-              All Tools
-            </Link>
-            <Link
               href="/blog"
-              className="px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors"
+              className={`px-3 py-2 rounded-lg text-[14px] font-medium transition-colors ${
+                pathname?.startsWith("/blog")
+                  ? "text-[#0f6b56] dark:text-[#34d399] bg-[#f2efe9] dark:bg-[#23211e]"
+                  : "text-[#4a4640] dark:text-[#cfc9bf] hover:text-[#171614] dark:hover:text-white hover:bg-[#f2efe9]/70 dark:hover:bg-[#23211e]/70"
+              }`}
             >
-              Guides & Blog
+              Blog
             </Link>
             <Link
               href="/about"
-              className="px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors"
+              className={`px-3 py-2 rounded-lg text-[14px] font-medium transition-colors ${
+                pathname === "/about"
+                  ? "text-[#0f6b56] dark:text-[#34d399] bg-[#f2efe9] dark:bg-[#23211e]"
+                  : "text-[#4a4640] dark:text-[#cfc9bf] hover:text-[#171614] dark:hover:text-white hover:bg-[#f2efe9]/70 dark:hover:bg-[#23211e]/70"
+              }`}
             >
               About
             </Link>
+            <Link
+              href="/contact"
+              className={`px-3 py-2 rounded-lg text-[14px] font-medium transition-colors ${
+                pathname === "/contact"
+                  ? "text-[#0f6b56] dark:text-[#34d399] bg-[#f2efe9] dark:bg-[#23211e]"
+                  : "text-[#4a4640] dark:text-[#cfc9bf] hover:text-[#171614] dark:hover:text-white hover:bg-[#f2efe9]/70 dark:hover:bg-[#23211e]/70"
+              }`}
+            >
+              Contact
+            </Link>
           </nav>
 
-          {/* Actions */}
-          <div className="flex items-center gap-2">
+          {/* Compact Utility Actions */}
+          <div className="flex items-center gap-1.5">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs sm:text-sm text-slate-600 dark:text-slate-300 hover:border-blue-400 transition-colors"
+              className="p-2 rounded-lg text-[#4a4640] dark:text-[#cfc9bf] hover:text-[#171614] dark:hover:text-white hover:bg-[#f2efe9] dark:hover:bg-[#23211e] transition-colors"
               aria-label="Search tools and guides"
+              title="Search (Ctrl+K)"
             >
-              <Search className="w-4 h-4 text-slate-400" />
-              <span className="hidden sm:inline">Search {TOOLS_REGISTRY.length} tools...</span>
-              <kbd className="hidden md:inline-block px-1.5 py-0.5 text-[10px] font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded">
-                Ctrl K
-              </kbd>
+              <Search className="w-[18px] h-[18px]" />
             </button>
 
             <button
               type="button"
               onClick={toggleTheme}
-              className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-              aria-label="Toggle dark mode"
-              title="Toggle light/dark theme"
+              className="p-2 rounded-lg text-[#4a4640] dark:text-[#cfc9bf] hover:text-[#171614] dark:hover:text-white hover:bg-[#f2efe9] dark:hover:bg-[#23211e] transition-colors"
+              aria-label="Toggle color theme"
+              title="Toggle light/dark mode"
             >
-              {dark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4" />}
+              {dark ? <Sun className="w-[18px] h-[18px] text-amber-400" /> : <Moon className="w-[18px] h-[18px]" />}
             </button>
+
+            <Link
+              href="/all-image-converters"
+              className="hidden sm:inline-flex items-center px-3.5 py-1.5 rounded-lg bg-[#171614] dark:bg-[#f5f3ef] text-white dark:text-[#121110] text-[13px] font-semibold hover:opacity-90 transition-opacity ml-1"
+            >
+              All Tools
+            </Link>
 
             <button
               type="button"
               onClick={() => setMobileOpen((p) => !p)}
-              className="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200"
-              aria-label="Toggle navigation menu"
+              className="md:hidden p-2 rounded-lg text-[#171614] dark:text-[#f5f3ef] hover:bg-[#f2efe9] dark:hover:bg-[#23211e]"
+              aria-label="Toggle menu"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -242,25 +274,25 @@ export function Header() {
 
         {/* Mobile Drawer */}
         {mobileOpen && (
-          <div className="lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 max-h-[80vh] overflow-y-auto px-4 py-4 space-y-5">
-            <div className="flex flex-wrap gap-2">
-              <Link href="/all-image-converters" className="px-3 py-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 text-xs font-semibold">
+          <div className="md:hidden border-t border-[#e5e0d7] dark:border-[#2f2c27] bg-[#faf9f7] dark:bg-[#121110] max-h-[82vh] overflow-y-auto px-4 py-5 space-y-6">
+            <div className="grid grid-cols-2 gap-2">
+              <Link href="/all-image-converters" className="px-3 py-2.5 rounded-lg bg-[#171614] dark:bg-[#f5f3ef] text-white dark:text-[#121110] text-center text-sm font-semibold">
                 All {TOOLS_REGISTRY.length} Tools
               </Link>
-              <Link href="/blog" className="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold">
-                Guides & Blog
+              <Link href="/blog" className="px-3 py-2.5 rounded-lg border border-[#e5e0d7] dark:border-[#2f2c27] text-center text-sm font-medium">
+                Blog &amp; Guides
               </Link>
-              <Link href="/about" className="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold">
+              <Link href="/about" className="px-3 py-2 rounded-lg border border-[#e5e0d7] dark:border-[#2f2c27] text-center text-sm font-medium">
                 About
               </Link>
-              <Link href="/contact" className="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold">
+              <Link href="/contact" className="px-3 py-2 rounded-lg border border-[#e5e0d7] dark:border-[#2f2c27] text-center text-sm font-medium">
                 Contact
               </Link>
             </div>
 
             {(["image", "exam-id", "converter", "pdf", "utilities"] as ToolCategory[]).map((cat) => (
               <div key={cat}>
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6f6960] dark:text-[#9e968b] mb-2">
                   {CATEGORY_META[cat].label}
                 </p>
                 <div className="grid grid-cols-2 gap-1.5">
@@ -268,9 +300,9 @@ export function Header() {
                     <Link
                       key={t.slug}
                       href={`/${t.slug}`}
-                      className="flex items-center gap-2 px-2.5 py-2 rounded-lg border border-slate-200/70 dark:border-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200"
+                      className="flex items-center gap-2 px-2.5 py-2 rounded-lg bg-white dark:bg-[#1b1a18] border border-[#e5e0d7] dark:border-[#2f2c27] text-xs font-medium"
                     >
-                      <ToolIcon name={t.icon} className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
+                      <ToolIcon name={t.icon} className="w-3.5 h-3.5 text-[#0f6b56] dark:text-[#34d399] shrink-0" />
                       <span className="truncate">{t.shortName}</span>
                     </Link>
                   ))}
@@ -281,18 +313,18 @@ export function Header() {
         )}
       </header>
 
-      {/* Global Search Modal */}
+      {/* Search Overlay */}
       {searchOpen && (
         <div
-          className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-start justify-center pt-16 sm:pt-24 px-4"
+          className="fixed inset-0 z-50 bg-stone-950/55 backdrop-blur-xs flex items-start justify-center pt-16 sm:pt-24 px-4"
           onClick={() => setSearchOpen(false)}
         >
           <div
-            className="w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl overflow-hidden"
+            className="w-full max-w-xl rounded-2xl border border-[#e5e0d7] dark:border-[#2f2c27] bg-white dark:bg-[#1b1a18] shadow-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center gap-3 px-4 py-3.5 border-b border-slate-200 dark:border-slate-800">
-              <Search className="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0" />
+            <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[#e5e0d7] dark:border-[#2f2c27]">
+              <Search className="w-4.5 h-4.5 text-[#6f6960] shrink-0" />
               <input
                 ref={searchInputRef}
                 value={query}
@@ -302,40 +334,38 @@ export function Header() {
                     router.push(`/${searchResults.tools[0].slug}`);
                   }
                 }}
-                placeholder="Search any tool or guide (e.g. compress 50kb, pan card, heic, merge pdf, exif)..."
-                className="w-full bg-transparent text-sm sm:text-base text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none"
+                placeholder="Search tools or guides (compress, pan card, heic, merge pdf...)"
+                className="w-full bg-transparent text-sm text-[#171614] dark:text-[#f5f3ef] placeholder:text-[#9e968b] focus:outline-none"
               />
               <button
                 type="button"
                 onClick={() => setSearchOpen(false)}
-                className="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                className="p-1 rounded-md text-[#6f6960] hover:text-[#171614] dark:hover:text-white"
                 aria-label="Close search"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="max-h-[65vh] overflow-y-auto p-3 space-y-4">
+            <div className="max-h-[62vh] overflow-y-auto p-3 space-y-4">
               <div>
-                <p className="px-2 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                  {query ? "Matching Tools" : "Popular Tools"}
+                <p className="px-2 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#6f6960]">
+                  {query ? "Matching tools" : "Popular tools"}
                 </p>
                 {searchResults.tools.length === 0 ? (
-                  <p className="px-2 py-3 text-sm text-slate-500">No matching tools found.</p>
+                  <p className="px-2 py-3 text-sm text-[#6f6960]">No matching tools found.</p>
                 ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
                     {searchResults.tools.map((t) => (
                       <Link
                         key={t.slug}
                         href={`/${t.slug}`}
-                        className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                        className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-[#f2efe9] dark:hover:bg-[#23211e] transition-colors"
                       >
-                        <span className="w-9 h-9 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
-                          <ToolIcon name={t.icon} className="w-4 h-4" />
-                        </span>
+                        <ToolIcon name={t.icon} className="w-4 h-4 text-[#0f6b56] dark:text-[#34d399] shrink-0" />
                         <div className="min-w-0">
-                          <p className="text-sm font-semibold text-slate-800 dark:text-slate-100 truncate">{t.name}</p>
-                          <p className="text-xs text-slate-500 dark:text-slate-400 truncate">{t.tagline}</p>
+                          <p className="text-[13.5px] font-semibold text-[#171614] dark:text-[#f5f3ef] truncate">{t.name}</p>
+                          <p className="text-[11.5px] text-[#6f6960] truncate">{t.tagline}</p>
                         </div>
                       </Link>
                     ))}
@@ -345,18 +375,18 @@ export function Header() {
 
               {searchResults.posts.length > 0 && (
                 <div>
-                  <p className="px-2 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                    Guides & Tutorials
+                  <p className="px-2 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#6f6960]">
+                    Guides
                   </p>
-                  <div className="space-y-1">
+                  <div className="space-y-0.5">
                     {searchResults.posts.map((b) => (
                       <Link
                         key={b.slug}
                         href={`/blog/${b.slug}`}
-                        className="block px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                        className="block px-2.5 py-2 rounded-lg hover:bg-[#f2efe9] dark:hover:bg-[#23211e] transition-colors"
                       >
-                        <p className="text-sm font-medium text-slate-800 dark:text-slate-100">{b.title}</p>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-1">{b.summary}</p>
+                        <p className="text-[13.5px] font-medium text-[#171614] dark:text-[#f5f3ef]">{b.title}</p>
+                        <p className="text-[11.5px] text-[#6f6960] line-clamp-1">{b.summary}</p>
                       </Link>
                     ))}
                   </div>

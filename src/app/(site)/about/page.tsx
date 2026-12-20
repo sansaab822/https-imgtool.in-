@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Code2, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, Code2, ShieldCheck } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
 import { TOOLS_REGISTRY } from "@/lib/tools-registry";
 
 export const metadata: Metadata = {
-  title: "About imgtool.in — Built by Sandeep Singh in India",
+  title: "About imgtool.in — Independent Browser Photo & PDF Studio",
   description:
-    "Learn why Sandeep Singh built imgtool.in: a fast, zero-upload browser workstation for image editing, government exam photo specs, format conversion, and PDF tools.",
+    "Learn why Sandeep Singh built imgtool.in: free, zero-upload browser tools for photo editing, exam photo specs, format conversion, and PDF work.",
   alternates: { canonical: `${SITE.url}/about` },
 };
 
@@ -24,78 +24,97 @@ export default function AboutPage() {
       name: SITE.name,
       url: SITE.url,
       founder: { "@type": "Person", name: SITE.founder },
+      contactPoint: { "@type": "ContactPoint", email: SITE.email, contactType: "customer support" },
     },
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
       <JsonLd data={aboutSchema} />
-      <Breadcrumbs items={[{ label: "About Us" }]} />
+      <Breadcrumbs items={[{ label: "About" }]} />
 
-      <article className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-10 space-y-8 shadow-sm">
-        <header className="space-y-3 border-b border-slate-200 dark:border-slate-800 pb-6">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 text-xs font-bold">
-            <Sparkles className="w-3.5 h-3.5" /> Our Story &amp; Architecture
-          </span>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            Hi, I&apos;m {SITE.founder}. I Built imgtool.in.
+      <article className="editorial-prose space-y-8">
+        <header className="space-y-3 border-b border-[#e5e0d7] dark:border-[#2f2c27] pb-6">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0f6b56] dark:text-[#34d399]">
+            About the Project
+          </p>
+          <h1 className="font-editorial text-4xl sm:text-[44px] font-semibold text-[#171614] dark:text-[#f5f3ef] leading-tight">
+            Hi, I&apos;m {SITE.founder}. I built imgtool.in.
           </h1>
-          <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-            A fast, transparent, zero-upload browser workstation created in India for students, developers, photographers,
-            and everyday users tired of spammy file-upload sites.
+          <p className="text-[18px] text-[#4a4640] dark:text-[#cfc9bf] leading-relaxed">
+            An independent, zero-upload browser studio built in India for students, designers, writers, and anyone tired
+            of handing private photos over to ad-heavy upload servers.
           </p>
         </header>
 
-        <section className="space-y-4 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-          <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">Why This Site Exists</h2>
+        <figure className="rounded-2xl overflow-hidden border border-[#e5e0d7] dark:border-[#2f2c27] bg-[#f2efe9]">
+          <img
+            src="/images/editorial/hero.jpg"
+            alt="Minimalist oak desk with mirrorless camera, printed portraits, steel ruler, and notebook"
+            className="w-full aspect-[16/10] object-cover"
+          />
+        </figure>
+
+        <section className="space-y-4 text-[#2f2c27] dark:text-[#dcd6cb]">
+          <h2 className="font-editorial text-2xl sm:text-[28px] font-semibold text-[#171614] dark:text-[#f5f3ef]">
+            Why this site exists
+          </h2>
           <p>
-            imgtool.in started after a frustrating afternoon helping a relative resize a passport photograph, clean a
-            scanned signature, and compress a PDF under 50 KB for a government application form. Nearly every top search
-            result demanded uploading private identity documents onto remote servers, forced intrusive countdown timers,
-            blurred portraits at random quality sliders, or failed silent 300 DPI metadata checks.
+            imgtool.in started after a frustrating afternoon helping family resize a passport photo, clean shadows off a
+            scanned signature, and compress a PDF under a portal cap for an official application. Nearly every site
+            ranking on page one asked us to upload private identity documents onto remote servers, ran intrusive
+            countdown timers, or silently wiped 300 DPI metadata headers back to 72 DPI.
           </p>
           <p>
-            Modern browsers are already astonishingly capable compute engines. HTML5 Canvas, WebAssembly codecs,
-            binary JPEG/PNG byte manipulation, Mozilla PDF.js, and `pdf-lib` let every single one of those tasks run
-            instantaneously inside your own device&apos;s RAM—with zero server storage and zero data risk.
+            Modern browsers already do every single one of those jobs faster directly on your own device. HTML5 Canvas,
+            WebAssembly codecs, binary JPEG/PNG header editors, Mozilla PDF.js, and pdf-lib keep your files strictly in
+            local browser RAM — zero server storage, zero retention policy to trust, and zero waiting on uploads.
           </p>
         </section>
 
         <section className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-5 space-y-2">
-            <ShieldCheck className="w-6 h-6 text-emerald-600" />
-            <h3 className="text-base font-bold text-slate-900 dark:text-white">Zero-Upload Privacy First</h3>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              Your photos, Aadhaar cards, signatures, and bank PDFs never touch an imgtool.in disk or database. Even
-              if you cut internet connectivity after opening a page, processing continues locally.
+          <div className="rounded-xl border border-[#e5e0d7] dark:border-[#2f2c27] bg-white dark:bg-[#1b1a18] p-5 space-y-2">
+            <ShieldCheck className="w-5 h-5 text-[#0f6b56] dark:text-[#34d399]" />
+            <h3 className="text-[16px] font-semibold text-[#171614] dark:text-[#f5f3ef]">Local by design</h3>
+            <p className="text-[14px] text-[#57534e] dark:text-[#cfc9bf] leading-relaxed">
+              Your photos, Aadhaar cards, signatures, and bank PDFs never touch an imgtool.in disk or database. Turn off
+              Wi-Fi after opening a tool and verify it yourself.
             </p>
           </div>
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-5 space-y-2">
-            <Code2 className="w-6 h-6 text-blue-600" />
-            <h3 className="text-base font-bold text-slate-900 dark:text-white">Depth Over Filler</h3>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              Every single one of our {TOOLS_REGISTRY.length} utilities pairs clean deterministic browser code with
-              transparent specification tables, engineering explanations, and honest documentation.
+          <div className="rounded-xl border border-[#e5e0d7] dark:border-[#2f2c27] bg-white dark:bg-[#1b1a18] p-5 space-y-2">
+            <Code2 className="w-5 h-5 text-[#0f6b56] dark:text-[#34d399]" />
+            <h3 className="text-[16px] font-semibold text-[#171614] dark:text-[#f5f3ef]">Measured over hype</h3>
+            <p className="text-[14px] text-[#57534e] dark:text-[#cfc9bf] leading-relaxed">
+              Guides and format tables on our blog report real byte counts tested directly on sample files, alongside
+              honest caveats when a tool or method is not the right fit.
             </p>
           </div>
         </section>
 
-        <section className="space-y-3 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-          <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">How imgtool.in Stays Free</h2>
+        <section className="space-y-3 text-[#2f2c27] dark:text-[#dcd6cb]">
+          <h2 className="font-editorial text-2xl sm:text-[28px] font-semibold text-[#171614] dark:text-[#f5f3ef]">
+            How imgtool.in stays free
+          </h2>
           <p>
-            Hosting static pages and serving browser bundles stays lean precisely because we do not pay for massive
-            cloud GPU or file-storage servers to process your images—your own device supplies the compute power.
-            Editorial guides and non-intrusive advertising (via Google AdSense) cover domain, CDN, and ongoing
-            engineering maintenance without locking tools behind paywalls or forced sign-ups.
+            Static pages stay inexpensive to host precisely because your own device handles the image and PDF compute —
+            we do not rent heavy cloud GPU queues or store gigabytes of temporary uploads. Lightweight display
+            advertising (via Google AdSense) helps cover domain renewal, CDN bandwidth, and ongoing development without
+            locking tools behind accounts or paywalls.
           </p>
         </section>
 
-        <div className="border-t border-slate-200 dark:border-slate-800 pt-6 flex flex-wrap gap-3">
-          <Link href="/all-image-converters" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">
-            Explore All {TOOLS_REGISTRY.length} Tools <ArrowRight className="w-4 h-4" />
+        <div className="border-t border-[#e5e0d7] dark:border-[#2f2c27] pt-6 flex flex-wrap gap-3">
+          <Link
+            href="/all-image-converters"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#171614] dark:bg-[#f5f3ef] text-white dark:text-[#121110] text-sm font-semibold hover:opacity-90"
+          >
+            Browse all {TOOLS_REGISTRY.length} tools <ArrowRight className="w-4 h-4" />
           </Link>
-          <Link href="/contact" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold">
-            Get in Touch
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-[#d8d3ca] dark:border-[#3b3731] bg-white dark:bg-[#1b1a18] text-sm font-medium hover:border-[#0f6b56]"
+          >
+            Contact {SITE.founder}
           </Link>
         </div>
       </article>

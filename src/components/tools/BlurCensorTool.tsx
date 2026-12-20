@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Download, RotateCcw, Undo2 } from "lucide-react";
+import { AlertTriangle, Download, Redo2, RotateCcw, Undo2 } from "lucide-react";
 import { canvasToBlob, downloadBlob, getExtensionForMime, loadImageFromFile, stripExtension } from "@/lib/canvasHelpers";
 import { ToolDropzone } from "./ToolDropzone";
 
@@ -20,6 +20,7 @@ export function BlurCensorTool() {
   const [mode, setMode] = useState<RedactBox["mode"]>("pixelate");
   const [strength, setStrength] = useState(18);
   const [boxes, setBoxes] = useState<RedactBox[]>([]);
+  const [undone, setUndone] = useState<RedactBox[]>([]);
   const [draftBox, setDraftBox] = useState<RedactBox | null>(null);
   const [format, setFormat] = useState<"image/png" | "image/jpeg">("image/png");
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -32,8 +33,24 @@ export function BlurCensorTool() {
     setImgEl(loaded.img);
     setFileName(stripExtension(f.name));
     setBoxes([]);
+    setUndone([]);
     setDraftBox(null);
   };
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && !e.shiftKey) {
+        setBoxes((prev) => {
+          if (prev.length === 0) return prev;
+          const last = prev[prev.length - 1];
+          setUndone((u) => [...u, last]);
+          return prev.slice(0, -1);
+        });
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   const applyBoxesToCanvas = (canvas: HTMLCanvasElement, source: HTMLImageElement, allBoxes: RedactBox[]) => {
     const w = source.naturalWidth;
@@ -106,21 +123,23 @@ export function BlurCensorTool() {
         <ToolDropzone label="Drop a photo or ID screenshot to blur or black-out sensitive areas" onFiles={handleFiles} />
       ) : (
         <div className="space-y-4">
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 p-4 flex flex-wrap items-center justify-between gap-4">
+          <div className="rounded-xl border border-[#e5e0d7] dark:border-[#2f2c27] bg-[#faf9f7] dark:bg-[#161513] p-4 flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap gap-2">
               {([
                 { id: "pixelate", label: "Mosaic Pixelate" },
-                { id: "blur", label: "Smooth Blur" },
-                { id: "blackout", label: "Solid Blackout (Safest)" },
+                { id: "blur", label: "Gaussian Blur" },
+                { id: "blackout", label: "Solid Blackout (Irreversible)" },
               ] as const).map((m) => (
                 <button
                   key={m.id}
                   type="button"
                   onClick={() => setMode(m.id)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
                     mode === m.id
-                      ? "bg-blue-600 text-white border-blue-600"
-                      : "bg-white dark:bg-slate-950 border-slate-200 dark:border-slate-700"
+                      ? m.id === "blackout"
+                        ? "bg-[#171614] dark:bg-[#f5f3ef] text-white dark:text-[#121110] border-[#171614]"
+                        : "bg-[#0f6b56] text-white border-[#0f6b56]"
+                      : "bg-white dark:bg-[#1b1a18] border-[#e5e0d7] dark:border-[#2f2c27]"
                   }`}
                 >
                   {m.label}
@@ -130,8 +149,8 @@ export function BlurCensorTool() {
 
             {mode !== "blackout" && (
               <label className="flex items-center gap-2 text-xs font-semibold">
-                Intensity ({strength}):
-                <input type="range" min={6} max={45} value={strength} onChange={(e) => setStrength(Number(e.target.value))} className="accent-blue-600" />
+                Strength ({strength}):
+                <input type="range" min={6} max={45} value={strength} onChange={(e) => setStrength(Number(e.target.value))} className="accent-[#0f6b56]" />
               </label>
             )}
 
@@ -139,21 +158,53 @@ export function BlurCensorTool() {
               <button
                 type="button"
                 disabled={boxes.length === 0}
-                onClick={() => setBoxes((b) => b.slice(0, -1))}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold disabled:opacity-40"
+                onClick={() => {
+                  const last = boxes[boxes.length - 1];
+                  if (last) setUndone((u) => [...u, last]);
+                  setBoxes((b) => b.slice(0, -1));
+                }}
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[#d8d3ca] dark:border-[#2f2c27] text-xs font-semibold disabled:opacity-40"
+                title="Undo (Ctrl+Z)"
               >
                 <Undo2 className="w-3.5 h-3.5" /> Undo
               </button>
               <button
                 type="button"
-                disabled={boxes.length === 0}
-                onClick={() => setBoxes([])}
-                className="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold disabled:opacity-40"
+                disabled={undone.length === 0}
+                onClick={() => {
+                  const last = undone[undone.length - 1];
+                  if (!last) return;
+                  setBoxes((b) => [...b, last]);
+                  setUndone((u) => u.slice(0, -1));
+                }}
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[#d8d3ca] dark:border-[#2f2c27] text-xs font-semibold disabled:opacity-40"
               >
-                Clear Boxes
+                <Redo2 className="w-3.5 h-3.5" /> Redo
+              </button>
+              <button
+                type="button"
+                disabled={boxes.length === 0}
+                onClick={() => {
+                  setBoxes([]);
+                  setUndone([]);
+                }}
+                className="px-3 py-1.5 rounded-lg border border-[#d8d3ca] dark:border-[#2f2c27] text-xs font-semibold disabled:opacity-40"
+              >
+                Clear ({boxes.length})
               </button>
             </div>
           </div>
+
+          {mode !== "blackout" && (
+            <div className="rounded-xl border border-[#ebd9b8] dark:border-[#533c1b] bg-[#fbf6ea] dark:bg-[#231b11] px-4 py-2.5 flex items-start gap-2.5 text-xs text-[#78350f] dark:text-[#fcd34d]">
+              <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+              <span>
+                <strong>Honest security note:</strong> Blur and small pixel blocks soften faces, but short printed
+                numbers (Aadhaar, PAN, OTP, license plates) can still leak guessable patterns. Pick{" "}
+                <strong>Solid Blackout</strong> whenever hiding confidential IDs. Export also strips EXIF metadata.
+              </span>
+            </div>
+          )}
 
           <p className="text-xs text-slate-500 dark:text-slate-400">
             Click and drag rectangles directly over faces, license plates, or ID digits below:
@@ -182,6 +233,7 @@ export function BlurCensorTool() {
               onPointerUp={() => {
                 if (draftBox && (Math.abs(draftBox.w) > 0.008 || Math.abs(draftBox.h) > 0.008)) {
                   setBoxes((prev) => [...prev, draftBox]);
+                  setUndone([]);
                 }
                 startPt.current = null;
                 setDraftBox(null);
@@ -204,9 +256,9 @@ export function BlurCensorTool() {
               <button
                 type="button"
                 onClick={handleDownload}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0f6b56] hover:bg-[#0b5342] text-white text-sm font-semibold"
               >
-                <Download className="w-4 h-4" /> Download Privacy-Safe Image
+                <Download className="w-4 h-4" /> Download Redacted Image
               </button>
               <button
                 type="button"

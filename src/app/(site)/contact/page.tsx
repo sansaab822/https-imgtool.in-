@@ -1,48 +1,56 @@
 import type { Metadata } from "next";
-import { Clock, ShieldCheck } from "lucide-react";
+import { Clock, MapPin, ShieldCheck } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ContactForm } from "@/components/ContactForm";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact imgtool.in — Support, Bug Reports & Preset Requests",
+  title: "Contact imgtool.in — Support, Bug Reports & Exam Preset Updates",
   description:
-    "Reach Sandeep Singh at contact@imgtool.in for tool bug reports, government exam photo spec updates, privacy questions, or feature requests. Replies within 48 hours.",
+    "Email Sandeep Singh at contact@imgtool.in for bug reports, exam portal specification updates, privacy questions, or suggestions. Typical reply within 24–48 hours.",
   alternates: { canonical: `${SITE.url}/contact` },
 };
 
 export default function ContactPage() {
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-      <Breadcrumbs items={[{ label: "Contact Us" }]} />
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+      <Breadcrumbs items={[{ label: "Contact" }]} />
 
-      <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-10 space-y-8 shadow-sm">
-        <div className="space-y-3">
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+      <div className="space-y-8">
+        <header className="space-y-3 border-b border-[#e5e0d7] dark:border-[#2f2c27] pb-6">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0f6b56] dark:text-[#34d399]">
+            Get in Touch
+          </p>
+          <h1 className="font-editorial text-4xl sm:text-[44px] font-semibold text-[#171614] dark:text-[#f5f3ef] leading-tight">
             Contact imgtool.in
           </h1>
-          <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-            Spot a bug on a specific browser, need an updated exam portal preset, or have a privacy question? Every
-            message goes straight to founder {SITE.founder}—no automated ticket bots.
+          <p className="text-[17px] text-[#4a4640] dark:text-[#cfc9bf] leading-relaxed">
+            Found a bug on your browser, noticed a revised exam photo spec, or have a privacy question? Every message goes
+            straight to {SITE.founder} — no ticket bots or auto-responders.
           </p>
-          <div className="flex flex-wrap gap-3 pt-1 text-xs font-semibold">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300">
-              <Clock className="w-3.5 h-3.5" /> Typical Reply: Within 24–48 Hours
+          <div className="flex flex-wrap gap-x-5 gap-y-2 pt-2 text-[13px] text-[#57534e] dark:text-[#cfc9bf]">
+            <span className="inline-flex items-center gap-1.5">
+              <Clock className="w-3.5 h-3.5 text-[#0f6b56] dark:text-[#34d399]" /> Replies: {SITE.replyWindow}
             </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">
-              <ShieldCheck className="w-3.5 h-3.5" /> Maintained Independently in India
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5 text-[#0f6b56] dark:text-[#34d399]" /> Operated in {SITE.location}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#0f6b56] dark:text-[#34d399]" /> Never send private ID scans
             </span>
           </div>
-        </div>
+        </header>
 
         <ContactForm />
 
-        <div className="border-t border-slate-200 dark:border-slate-800 pt-6 space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-          <h2 className="text-base font-bold text-slate-900 dark:text-white">How to Write a Fast Bug Report</h2>
+        <div className="border-t border-[#e5e0d7] dark:border-[#2f2c27] pt-6 space-y-2 text-[14px] text-[#57534e] dark:text-[#cfc9bf] leading-relaxed">
+          <h2 className="text-[15.5px] font-semibold text-[#171614] dark:text-[#f5f3ef]">
+            Helpful details for bug reports
+          </h2>
           <p>
-            Please do <strong>not</strong> attach sensitive personal files (like Aadhaar scans or passwords) when
-            reporting a layout issue. Instead, mention your browser (e.g., Android Chrome 131, Windows Edge), the tool
-            URL, file type (JPG/HEIC/PDF), and what behavior you expected.
+            Please do <strong>not</strong> email personal documents such as Aadhaar cards, PAN scans, or passwords.
+            Just share the tool URL, your browser and device (for example, Android Chrome or Windows Edge), the file
+            format (JPG, HEIC, PNG, PDF), and what happened instead of what you expected.
           </p>
         </div>
       </div>

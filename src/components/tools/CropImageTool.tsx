@@ -28,6 +28,8 @@ export function CropImageTool({ circleDefault = false }: { circleDefault?: boole
   const [cornerPct, setCornerPct] = useState(20);
   const [borderPx, setBorderPx] = useState(0);
   const [borderColor, setBorderColor] = useState("#ffffff");
+  const [angleDeg, setAngleDeg] = useState(0);
+  const [showGrid, setShowGrid] = useState(true);
   const [format, setFormat] = useState<"image/png" | "image/jpeg" | "image/webp">(
     circleDefault ? "image/png" : "image/png"
   );
@@ -44,6 +46,7 @@ export function CropImageTool({ circleDefault = false }: { circleDefault?: boole
     const loaded = await loadImageFromFile(f);
     setImgEl(loaded.img);
     setFileName(stripExtension(f.name));
+    setAngleDeg(0);
     if (circleDefault) {
       applyRatioPreset(1, loaded.width, loaded.height);
     } else {
@@ -161,7 +164,19 @@ export function CropImageTool({ circleDefault = false }: { circleDefault?: boole
       ctx.roundRect(0, 0, sw, sh, r);
       ctx.clip();
     }
-    ctx.drawImage(imgEl, sx, sy, sw, sh, 0, 0, sw, sh);
+    if (angleDeg !== 0) {
+      // Straighten around the center of the selected crop region with slight zoom so edges stay filled
+      const rad = (angleDeg * Math.PI) / 180;
+      const cx = sx + sw / 2;
+      const cy = sy + sh / 2;
+      const zoom = 1 + Math.abs(Math.sin(rad)) * 0.35;
+      ctx.translate(sw / 2, sh / 2);
+      ctx.rotate(rad);
+      ctx.scale(zoom, zoom);
+      ctx.drawImage(imgEl, -cx, -cy);
+    } else {
+      ctx.drawImage(imgEl, sx, sy, sw, sh, 0, 0, sw, sh);
+    }
     ctx.restore();
 
     if (borderPx > 0 && shape !== "rect") {
@@ -191,13 +206,13 @@ export function CropImageTool({ circleDefault = false }: { circleDefault?: boole
         <ToolDropzone label="Drop an image to crop or cut into a circle" onFiles={handleFile} />
       ) : (
         <div className="space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 p-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#e5e0d7] dark:border-[#2f2c27] bg-[#faf9f7] dark:bg-[#161513] p-4">
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => setShape("rect")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold ${
-                  shape === "rect" ? "bg-blue-600 text-white" : "bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700"
+                  shape === "rect" ? "bg-[#171614] dark:bg-[#f5f3ef] text-white dark:text-[#121110]" : "bg-white dark:bg-[#1b1a18] border border-[#e5e0d7] dark:border-[#2f2c27]"
                 }`}
               >
                 Rectangle
@@ -209,7 +224,7 @@ export function CropImageTool({ circleDefault = false }: { circleDefault?: boole
                   applyRatioPreset(1);
                 }}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold ${
-                  shape === "circle" ? "bg-blue-600 text-white" : "bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700"
+                  shape === "circle" ? "bg-[#171614] dark:bg-[#f5f3ef] text-white dark:text-[#121110]" : "bg-white dark:bg-[#1b1a18] border border-[#e5e0d7] dark:border-[#2f2c27]"
                 }`}
               >
                 Circle Avatar
@@ -218,7 +233,7 @@ export function CropImageTool({ circleDefault = false }: { circleDefault?: boole
                 type="button"
                 onClick={() => setShape("rounded")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold ${
-                  shape === "rounded" ? "bg-blue-600 text-white" : "bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700"
+                  shape === "rounded" ? "bg-[#171614] dark:bg-[#f5f3ef] text-white dark:text-[#121110]" : "bg-white dark:bg-[#1b1a18] border border-[#e5e0d7] dark:border-[#2f2c27]"
                 }`}
               >
                 Rounded Corners
@@ -234,8 +249,8 @@ export function CropImageTool({ circleDefault = false }: { circleDefault?: boole
                     onClick={() => applyRatioPreset(r.ratio)}
                     className={`px-2.5 py-1 rounded-lg text-xs font-medium border ${
                       ratio === r.ratio
-                        ? "bg-blue-600 text-white border-blue-600"
-                        : "bg-white dark:bg-slate-950 border-slate-200 dark:border-slate-700"
+                        ? "bg-[#0f6b56] text-white border-[#0f6b56]"
+                        : "bg-white dark:bg-[#1b1a18] border-[#e5e0d7] dark:border-[#2f2c27]"
                     }`}
                   >
                     {r.label}
@@ -243,6 +258,36 @@ export function CropImageTool({ circleDefault = false }: { circleDefault?: boole
                 ))}
               </div>
             )}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#e5e0d7] dark:border-[#2f2c27] px-4 py-3 text-xs bg-white dark:bg-[#1b1a18]">
+            <label className="flex items-center gap-3 font-semibold text-[#4a4640] dark:text-[#cfc9bf]">
+              <span>Straighten: {angleDeg > 0 ? `+${angleDeg}°` : `${angleDeg}°`}</span>
+              <input
+                type="range"
+                min={-15}
+                max={15}
+                step={0.5}
+                value={angleDeg}
+                onChange={(e) => setAngleDeg(Number(e.target.value))}
+                className="w-36 accent-[#0f6b56]"
+              />
+              {angleDeg !== 0 && (
+                <button type="button" onClick={() => setAngleDeg(0)} className="text-[#0f6b56] underline">
+                  Reset
+                </button>
+              )}
+            </label>
+
+            <label className="flex items-center gap-2 font-medium text-[#57534e] dark:text-[#cfc9bf] cursor-pointer">
+              <input
+                type="checkbox"
+                checked={showGrid}
+                onChange={(e) => setShowGrid(e.target.checked)}
+                className="accent-[#0f6b56] rounded"
+              />
+              Rule-of-thirds grid
+            </label>
           </div>
 
           {shape !== "rect" && (
@@ -272,7 +317,10 @@ export function CropImageTool({ circleDefault = false }: { circleDefault?: boole
               <img
                 src={imgEl.src}
                 alt="Crop workspace"
-                className="max-h-[480px] w-auto block pointer-events-none rounded"
+                style={{
+                  transform: angleDeg !== 0 ? `rotate(${angleDeg}deg) scale(${1 + Math.abs(Math.sin((angleDeg * Math.PI) / 180)) * 0.35})` : undefined,
+                }}
+                className="max-h-[480px] w-auto block pointer-events-none rounded transition-transform duration-75"
               />
               {/* Dark overlay outside crop */}
               <div
@@ -285,11 +333,19 @@ export function CropImageTool({ circleDefault = false }: { circleDefault?: boole
                   top: `${crop.y * 100}%`,
                   width: `${crop.w * 100}%`,
                   height: `${crop.h * 100}%`,
-                  boxShadow: "0 0 0 9999px rgba(15, 23, 42, 0.58)",
+                  boxShadow: "0 0 0 9999px rgba(23, 22, 20, 0.56)",
                   borderRadius: shape === "circle" ? "9999px" : shape === "rounded" ? `${cornerPct}%` : "0px",
                 }}
                 className="absolute border-2 border-white cursor-move"
               >
+                {showGrid && shape !== "circle" && (
+                  <div className="absolute inset-0 pointer-events-none">
+                    <span className="absolute left-1/3 top-0 bottom-0 w-px bg-white/45" />
+                    <span className="absolute left-2/3 top-0 bottom-0 w-px bg-white/45" />
+                    <span className="absolute top-1/3 left-0 right-0 h-px bg-white/45" />
+                    <span className="absolute top-2/3 left-0 right-0 h-px bg-white/45" />
+                  </div>
+                )}
                 {(["nw", "ne", "sw", "se"] as const).map((corner) => (
                   <span
                     key={corner}
@@ -298,7 +354,7 @@ export function CropImageTool({ circleDefault = false }: { circleDefault?: boole
                       dragMode.current = corner;
                       dragStart.current = { clientX: e.clientX, clientY: e.clientY, orig: { ...crop } };
                     }}
-                    className={`absolute w-4 h-4 bg-blue-600 border-2 border-white rounded-full ${
+                    className={`absolute w-4 h-4 bg-[#0f6b56] border-2 border-white rounded-full ${
                       corner === "nw"
                         ? "-top-2 -left-2 cursor-nwse-resize"
                         : corner === "ne"
@@ -332,7 +388,7 @@ export function CropImageTool({ circleDefault = false }: { circleDefault?: boole
               <button
                 type="button"
                 onClick={exportCropped}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0f6b56] hover:bg-[#0b5342] text-white text-sm font-semibold"
               >
                 <Download className="w-4 h-4" /> Download Cropped Image
               </button>

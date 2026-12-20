@@ -9,8 +9,7 @@ import { CATEGORY_META, getToolsByCategory, TOOLS_REGISTRY, type ToolCategory } 
 
 export const metadata: Metadata = {
   title: `All ${TOOLS_REGISTRY.length} Image, ID Photo, Converter & PDF Tools | imgtool.in`,
-  description:
-    `Browse the complete directory of ${TOOLS_REGISTRY.length} private client-side image compressors, format converters, Indian exam photo tools, and PDF document editors on imgtool.in.`,
+  description: `Complete index of ${TOOLS_REGISTRY.length} browser-side photo editors, compressors, format converters, Indian exam photo tools, and PDF utilities on imgtool.in.`,
   alternates: { canonical: `${SITE.url}/all-image-converters` },
 };
 
@@ -20,7 +19,7 @@ export default function AllToolsDirectoryPage() {
   const itemListSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "imgtool.in Complete Tool Directory",
+    name: "imgtool.in Complete Tool Index",
     numberOfItems: TOOLS_REGISTRY.length,
     itemListElement: TOOLS_REGISTRY.map((t, idx) => ({
       "@type": "ListItem",
@@ -31,17 +30,20 @@ export default function AllToolsDirectoryPage() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
       <JsonLd data={itemListSchema} />
-      <Breadcrumbs items={[{ label: "All Tools & Converters" }]} />
+      <Breadcrumbs items={[{ label: "All Tools" }]} />
 
-      <div className="max-w-3xl mb-12">
-        <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-          Complete Directory: All {TOOLS_REGISTRY.length} Browser Tools
+      <div className="max-w-2xl mb-12">
+        <p className="text-xs font-semibold uppercase tracking-wider text-[#0f6b56] dark:text-[#34d399] mb-2">
+          Complete Index
+        </p>
+        <h1 className="font-editorial text-4xl sm:text-5xl font-semibold text-[#171614] dark:text-[#f5f3ef] tracking-tight">
+          All {TOOLS_REGISTRY.length} browser tools
         </h1>
-        <p className="mt-3 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-          Every utility runs inside local browser memory with zero remote file uploads, zero registration, and zero
-          watermarks. Jump straight into any tool below.
+        <p className="mt-3 text-base text-[#57534e] dark:text-[#cfc9bf] leading-relaxed">
+          Every utility runs directly on your device with no file uploads, no account wall, and no watermark. Choose any
+          tool below or press <kbd className="px-1.5 py-0.5 text-xs rounded border border-[#d8d3ca] dark:border-[#2f2c27]">Ctrl+K</kbd> to jump straight to it.
         </p>
       </div>
 
@@ -51,31 +53,36 @@ export default function AllToolsDirectoryPage() {
           const tools = getToolsByCategory(cat);
           return (
             <section key={cat} className="space-y-5">
-              <div className="border-b border-slate-200 dark:border-slate-800 pb-3">
-                <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white">
-                  {meta.label} <span className="text-sm font-bold text-slate-400">({tools.length})</span>
-                </h2>
-                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">{meta.description}</p>
+              <div className="border-b border-[#e5e0d7] dark:border-[#2f2c27] pb-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                <div>
+                  <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#171614] dark:text-[#f5f3ef]">
+                    {meta.label}
+                  </h2>
+                  <p className="text-sm text-[#6f6960] dark:text-[#9e968b] mt-1">{meta.description}</p>
+                </div>
+                <span className="text-xs font-semibold text-[#6f6960] dark:text-[#9e968b] shrink-0">
+                  {tools.length} utilities
+                </span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4">
                 {tools.map((tool) => (
                   <Link
                     key={tool.slug}
                     href={`/${tool.slug}`}
-                    className="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-blue-500 hover:shadow-md transition-all flex items-start gap-3.5"
+                    className="group flex items-start gap-3 py-3 border-b border-[#ece7de] dark:border-[#26231f] hover:border-[#0f6b56] transition-colors"
                   >
-                    <span className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                      <ToolIcon name={tool.icon} className="w-5 h-5" />
+                    <span className="w-8 h-8 rounded-lg bg-[#f2efe9] dark:bg-[#23211e] text-[#0f6b56] dark:text-[#34d399] flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-[#0f6b56] group-hover:text-white transition-colors">
+                      <ToolIcon name={tool.icon} className="w-4 h-4" />
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 truncate">
+                        <h3 className="text-[15px] font-semibold text-[#171614] dark:text-[#f5f3ef] group-hover:text-[#0f6b56] dark:group-hover:text-[#34d399] truncate">
                           {tool.name}
                         </h3>
-                        <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-blue-500 shrink-0" />
+                        <ArrowRight className="w-3.5 h-3.5 text-[#9e968b] group-hover:text-[#0f6b56] group-hover:translate-x-0.5 transition-all shrink-0" />
                       </div>
-                      <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                      <p className="text-[13px] text-[#6f6960] dark:text-[#9e968b] mt-0.5 line-clamp-2 leading-relaxed">
                         {tool.tagline}
                       </p>
                     </div>

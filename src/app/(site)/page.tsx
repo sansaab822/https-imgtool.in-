@@ -2,71 +2,125 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
-  BookOpen,
-  CheckCircle2,
   ChevronDown,
-  Cpu,
+  Crop,
+  Eraser,
+  EyeOff,
+  FileText,
   IdCard,
-  Lock,
-  ShieldCheck,
-  Sparkles,
-  WifiOff,
-  Zap,
+  Minimize2,
+  MoveDiagonal2,
+  Repeat,
 } from "lucide-react";
 import { BlogCoverArt } from "@/components/BlogCoverArt";
 import { HomeQuickDrop } from "@/components/HomeQuickDrop";
-import { HomeWorkspace } from "@/components/HomeWorkspace";
 import { JsonLd } from "@/components/JsonLd";
-import { ToolIcon } from "@/components/ToolIcon";
 import { BLOG_ARTICLES } from "@/lib/blog";
 import { SITE } from "@/lib/site";
-import { getToolsByCategory, TOOLS_REGISTRY } from "@/lib/tools-registry";
+import { TOOLS_REGISTRY } from "@/lib/tools-registry";
 
 export const metadata: Metadata = {
-  title: `${SITE.name} (${SITE.domain}) — ${TOOLS_REGISTRY.length} Free Private Image, Exam Photo & PDF Tools`,
+  title: "imgtool.in — Free Online Photo, ID & PDF Tools Without Uploading",
   description: SITE.description,
   alternates: { canonical: `${SITE.url}/` },
   openGraph: {
-    title: `${SITE.name} — Private Browser-Side Image, Exam Photo & PDF Studio`,
+    title: "imgtool.in — Free Photo, ID & PDF Tools Without Uploading",
     description: SITE.description,
     url: `${SITE.url}/`,
     siteName: SITE.name,
     type: "website",
+    images: [{ url: "/og-home.png", width: 1200, height: 630, alt: "imgtool.in editorial desk" }],
   },
 };
 
+const CORE_TOOLS = [
+  { href: "/image-compressor", label: "Compress", note: "Shrink or hit exact KB", icon: Minimize2 },
+  { href: "/image-resizer", label: "Resize", note: "Pixels, % or print cm", icon: MoveDiagonal2 },
+  { href: "/crop-image", label: "Crop", note: "Ratios & straighten", icon: Crop },
+  { href: "/blur-face", label: "Blur & Redact", note: "Blur, pixelate, blackout", icon: EyeOff },
+  { href: "/image-converter", label: "Convert", note: "HEIC, WebP, PNG, JPG", icon: Repeat },
+  { href: "/bg-remover", label: "Remove BG", note: "On-device cutout", icon: Eraser },
+  { href: "/passport-size-photo", label: "Passport & Exam", note: "300 DPI & A4 sheets", icon: IdCard },
+  { href: "/merge-pdf", label: "PDF Tools", note: "Merge, split, compress", icon: FileText },
+];
+
+const DIRECTORY_COLUMNS = [
+  {
+    title: "Everyday Photo Editing",
+    links: [
+      { label: "Compress Image", href: "/image-compressor" },
+      { label: "Compress to 50 KB", href: "/compress-image-to-50kb" },
+      { label: "Compress to 100 KB", href: "/compress-image-to-100kb" },
+      { label: "Resize Image", href: "/image-resizer" },
+      { label: "Crop & Straighten", href: "/crop-image" },
+      { label: "Bulk Rename Images", href: "/rename-image" },
+    ],
+  },
+  {
+    title: "ID, Exam & Print Desk",
+    links: [
+      { label: "Passport Photo Sheet", href: "/passport-size-photo" },
+      { label: "PAN Card Photo & Sign", href: "/pan-card-photo" },
+      { label: "Govt Exam Photo Resizer", href: "/government-photo-resizer" },
+      { label: "Aadhaar A4 Print Sheet", href: "/aadhaar-card-print-setting-a4" },
+      { label: "Signature PNG Cleaner", href: "/signature-to-transparent-png" },
+      { label: "300 DPI Header Editor", href: "/image-dpi-converter" },
+    ],
+  },
+  {
+    title: "Format Converters",
+    links: [
+      { label: "HEIC to JPG", href: "/heic-to-jpg" },
+      { label: "PNG to WebP", href: "/png-to-webp" },
+      { label: "WebP to JPG", href: "/webp-to-jpg" },
+      { label: "AVIF to JPG", href: "/avif-to-jpg" },
+      { label: "PNG to JPG", href: "/png-to-jpg" },
+      { label: "Vectorize Image to SVG", href: "/vectorize-image" },
+    ],
+  },
+  {
+    title: "PDF & Privacy Utilities",
+    links: [
+      { label: "Merge PDF Files", href: "/merge-pdf" },
+      { label: "Split PDF Pages", href: "/split-pdf" },
+      { label: "Compress PDF", href: "/compress-pdf" },
+      { label: "EXIF & GPS Viewer", href: "/image-metadata-viewer" },
+      { label: "AES-256 Photo Locker", href: "/protect-image" },
+      { label: "QR Generator & Scanner", href: "/qr-code-generator" },
+    ],
+  },
+];
+
 const HOME_FAQS = [
   {
-    q: "Are my photos, Aadhaar scans, or PDFs ever uploaded to imgtool.in servers?",
-    a: "Never. Every single tool on imgtool.in executes inside your browser tab's memory using HTML5 Canvas, WebAssembly, PDF.js, and pdf-lib. You can verify this anytime by disconnecting Wi-Fi after loading any page or inspecting the Network tab in Developer Tools.",
+    q: "Do my photos or Aadhaar scans ever get uploaded to a server?",
+    a: "No. Every tool runs inside your browser tab using Canvas, WebAssembly, PDF.js, and pdf-lib. You can verify it yourself: open any tool page, disconnect Wi-Fi or turn on airplane mode, and keep processing files locally.",
   },
   {
-    q: "Does imgtool.in add watermarks or enforce daily file limits?",
-    a: "No. Every single utility is completely free, requires zero account registration, and exports unwatermarked files with no daily quotas.",
+    q: "Is there a watermark, sign-up wall, or daily file limit?",
+    a: "Never. All 59 utilities are free to use without creating an account, and downloads have no watermarks or artificial countdown timers.",
   },
   {
-    q: "Can imgtool.in convert Apple iPhone HEIC photos and AVIF files?",
-    a: "Yes. Our HEIC to JPG/PNG and AVIF to JPG/PNG converters decode Apple and next-gen web formats directly inside browser RAM.",
+    q: "How does Blur differ from Solid Blackout when hiding ID details?",
+    a: "Gaussian blur and light pixelation soften pixels while leaving shapes or character spacing partly guessable on short numbers like PAN or Aadhaar digits. Always choose the solid blackout box when permanently redacting confidential text.",
   },
   {
-    q: "Do the PAN Card, SSC, and DPI tools write real 300 DPI / 600 DPI metadata?",
-    a: "Yes. Unlike standard Canvas exports that revert to 72/96 DPI, our binary JFIF APP0 and PNG pHYs header editor writes authentic 200, 300, or 600 DPI metadata directly into output files.",
+    q: "Why do resized photos lose their 300 DPI tag on most websites?",
+    a: "Standard HTML5 Canvas exports write default 72 or 96 DPI headers. On imgtool.in, our DPI, PAN, and passport exporters patch the actual binary JPEG JFIF APP0 or PNG pHYs density bytes so Windows Properties and portal validators read true 300 or 600 DPI.",
   },
   {
-    q: "How does imgtool.in hit strict 20KB or 50KB portal targets without blurry blocks?",
-    a: "Our Exact Target KB solver pairs proportional resolution scaling with an 8-pass quality binary search so portraits stay clear and sharp below strict KB ceilings.",
+    q: "How are the numbers and guides on the blog produced?",
+    a: "Every compression ratio, format size table, and visual crop comparison is measured directly against real test files using standard encoders (mozjpeg, libwebp, libaom, lossless PNG) — never guessed or copied from marketing claims.",
   },
 ];
 
 export default function HomePage() {
-  const examTools = getToolsByCategory("exam-id");
   const featuredGuides = BLOG_ARTICLES.slice(0, 6);
 
   const webSiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: SITE.name,
-    alternateName: SITE.domain,
     url: SITE.url,
     description: SITE.description,
   };
@@ -77,10 +131,7 @@ export default function HomePage() {
     name: SITE.name,
     url: SITE.url,
     logo: `${SITE.url}/favicon.svg`,
-    founder: {
-      "@type": "Person",
-      name: SITE.founder,
-    },
+    founder: { "@type": "Person", name: SITE.founder },
     contactPoint: {
       "@type": "ContactPoint",
       email: SITE.email,
@@ -102,244 +153,368 @@ export default function HomePage() {
     <div>
       <JsonLd data={[webSiteSchema, orgSchema, faqSchema]} />
 
-      {/* Hero Section */}
-      <section className="hero-grid border-b border-slate-200 dark:border-slate-800/80 bg-gradient-to-b from-white via-slate-50/90 to-slate-100/60 dark:from-slate-950 dark:via-slate-950 dark:to-slate-900/60">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
-          <div className="max-w-4xl">
-            <div className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs font-bold mb-6">
-              <ShieldCheck className="w-4 h-4 shrink-0" />
-              <span>100% Client-Side RAM Execution · Zero Cloud Uploads · {TOOLS_REGISTRY.length} Free Tools</span>
-            </div>
+      {/* 1. Calm Editorial Hero */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-10 sm:pb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="lg:col-span-6 space-y-5">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0f6b56] dark:text-[#34d399]">
+              Free · Zero uploads · No account
+            </p>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.08]">
-              Private Image, ID Photo &amp; PDF Tools{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-500">
-                Built Inside Your Browser
+            <h1 className="font-editorial text-[42px] sm:text-[54px] font-semibold text-[#171614] dark:text-[#f5f3ef] leading-[1.06] tracking-[-0.02em]">
+              Free online photo tools,{" "}
+              <span className="italic font-normal text-[#0f6b56] dark:text-[#34d399]">
+                without uploading a thing.
               </span>
             </h1>
 
-            <p className="mt-5 text-base sm:text-xl text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">
-              Compress portraits under 50KB, format 300 DPI PAN and passport sheets, scrub hidden GPS metadata,
-              convert HEIC/WebP/AVIF batches, and merge or split confidential PDFs—without uploading a single byte to
-              any server.
+            <p className="text-[16.5px] sm:text-[17.5px] text-[#4a4640] dark:text-[#cfc9bf] leading-[1.65] max-w-[52ch]">
+              Your photos go nowhere. They open in your browser and stay there — from the first tweak to the final save.
+              Compress under 50 KB, resize, crop, blur sensitive details, format passport sheets, or merge PDFs directly
+              on your device.
             </p>
 
-            {/* Quick Launch Shortcuts */}
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="pt-1 flex flex-wrap items-center gap-3">
               <Link
                 href="/image-compressor"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-sm shadow-blue-600/20 transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#171614] dark:bg-[#f5f3ef] text-white dark:text-[#121110] text-[14px] font-semibold hover:opacity-90 transition-opacity"
               >
-                <Zap className="w-4 h-4" /> Compress Images
+                Compress an image <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
-                href="/government-photo-resizer"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition-colors"
+                href="/all-image-converters"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-[#d8d3ca] dark:border-[#3b3731] bg-white dark:bg-[#1b1a18] text-[14px] font-medium text-[#171614] dark:text-[#f5f3ef] hover:border-[#0f6b56] transition-colors"
               >
-                <IdCard className="w-4 h-4" /> Exam &amp; ID Photo Desk
+                All {TOOLS_REGISTRY.length} tools
               </Link>
-              <Link
-                href="/merge-pdf"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-blue-500 text-slate-800 dark:text-slate-100 font-semibold text-sm transition-colors"
-              >
-                PDF Suite <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-
-            {/* Trust Metrics */}
-            <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl">
-              {[
-                { label: "Browser Utilities", value: `${TOOLS_REGISTRY.length} Tools` },
-                { label: "Server File Uploads", value: "0 Bytes" },
-                { label: "Account Sign-Up", value: "Never Needed" },
-                { label: "Technical Guides", value: `${BLOG_ARTICLES.length} Articles` },
-              ].map((stat) => (
-                <div
-                  key={stat.label}
-                  className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 px-4 py-3"
-                >
-                  <p className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">{stat.value}</p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">{stat.label}</p>
-                </div>
-              ))}
             </div>
           </div>
 
+          <div className="lg:col-span-6">
+            <figure className="rounded-2xl overflow-hidden border border-[#e5e0d7] dark:border-[#2f2c27] bg-[#f2efe9] dark:bg-[#1b1a18]">
+              <img
+                src="/images/editorial/hero.jpg"
+                alt="Minimalist oak desk with a mirrorless camera, printed portrait photos, steel ruler, and notebook in morning light"
+                className="w-full aspect-[16/10] object-cover"
+              />
+            </figure>
+            <p className="mt-2.5 text-[12px] text-[#6f6960] dark:text-[#9e968b] text-right">
+              Built for everyday photos, exam forms, and confidential documents.
+            </p>
+          </div>
+        </div>
+
+        {/* Immediate Tactile Dropzone */}
+        <div className="mt-8 sm:mt-10">
           <HomeQuickDrop />
         </div>
       </section>
 
-      {/* Main Tool Directory */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14" aria-labelledby="all-tools-heading">
-        <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <h2 id="all-tools-heading" className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              Explore All {TOOLS_REGISTRY.length} Browser Workstations
-            </h2>
-            <p className="mt-1.5 text-sm sm:text-base text-slate-600 dark:text-slate-400">
-              Every utility includes step-by-step specs, format tables, and zero-upload execution.
-            </p>
-          </div>
+      {/* 2. Essential 8 Tools Strip (clean, restrained — NOT a 59-card wall) */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 border-t border-[#e5e0d7] dark:border-[#2f2c27]">
+        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-6">
+          <h2 className="text-[13px] font-semibold uppercase tracking-[0.12em] text-[#6f6960] dark:text-[#9e968b]">
+            Most used tools
+          </h2>
           <Link
             href="/all-image-converters"
-            className="text-sm font-bold text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1 shrink-0"
+            className="text-[13.5px] font-semibold text-[#0f6b56] dark:text-[#34d399] hover:underline"
           >
-            View Complete Directory <ArrowRight className="w-4 h-4" />
+            See all {TOOLS_REGISTRY.length} utilities →
           </Link>
         </div>
 
-        <HomeWorkspace />
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          {CORE_TOOLS.map((tool) => {
+            const Icon = tool.icon;
+            return (
+              <Link
+                key={tool.href}
+                href={tool.href}
+                className="group flex items-center gap-3 p-3.5 rounded-xl border border-[#e5e0d7] dark:border-[#2f2c27] bg-white dark:bg-[#1b1a18] hover:border-[#0f6b56] dark:hover:border-[#34d399] transition-colors"
+              >
+                <span className="w-9 h-9 rounded-lg bg-[#f2efe9] dark:bg-[#23211e] text-[#0f6b56] dark:text-[#34d399] flex items-center justify-center shrink-0 group-hover:bg-[#0f6b56] group-hover:text-white dark:group-hover:bg-[#34d399] dark:group-hover:text-[#121110] transition-colors">
+                  <Icon className="w-4 h-4" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[14px] font-semibold text-[#171614] dark:text-[#f5f3ef] truncate">{tool.label}</p>
+                  <p className="text-[12px] text-[#6f6960] dark:text-[#9e968b] truncate">{tool.note}</p>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
       </section>
 
-      {/* Spotlight: India Govt Exam, PAN & Passport Print Desk */}
-      <section className="border-y border-slate-200 dark:border-slate-800 bg-emerald-50/40 dark:bg-emerald-950/15 py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mb-8">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 text-xs font-bold uppercase tracking-wider mb-3">
-              <Sparkles className="w-3.5 h-3.5" /> Dedicated Identity &amp; Form Suite
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              Precision Exam, PAN, Passport &amp; Aadhaar Print Tools
-            </h2>
-            <p className="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-              Official portals reject valid photos for missing 300 DPI binary tags, slightly oversized KB counts, or gray
-              paper shadows behind signatures. Our local ID desk solves every technical requirement in seconds without
-              exposing candidate photos or Aadhaar cards online.
+      {/* 3. Editorial Feature Showcases — real measured visuals */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-20 sm:space-y-24 border-t border-[#e5e0d7] dark:border-[#2f2c27]">
+        {/* Showcase 1: Real Compression */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="lg:col-span-7">
+            <figure className="rounded-2xl overflow-hidden border border-[#e5e0d7] dark:border-[#2f2c27] bg-white dark:bg-[#1b1a18]">
+              <img
+                src="/images/showcase/compress-comparison.jpg"
+                alt="Real split comparison of the same stone bridge photo encoded at MozJPEG quality 82 (244 KB) versus heavy quality 25 (62 KB)"
+                loading="lazy"
+                className="w-full h-auto object-cover"
+              />
+            </figure>
+          </div>
+          <div className="lg:col-span-5 space-y-4">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0f6b56] dark:text-[#34d399]">
+              Compression
             </p>
+            <h2 className="font-editorial text-3xl sm:text-[36px] font-semibold leading-[1.15] text-[#171614] dark:text-[#f5f3ef]">
+              Smaller files without guessing at quality sliders.
+            </h2>
+            <p className="text-[15.5px] text-[#4a4640] dark:text-[#cfc9bf] leading-[1.7]">
+              Crushing a 12-megapixel camera frame down to 50 KB destroys detail when you only lower quality. Our
+              compressor pairs gradual dimension scaling with an 8-pass binary search — so on the 1344 px stone bridge
+              photo shown here, MozJPEG Q82 cuts a 2.20 MB PNG straight to <strong>244 KB</strong> while keeping stone
+              edges clean.
+            </p>
+            <div className="flex flex-wrap gap-4 pt-1 text-[14px] font-semibold">
+              <Link href="/image-compressor" className="text-[#0f6b56] dark:text-[#34d399] hover:underline">
+                Open Image Compressor →
+              </Link>
+              <Link href="/compress-image-to-50kb" className="text-[#4a4640] dark:text-[#cfc9bf] hover:text-[#171614] underline decoration-[#d8d3ca] underline-offset-4">
+                Target 50 KB
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Showcase 2: Honest Redaction */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="lg:col-span-5 space-y-4 order-2 lg:order-1">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#b45309] dark:text-[#fbbf24]">
+              Privacy &amp; Redaction
+            </p>
+            <h2 className="font-editorial text-3xl sm:text-[36px] font-semibold leading-[1.15] text-[#171614] dark:text-[#f5f3ef]">
+              Blur faces casually. Black out IDs for real.
+            </h2>
+            <p className="text-[15.5px] text-[#4a4640] dark:text-[#cfc9bf] leading-[1.7]">
+              Most free photo editors treat blur as a security tool. It is not — light Gaussian blur leaves contrast
+              clues behind on short numbers like plates or ID cards. Our editor gives you Gaussian blur, coarse mosaic
+              pixelation, <strong>and</strong> an irreversible solid blackout box right inside your browser RAM.
+            </p>
+            <div className="flex flex-wrap gap-4 pt-1 text-[14px] font-semibold">
+              <Link href="/blur-face" className="text-[#0f6b56] dark:text-[#34d399] hover:underline">
+                Open Blur &amp; Redact →
+              </Link>
+              <Link
+                href="/blog/blur-vs-pixelate-vs-black-box-redaction-security"
+                className="text-[#4a4640] dark:text-[#cfc9bf] hover:text-[#171614] underline decoration-[#d8d3ca] underline-offset-4"
+              >
+                Read the test
+              </Link>
+            </div>
+          </div>
+          <div className="lg:col-span-7 order-1 lg:order-2">
+            <figure className="rounded-2xl overflow-hidden border border-[#e5e0d7] dark:border-[#2f2c27] bg-white dark:bg-[#1b1a18]">
+              <img
+                src="/images/showcase/redaction-demo.jpg"
+                alt="Three-panel comparison showing Gaussian blur, mosaic pixelate, and irreversible solid blackout on a vehicle mock plate"
+                loading="lazy"
+                className="w-full h-auto object-cover"
+              />
+            </figure>
+          </div>
+        </div>
+
+        {/* Showcase 3: Passport & Exam Desk */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="lg:col-span-7">
+            <figure className="rounded-2xl overflow-hidden border border-[#e5e0d7] dark:border-[#2f2c27] bg-white dark:bg-[#1b1a18]">
+              <img
+                src="/images/showcase/passport-sheet-demo.jpg"
+                alt="Single 35x45mm 300 DPI passport portrait alongside a print-ready 4x6 inch sheet with 8 tiled copies"
+                loading="lazy"
+                className="w-full h-auto object-cover"
+              />
+            </figure>
+          </div>
+          <div className="lg:col-span-5 space-y-4">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0f6b56] dark:text-[#34d399]">
+              Exam &amp; ID Desk
+            </p>
+            <h2 className="font-editorial text-3xl sm:text-[36px] font-semibold leading-[1.15] text-[#171614] dark:text-[#f5f3ef]">
+              Passport sheets, PAN 300 DPI &amp; exam forms at home.
+            </h2>
+            <p className="text-[15.5px] text-[#4a4640] dark:text-[#cfc9bf] leading-[1.7]">
+              Stop uploading personal portraits, Aadhaar cards, and signatures to unknown servers. Crop 35×45 mm or
+              2×2 inch frames, write real binary 300/600 DPI tags, lift grey shadows from paper signatures, and print 8
+              copies on a single 4×6 lab sheet.
+            </p>
+            <div className="flex flex-wrap gap-x-4 gap-y-2 pt-1 text-[14px] font-semibold">
+              <Link href="/passport-size-photo" className="text-[#0f6b56] dark:text-[#34d399] hover:underline">
+                Passport Maker →
+              </Link>
+              <Link href="/pan-card-photo" className="text-[#4a4640] dark:text-[#cfc9bf] hover:text-[#171614] underline decoration-[#d8d3ca] underline-offset-4">
+                PAN Card
+              </Link>
+              <Link href="/aadhaar-card-print-setting-a4" className="text-[#4a4640] dark:text-[#cfc9bf] hover:text-[#171614] underline decoration-[#d8d3ca] underline-offset-4">
+                Aadhaar A4
+              </Link>
+              <Link href="/signature-to-transparent-png" className="text-[#4a4640] dark:text-[#cfc9bf] hover:text-[#171614] underline decoration-[#d8d3ca] underline-offset-4">
+                Signature Cleaner
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Showcase 4: Measured Codec Benchmark */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="lg:col-span-5 space-y-4 order-2 lg:order-1">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0f6b56] dark:text-[#34d399]">
+              Format Benchmarks
+            </p>
+            <h2 className="font-editorial text-3xl sm:text-[36px] font-semibold leading-[1.15] text-[#171614] dark:text-[#f5f3ef]">
+              Pick the right format using real byte sizes.
+            </h2>
+            <p className="text-[15.5px] text-[#4a4640] dark:text-[#cfc9bf] leading-[1.7]">
+              We ran the exact same 1344×756 photograph through lossless PNG, MozJPEG, WebP, and AVIF directly on disk.
+              Photos shrink by ~89–92% when leaving PNG, while flat UI screenshots reverse the result and stay smallest
+              in lossless WebP or PNG.
+            </p>
+            <div className="flex flex-wrap gap-4 pt-1 text-[14px] font-semibold">
+              <Link href="/image-converter" className="text-[#0f6b56] dark:text-[#34d399] hover:underline">
+                Convert Formats →
+              </Link>
+              <Link
+                href="/blog/jpg-vs-png-vs-webp-vs-avif-format-comparison"
+                className="text-[#4a4640] dark:text-[#cfc9bf] hover:text-[#171614] underline decoration-[#d8d3ca] underline-offset-4"
+              >
+                Full benchmark article
+              </Link>
+            </div>
+          </div>
+          <div className="lg:col-span-7 order-1 lg:order-2">
+            <figure className="rounded-2xl overflow-hidden border border-[#e5e0d7] dark:border-[#2f2c27] bg-white dark:bg-[#1b1a18]">
+              <img
+                src="/images/showcase/format-benchmark.jpg"
+                alt="Measured bar chart comparing PNG 2.20 MB, WebP Q75, MozJPEG Q82, and AVIF Q60 on the same stone bridge photograph"
+                loading="lazy"
+                className="w-full h-auto object-cover"
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Compact Categorized Index Band (newspaper columns, NOT cards) */}
+      <section className="border-y border-[#e5e0d7] dark:border-[#2f2c27] bg-[#f2efe9] dark:bg-[#171614] py-14 sm:py-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-10">
+            <div>
+              <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0f6b56] dark:text-[#34d399] mb-1.5">
+                Quick Index
+              </p>
+              <h2 className="font-editorial text-3xl font-semibold text-[#171614] dark:text-[#f5f3ef]">
+                Jump straight to a tool
+              </h2>
+            </div>
+            <Link
+              href="/all-image-converters"
+              className="text-[14px] font-semibold text-[#171614] dark:text-[#f5f3ef] hover:text-[#0f6b56] dark:hover:text-[#34d399] inline-flex items-center gap-1"
+            >
+              Browse complete list ({TOOLS_REGISTRY.length}) <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {examTools.map((tool) => (
-              <Link
-                key={tool.slug}
-                href={`/${tool.slug}`}
-                className="rounded-2xl border border-emerald-200/80 dark:border-emerald-800/50 bg-white dark:bg-slate-900 p-4 hover:border-emerald-500 hover:shadow-md transition-all"
-              >
-                <div className="flex items-center gap-2.5 mb-2">
-                  <span className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-                    <ToolIcon name={tool.icon} className="w-4 h-4" />
-                  </span>
-                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">{tool.shortName}</h3>
-                </div>
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{tool.tagline}</p>
-              </Link>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {DIRECTORY_COLUMNS.map((col) => (
+              <div key={col.title}>
+                <h3 className="text-[13px] font-semibold uppercase tracking-wider text-[#171614] dark:text-[#f5f3ef] pb-2.5 mb-3 border-b border-[#d8d3ca] dark:border-[#2f2c27]">
+                  {col.title}
+                </h3>
+                <ul className="space-y-2.5 text-[14.5px]">
+                  {col.links.map((item) => (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        className="text-[#4a4640] dark:text-[#cfc9bf] hover:text-[#0f6b56] dark:hover:text-[#34d399] transition-colors"
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Architecture & Privacy Proof */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-          <div className="space-y-4">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              How imgtool.in Works: Zero Server Storage by Design
-            </h2>
-            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-              Traditional free image and PDF converters upload your private files to remote cloud servers, process them
-              in shared backend queues, and serve temporary download links. That model forces you to trust third-party
-              retention logs with family photos, bank PDFs, signatures, and identity cards.
-            </p>
-            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-              <strong>imgtool.in</strong> runs purely in browser compute: local HTML5 Canvas, WebAssembly HEIC
-              decoders, binary JFIF/PNG/EXIF byte patchers, Mozilla PDF.js, and structural `pdf-lib` assemble every
-              output directly in your device RAM.
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
-                <Lock className="w-5 h-5 text-blue-600 dark:text-blue-400 mb-2" />
-                <p className="text-sm font-bold">Private RAM Pipeline</p>
-                <p className="text-xs text-slate-500 mt-1">Files never leave your computer or phone tab.</p>
-              </div>
-              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
-                <WifiOff className="w-5 h-5 text-emerald-600 dark:text-emerald-400 mb-2" />
-                <p className="text-sm font-bold">Airplane-Mode Ready</p>
-                <p className="text-xs text-slate-500 mt-1">Disconnect Wi-Fi after loading; tools keep working.</p>
-              </div>
-              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
-                <Cpu className="w-5 h-5 text-violet-600 dark:text-violet-400 mb-2" />
-                <p className="text-sm font-bold">Zero Upload Wait</p>
-                <p className="text-xs text-slate-500 mt-1">Even 40 MB PDFs load instantaneously without slow uploads.</p>
-              </div>
-            </div>
+      {/* 5. First-Person Creator Note & Privacy Proof */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-5">
+            <figure className="rounded-2xl overflow-hidden border border-[#e5e0d7] dark:border-[#2f2c27] bg-[#f2efe9]">
+              <img
+                src="/images/editorial/docs.jpg"
+                alt="Overhead flatlay of blank white A4 sheets, reading glasses, black pen, and steel ruler on an oak desk"
+                loading="lazy"
+                className="w-full aspect-[16/10] object-cover"
+              />
+            </figure>
           </div>
-
-          <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-7 space-y-4">
-            <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">
-              Quick Format &amp; Quality Decision Matrix
-            </h3>
-            <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
-              <table className="w-full text-left border-collapse text-xs">
-                <thead>
-                  <tr className="bg-slate-100 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
-                    <th className="px-3.5 py-2.5 font-bold">Goal</th>
-                    <th className="px-3.5 py-2.5 font-bold">Best Format</th>
-                    <th className="px-3.5 py-2.5 font-bold">Recommended Tool</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                  <tr>
-                    <td className="px-3.5 py-2.5 font-semibold">Exam / PAN / Visa Portal</td>
-                    <td className="px-3.5 py-2.5">JPG (20–50 KB)</td>
-                    <td className="px-3.5 py-2.5"><Link href="/government-photo-resizer" className="text-blue-600 hover:underline font-semibold">Govt Photo Resizer</Link></td>
-                  </tr>
-                  <tr>
-                    <td className="px-3.5 py-2.5 font-semibold">Fast Blog &amp; Core Web Vitals</td>
-                    <td className="px-3.5 py-2.5">WebP (80%–85%)</td>
-                    <td className="px-3.5 py-2.5"><Link href="/png-to-webp" className="text-blue-600 hover:underline font-semibold">PNG / JPG to WebP</Link></td>
-                  </tr>
-                  <tr>
-                    <td className="px-3.5 py-2.5 font-semibold">Transparent Signatures &amp; Logos</td>
-                    <td className="px-3.5 py-2.5">PNG (Alpha)</td>
-                    <td className="px-3.5 py-2.5"><Link href="/signature-to-transparent-png" className="text-blue-600 hover:underline font-semibold">Signature Cleaner</Link></td>
-                  </tr>
-                  <tr>
-                    <td className="px-3.5 py-2.5 font-semibold">iPhone Photos for Windows/Forms</td>
-                    <td className="px-3.5 py-2.5">JPG (92%)</td>
-                    <td className="px-3.5 py-2.5"><Link href="/heic-to-jpg" className="text-blue-600 hover:underline font-semibold">HEIC to JPG</Link></td>
-                  </tr>
-                  <tr>
-                    <td className="px-3.5 py-2.5 font-semibold">Hiding Sensitive IDs &amp; GPS</td>
-                    <td className="px-3.5 py-2.5">Blackout PNG/JPG</td>
-                    <td className="px-3.5 py-2.5"><Link href="/blur-face" className="text-blue-600 hover:underline font-semibold">Blur &amp; Redact</Link></td>
-                  </tr>
-                </tbody>
-              </table>
+          <div className="lg:col-span-7 space-y-4">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0f6b56] dark:text-[#34d399]">
+              Why this exists
+            </p>
+            <h2 className="font-editorial text-3xl sm:text-[34px] font-semibold text-[#171614] dark:text-[#f5f3ef] leading-tight">
+              No cloud queue, no retention policy to worry about.
+            </h2>
+            <p className="text-[15.5px] text-[#4a4640] dark:text-[#cfc9bf] leading-[1.72]">
+              I started imgtool.in after helping family resize a passport portrait, remove shadows behind a handwritten
+              signature, and fit a PDF under a portal limit — and watching every top search result ask us to upload
+              private ID files onto someone else&apos;s server first.
+            </p>
+            <p className="text-[15.5px] text-[#4a4640] dark:text-[#cfc9bf] leading-[1.72]">
+              Your browser already has everything needed to resize, compress, crop, patch 300 DPI headers, decode HEIC,
+              and assemble PDFs right in device RAM. Once a page loads, you can even switch off Wi-Fi and test that
+              every file stays right on your machine.
+            </p>
+            <div className="pt-1 flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px]">
+              <span className="font-semibold text-[#171614] dark:text-[#f5f3ef]">— {SITE.founder}</span>
+              <Link href="/about" className="text-[#0f6b56] dark:text-[#34d399] font-medium hover:underline">
+                About the project
+              </Link>
+              <Link href="/editorial-policy" className="text-[#0f6b56] dark:text-[#34d399] font-medium hover:underline">
+                How we test
+              </Link>
+              <Link href="/contact" className="text-[#0f6b56] dark:text-[#34d399] font-medium hover:underline">
+                Send a note
+              </Link>
             </div>
-            <ul className="space-y-1.5 text-xs text-slate-600 dark:text-slate-400">
-              <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" /> Every tool preserves crisp pixel edges with zero forced sign-ups.</li>
-              <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" /> Batch ZIP export included across compressors, resizers, converters &amp; PDF tools.</li>
-            </ul>
           </div>
         </div>
       </section>
 
-      {/* Editorial Blog Highlights */}
-      <section className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/40 py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-            <div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-2.5">
-                <BookOpen className="w-6 h-6 text-blue-600 dark:text-blue-400" />
-                <span>In-Depth Guides &amp; Benchmarks</span>
-              </h2>
-              <p className="mt-1.5 text-sm sm:text-base text-slate-600 dark:text-slate-400">
-                Practical engineering tutorials covering compression math, 300 DPI rules, redaction security, and exam portal specs.
-              </p>
-            </div>
-            <Link href="/blog" className="text-sm font-bold text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1 shrink-0">
-              Read All {BLOG_ARTICLES.length} Guides <ArrowRight className="w-4 h-4" />
-            </Link>
+      {/* 6. Editorial Blog & Guides */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-t border-[#e5e0d7] dark:border-[#2f2c27]">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-10">
+          <div>
+            <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0f6b56] dark:text-[#34d399] mb-1.5">
+              From the blog
+            </p>
+            <h2 className="font-editorial text-3xl sm:text-[36px] font-semibold text-[#171614] dark:text-[#f5f3ef]">
+              Guides backed by real files
+            </h2>
           </div>
+          <Link
+            href="/blog"
+            className="text-[14px] font-semibold text-[#0f6b56] dark:text-[#34d399] hover:underline inline-flex items-center gap-1"
+          >
+            All {BLOG_ARTICLES.length} articles <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featuredGuides.map((post) => (
-              <Link
-                key={post.slug}
-                href={`/blog/${post.slug}`}
-                className="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden hover:shadow-lg hover:-translate-y-0.5 transition-all flex flex-col"
-              >
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-10">
+          {featuredGuides.map((post) => (
+            <Link key={post.slug} href={`/blog/${post.slug}`} className="group flex flex-col">
+              <div className="rounded-xl overflow-hidden border border-[#e5e0d7] dark:border-[#2f2c27] mb-3.5">
                 <BlogCoverArt
                   category={post.category}
                   title={post.title}
@@ -347,38 +522,36 @@ export default function HomePage() {
                   coverAlt={post.coverAlt}
                   compact
                 />
-                <div className="p-5 flex-1 flex flex-col justify-between">
-                  <div>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mb-2">
-                      {post.readingMinutes} min read · Updated {post.updatedAt}
-                    </p>
-                    <p className="text-sm text-slate-600 dark:text-slate-300 line-clamp-3 leading-relaxed">
-                      {post.summary}
-                    </p>
-                  </div>
-                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-blue-600 dark:text-blue-400">
-                    Read Guide <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
+              </div>
+              <p className="text-[12px] text-[#6f6960] dark:text-[#9e968b] mb-1.5">
+                <span className="font-semibold text-[#0f6b56] dark:text-[#34d399]">{post.category}</span>
+                {" · "}
+                {post.readingMinutes} min read
+              </p>
+              <h3 className="font-editorial text-[21px] font-semibold leading-snug text-[#171614] dark:text-[#f5f3ef] group-hover:text-[#0f6b56] dark:group-hover:text-[#34d399] transition-colors">
+                {post.title}
+              </h3>
+              <p className="mt-2 text-[14px] text-[#57534e] dark:text-[#cfc9bf] line-clamp-3 leading-relaxed">
+                {post.summary}
+              </p>
+            </Link>
+          ))}
         </div>
       </section>
 
-      {/* Homepage FAQs */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white text-center mb-8">
-          Frequently Asked Questions
+      {/* 7. Calm FAQ */}
+      <section className="max-w-3xl mx-auto px-4 sm:px-6 pt-12 pb-6">
+        <h2 className="font-editorial text-3xl font-semibold text-[#171614] dark:text-[#f5f3ef] mb-6">
+          Common questions
         </h2>
-        <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-6 sm:px-8 divide-y divide-slate-200 dark:divide-slate-800">
+        <div className="divide-y divide-[#e5e0d7] dark:divide-[#2f2c27] border-y border-[#e5e0d7] dark:border-[#2f2c27]">
           {HOME_FAQS.map((faq, idx) => (
-            <details key={idx} open={idx === 0} className="group py-5">
-              <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-sm sm:text-base text-slate-900 dark:text-white">
+            <details key={idx} open={idx === 0} className="group py-4.5">
+              <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-[15.5px] text-[#171614] dark:text-[#f5f3ef]">
                 <span>{faq.q}</span>
-                <ChevronDown className="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform shrink-0" />
+                <ChevronDown className="w-4 h-4 text-[#6f6960] group-open:rotate-180 transition-transform shrink-0" />
               </summary>
-              <p className="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{faq.a}</p>
+              <p className="mt-2.5 text-[14.5px] text-[#4a4640] dark:text-[#cfc9bf] leading-[1.7]">{faq.a}</p>
             </details>
           ))}
         </div>

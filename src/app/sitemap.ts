@@ -4,7 +4,7 @@ import { SITE } from "@/lib/site";
 import { TOOLS_REGISTRY } from "@/lib/tools-registry";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date("2026-12-15");
+  const now = new Date("2026-12-20");
 
   const corePages: MetadataRoute.Sitemap = [
     { url: `${SITE.url}/`, lastModified: now, changeFrequency: "weekly", priority: 1.0 },
