@@ -57,6 +57,8 @@ export function Footer() {
               <li><Link href="/image-resizer" className="hover:text-white transition-colors">Resize Image</Link></li>
               <li><Link href="/crop-image" className="hover:text-white transition-colors">Crop &amp; Straighten</Link></li>
               <li><Link href="/blur-face" className="hover:text-white transition-colors">Blur &amp; Blackout Redact</Link></li>
+              <li><Link href="/auto-id-redactor" className="hover:text-white transition-colors">Auto ID Redactor (OCR)</Link></li>
+              <li><Link href="/compress-gif" className="hover:text-white transition-colors">GIF Compressor</Link></li>
               <li><Link href="/bg-remover" className="hover:text-white transition-colors">Remove Background</Link></li>
               <li><Link href="/image-converter" className="hover:text-white transition-colors">Convert Formats</Link></li>
               <li><Link href="/heic-to-jpg" className="hover:text-white transition-colors">HEIC to JPG</Link></li>
@@ -73,6 +75,7 @@ export function Footer() {
               <li><Link href="/pan-card-photo" className="hover:text-white transition-colors">PAN Card Photo &amp; Sign</Link></li>
               <li><Link href="/aadhaar-card-print-setting-a4" className="hover:text-white transition-colors">Aadhaar A4 Print Sheet</Link></li>
               <li><Link href="/government-photo-resizer" className="hover:text-white transition-colors">Govt Exam Photo Resizer</Link></li>
+              <li><Link href="/increase-image-size-in-kb" className="hover:text-white transition-colors">Increase Image Size (KB)</Link></li>
               <li><Link href="/signature-to-transparent-png" className="hover:text-white transition-colors">Signature Cleaner</Link></li>
               <li><Link href="/image-dpi-converter" className="hover:text-white transition-colors">300 DPI Header Tool</Link></li>
               <li><Link href="/merge-pdf" className="hover:text-white transition-colors">Merge PDF</Link></li>
@@ -87,6 +90,7 @@ export function Footer() {
             <h3 className="text-xs font-semibold uppercase tracking-wider text-white mb-4">Site &amp; Trust</h3>
             <ul className="space-y-2.5 text-[13.5px] text-[#b3aca0]">
               <li><Link href="/all-image-converters" className="hover:text-white transition-colors">All {TOOLS_REGISTRY.length} Tools</Link></li>
+              <li><Link href="/hi" hrefLang="hi" className="hover:text-white transition-colors">हिंदी गाइड (Hindi Hub)</Link></li>
               <li><Link href="/blog" className="hover:text-white transition-colors">Blog &amp; Guides</Link></li>
               <li><Link href="/about" className="hover:text-white transition-colors">About</Link></li>
               <li><Link href="/editorial-policy" className="hover:text-white transition-colors">Editorial Policy</Link></li>

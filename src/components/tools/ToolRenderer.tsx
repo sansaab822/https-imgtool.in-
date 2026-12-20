@@ -3,6 +3,7 @@
 import type { ToolDefinition } from "@/lib/tools-registry";
 import { AadhaarPrintTool } from "./AadhaarPrintTool";
 import { AddTextToImageTool } from "./AddTextToImageTool";
+import { AutoIdRedactorTool } from "./AutoIdRedactorTool";
 import { BgRemoverTool } from "./BgRemoverTool";
 import { BlurCensorTool } from "./BlurCensorTool";
 import { ColorPickerTool } from "./ColorPickerTool";
@@ -12,6 +13,7 @@ import { DpiConverterTool } from "./DpiConverterTool";
 import { ExtractVideoFramesTool } from "./ExtractVideoFramesTool";
 import { FaceExtractorTool } from "./FaceExtractorTool";
 import { FaviconGeneratorTool } from "./FaviconGeneratorTool";
+import { GifCompressorTool } from "./GifCompressorTool";
 import { GovtExamResizerTool } from "./GovtExamResizerTool";
 import { ImageCompressorTool } from "./ImageCompressorTool";
 import { ImageConverterTool } from "./ImageConverterTool";
@@ -19,6 +21,7 @@ import { ImageEnhancerTool } from "./ImageEnhancerTool";
 import { ImageResizerTool } from "./ImageResizerTool";
 import { ImagesToPdfTool } from "./ImagesToPdfTool";
 import { ImageToArtTool } from "./ImageToArtTool";
+import { IncreaseImageSizeTool } from "./IncreaseImageSizeTool";
 import { MemeGeneratorTool } from "./MemeGeneratorTool";
 import { MetadataViewerTool } from "./MetadataViewerTool";
 import { PanCardTool } from "./PanCardTool";
@@ -138,6 +141,12 @@ export function ToolRenderer({ tool }: { tool: ToolDefinition }) {
       return <FaceExtractorTool />;
     case "split-gif":
       return <SplitGifTool />;
+    case "compress-gif":
+      return <GifCompressorTool />;
+    case "auto-id-redactor":
+      return <AutoIdRedactorTool />;
+    case "increase-image-size-in-kb":
+      return <IncreaseImageSizeTool />;
     case "extract-frames-from-video":
       return <ExtractVideoFramesTool />;
     case "slideshow-maker":

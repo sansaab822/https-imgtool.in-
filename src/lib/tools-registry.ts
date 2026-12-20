@@ -42,7 +42,9 @@ export type ToolIconKey =
   | "lock"
   | "file-signature"
   | "bezier"
-  | "type";
+  | "type"
+  | "scan-text"
+  | "file-up";
 
 export interface ToolDefinition {
   slug: string;
@@ -378,8 +380,23 @@ export const TOOLS_REGISTRY: ToolDefinition[] = [
     badge: "Frame Decoder",
     icon: "film",
     keywords: ["split gif", "gif to png frames", "extract gif frames", "gif frame splitter"],
-    relatedSlugs: ["extract-frames-from-video", "slideshow-maker", "image-compressor", "png-to-jpg"],
+    relatedSlugs: ["compress-gif", "extract-frames-from-video", "slideshow-maker", "image-compressor"],
     relatedBlogSlugs: ["lossless-vs-lossy-compression-guide-2026", "social-media-image-sizes-guide-2026"],
+  },
+  {
+    slug: "compress-gif",
+    name: "GIF Compressor & Size Reducer",
+    shortName: "Compress GIF",
+    category: "image",
+    tagline: "Shrink heavy animated GIFs locally by tuning width, frame rate & color palette.",
+    description: "Decode GIF frames in RAM and re-encode with gifenc exposing resize width, FPS frame skipping (timing preserved), and 16–256 color quantization.",
+    seoTitle: "Free Online GIF Compressor — Resize, FPS & Palette Control | imgtool.in",
+    badge: "New",
+    icon: "film",
+    keywords: ["compress gif", "reduce gif size", "make gif smaller", "gif optimizer online"],
+    relatedSlugs: ["split-gif", "image-compressor", "extract-frames-from-video", "slideshow-maker"],
+    relatedBlogSlugs: ["real-compression-quality-benchmark-measured", "lossless-vs-lossy-compression-guide-2026"],
+    featured: true,
   },
   {
     slug: "extract-frames-from-video",
@@ -516,6 +533,38 @@ export const TOOLS_REGISTRY: ToolDefinition[] = [
     keywords: ["image dpi converter", "convert to 300 dpi", "change ppi metadata", "jfif png phys"],
     relatedSlugs: ["pan-card-photo", "image-metadata-viewer", "image-resizer", "passport-size-photo"],
     relatedBlogSlugs: ["image-dpi-vs-ppi-print-resolution-guide", "ssc-upsc-ibps-pan-card-photo-rules-complete-checklist"],
+  },
+  {
+    slug: "auto-id-redactor",
+    name: "Auto ID & Aadhaar Redactor (Local OCR)",
+    shortName: "Auto ID Redactor",
+    category: "exam-id",
+    tagline: "Automatically detect & black out Aadhaar, PAN, phones, emails, UPI & card numbers on-device.",
+    description: "Run private Tesseract.js OCR inside your browser to locate sensitive Indian ID numbers, card digits, emails, UPI IDs, and IFSC codes, then cover them with irreversible solid blackout boxes and strip EXIF metadata.",
+    seoTitle: "Auto ID Redactor & Masked Aadhaar Tool — On-Device OCR | imgtool.in",
+    badge: "Local OCR",
+    icon: "scan-text",
+    previewImage: "/images/showcase/redaction-demo.jpg",
+    previewCaption: "Comparison of weak blur, coarse pixelation, and irreversible solid blackout redaction.",
+    keywords: ["auto redact aadhaar", "mask aadhaar online safely", "hide pan number ocr", "redact id card locally"],
+    relatedSlugs: ["blur-face", "aadhaar-card-print-setting-a4", "image-metadata-viewer", "protect-image"],
+    relatedBlogSlugs: ["why-locked-zip-and-blur-still-leak-photo-secrets", "blur-vs-pixelate-vs-black-box-redaction-security"],
+    featured: true,
+  },
+  {
+    slug: "increase-image-size-in-kb",
+    name: "Increase Image Size in KB",
+    shortName: "Increase Size KB",
+    category: "exam-id",
+    tagline: "Raise small 8–15 KB exam photos or signatures to exact 20–50 KB brackets cleanly.",
+    description: "Meet minimum KB rules on SSC, IBPS, UPSC, NEET, and PAN portals using maximum clean JPEG quality, optional DPI metadata, or standards-compliant JPEG COM padding without blurring pixels.",
+    seoTitle: "Increase Image Size in KB Online (20KB, 50KB, 100KB) | imgtool.in",
+    badge: "Exact KB",
+    icon: "file-up",
+    keywords: ["increase image size in kb", "make photo 20kb", "increase signature size to 15kb", "raise jpg kb"],
+    relatedSlugs: ["compress-image-to-50kb", "government-photo-resizer", "signature-to-transparent-png", "image-dpi-converter"],
+    relatedBlogSlugs: ["ssc-upsc-ibps-pan-card-photo-rules-complete-checklist", "how-to-compress-image-under-50kb-100kb-without-blur"],
+    featured: true,
   },
 
   // === FORMAT CONVERTERS ===

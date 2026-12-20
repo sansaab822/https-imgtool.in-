@@ -1,0 +1,447 @@
+import type { BlogArticle } from "./blog-types";
+
+export const BLOG_PILLAR_POSTS: BlogArticle[] = [
+  {
+    slug: "real-compression-quality-benchmark-measured",
+    title: "MozJPEG vs. WebP vs. AVIF: Real PSNR & Byte Measurements Across 4 Image Types",
+    seoTitle: "MozJPEG vs WebP vs AVIF Real PSNR Benchmark (4 Test Images) | imgtool.in",
+    seoDescription:
+      "We measured MozJPEG, WebP, and AVIF file sizes and RGB PSNR dB across four real images using sharp/libvips — including the re-encoding caveat most blogs miss.",
+    category: "Optimization",
+    publishedAt: "2026-12-20",
+    updatedAt: "2026-12-20",
+    readingMinutes: 10,
+    author: "Sandeep Singh",
+    authorRole: "Founder, imgtool.in",
+    coverImage: "/images/showcase/psnr-codec-curve.jpg",
+    coverAlt: "Measured PSNR dB versus file size curve comparing MozJPEG, WebP, and AVIF on our 1344x756 stone bridge photograph",
+    summary:
+      "Most compression articles repeat vague rules like 'WebP saves 30% over JPEG.' We ran 60 real encodes with sharp/libvips across a daylight landscape, studio portrait, product shot, and crisp UI graphic—recording exact bytes and RGB PSNR dB, plus a surprising measurement quirk that explains why JPEG looks unbeatable above Q80 on pre-compressed photos.",
+    keyTakeaways: [
+      "Below 190 KB on the 1344×756 stone bridge photograph, AVIF Q65 delivered 37.81 dB at 187.9 KB while MozJPEG Q75 landed at 32.96 dB at 180.5 KB — nearly a 5 dB gap at similar weight.",
+      "On flat UI text graphics (1200×675), PNG stayed lossless at 45.5 KB, WebP lossless shrank it nearly in half to 25.1 KB, and MozJPEG Q95 actually inflated the file to 59.2 KB while adding ringing.",
+      "On the 864×1152 passport portrait, MozJPEG Q75 hit 39.7 KB at 42.34 dB — comfortably inside strict 20–50 KB government exam brackets without blurring facial edges.",
+      "Re-encoding a pre-existing 4:2:0 JPEG master near its original quantization table inflates MozJPEG PSNR above Q80; always check zoomed crops alongside raw metrics.",
+    ],
+    relatedToolSlugs: ["image-compressor", "compress-image-to-50kb", "png-to-webp", "compress-gif"],
+    sections: [
+      {
+        heading: "Why We Ran Our Own Measurements Instead of Quoting Percentages",
+        paragraphs: [
+          "Search for image compression advice and almost every article repeats the same round numbers: WebP is 25 to 35 percent smaller than JPEG, AVIF is 50 percent smaller than JPEG, and PNG is always huge. Those averages sound neat, yet they break down the moment you actually optimize a passport photograph under 50 KB, a crisp invoice screenshot, or a hero landscape image for Core Web Vitals.",
+          "To get concrete evidence instead of rules of thumb, we ran a reproducible local benchmark script on December 20, 2026 using sharp powered by libvips (libjpeg/MozJPEG, libwebp, and libaom AVIF). Every test image was decoded to a clean 8-bit RGB lossless PNG baseline first, encoded across 15 presets, decoded back to raw uncompressed RGB pixels, and scored using Mean Squared Error converted into Peak Signal-to-Noise Ratio (PSNR in decibels).",
+          "Higher PSNR means smaller mathematical difference from the baseline pixel array. Every 3 dB roughly halves the mean squared pixel error. We also paired numbers with actual zoomed inspections, because human eyes notice ringing halos around dark text far sooner than they notice faint noise tucked into sunlit stone walls or tree foliage.",
+        ],
+        callout: {
+          title: "Test Rig & Re-Encoding Disclosure",
+          body: "Three photographic masters (landscape.jpg 1344×756 at 276,413 bytes, portrait.jpg 864×1152 at 69,499 bytes, product.jpg resized to 1200×675) started life as 4:2:0 JPEG files before baseline PNG conversion. The fourth image (ui_bench_src.png 1200×675) was freshly rasterized directly from clean SVG vector geometry so zero JPEG history touched it. Noting this starting point matters enormously when reading MozJPEG numbers above Q80.",
+        },
+      },
+      {
+        heading: "Test 1: High-Detail Daylight Landscape (Stone Bridge, 1344×756)",
+        paragraphs: [
+          "Natural landscapes stuffed with foliage, ripples, brick texture, and sky gradients stress lossy encoders hardest. Our baseline PNG for the stone bridge scene weighed 2,271,394 bytes (2,218.2 KB). Even WebP lossless only pulled it down to 1,140,538 bytes (1,113.8 KB) — fine for archival storage, far too heavy for a mobile article header.",
+          "Once we turned on lossy codecs, the trade-off separated cleanly into two distinct zones. Below roughly 190 KB, AVIF dominated every measurement. AVIF Q45 produced 95,401 bytes (93.2 KB) at 30.41 dB, outscoring MozJPEG Q50 (111.7 KB, 29.54 dB) while staying 18.5 KB lighter. AVIF Q55 reached 33.17 dB at 135.2 KB, beating MozJPEG Q65 (150.6 KB, 31.84 dB) and matching WebP Q60 (165.7 KB, 33.15 dB) while shaving 30.5 KB off WebP.",
+          "Look closely at MozJPEG Q75 versus Q85 in the chart below, though. Why did MozJPEG leap straight from 32.96 dB at Q75 (180.5 KB) up to 44.99 dB at Q85 (263.4 KB) and 48.66 dB at Q95 (336.2 KB)? We inspected the chroma metadata on the source and every output: all of them used 4:2:0 chroma subsampling. What changed was not chroma subsampling—it was alignment with the source JPEG's original quantization grid near 270 KB! Because MozJPEG Q85 landed almost exactly on the source file's original byte size (263.4 KB vs. 269.9 KB), it mostly preserved the original JPEG DCT coefficients without adding fresh transform mismatch, whereas WebP and AVIF re-projected those pixels onto completely different block transforms.",
+        ],
+        image: {
+          src: "/images/showcase/psnr-codec-curve.jpg",
+          alt: "PSNR quality curve chart plotting MozJPEG, WebP, and AVIF file sizes on our 1344x756 daylight landscape photo",
+          caption: "Real RGB PSNR versus KB measurements on Stone Bridge (1344×756). AVIF leads clearly below 190 KB; MozJPEG spikes above Q80 due to alignment with the pre-JPEG 4:2:0 source grid.",
+        },
+        table: {
+          headers: ["Encoder Preset", "File Size (Bytes)", "Size (KB)", "RGB PSNR (dB)"],
+          rows: [
+            ["PNG (lossless)", "2,271,394", "2,218.2 KB", "Lossless"],
+            ["WebP lossless", "1,140,538", "1,113.8 KB", "Lossless"],
+            ["MozJPEG Q30", "74,376", "72.6 KB", "27.39 dB"],
+            ["MozJPEG Q50", "114,407", "111.7 KB", "29.54 dB"],
+            ["MozJPEG Q65", "154,188", "150.6 KB", "31.84 dB"],
+            ["MozJPEG Q75", "184,801", "180.5 KB", "32.96 dB"],
+            ["MozJPEG Q85", "269,714", "263.4 KB", "44.99 dB*"],
+            ["MozJPEG Q95", "344,264", "336.2 KB", "48.66 dB*"],
+            ["WebP Q60", "169,688", "165.7 KB", "33.15 dB"],
+            ["WebP Q75", "197,906", "193.3 KB", "34.64 dB"],
+            ["WebP Q82", "249,630", "243.8 KB", "37.11 dB"],
+            ["WebP Q90", "341,052", "333.1 KB", "40.84 dB"],
+            ["AVIF Q45", "95,401", "93.2 KB", "30.41 dB"],
+            ["AVIF Q55", "138,457", "135.2 KB", "33.17 dB"],
+            ["AVIF Q65", "192,445", "187.9 KB", "37.81 dB"],
+          ],
+        },
+      },
+      {
+        heading: "Test 2: Studio Passport Portrait (864×1152)",
+        paragraphs: [
+          "Headshots and passport photos behave totally differently from stone bridges and leaves. Half the frame is a smooth studio backdrop with minimal high-frequency variation, while human skin, eyeglasses, hairlines, and collars sit centered in soft daylight. That low background entropy lets every codec squeeze a sharp portrait into surprisingly few bytes.",
+          "Our baseline 864×1152 PNG weighed 740,402 bytes (723.0 KB). Dropping straight to MozJPEG Q75 delivered 40,702 bytes (39.7 KB) at 42.34 dB—a 94.5 percent reduction from PNG while landing comfortably inside the classic 20–50 KB Indian exam portal window. Even MozJPEG Q50 yielded 23.1 KB at 39.52 dB, where eyes and shirt threads stayed clearly readable for automated verification checks.",
+          "For websites serving profile galleries rather than legacy portals requiring .jpg uploads, AVIF Q45 cut the portrait all the way down to 16.4 KB at 41.00 dB—smaller than MozJPEG Q30 (15.7 KB) would look at similar visual softness, yet scoring 3.63 dB cleaner! WebP Q75 hit a crisp middle ground at 25.1 KB and 40.85 dB with near-instant browser decoding on older Android handsets.",
+        ],
+        table: {
+          headers: ["Encoder Preset", "File Size (Bytes)", "Size (KB)", "RGB PSNR (dB)"],
+          rows: [
+            ["PNG (lossless)", "740,402", "723.0 KB", "Lossless"],
+            ["MozJPEG Q30", "16,114", "15.7 KB", "37.37 dB"],
+            ["MozJPEG Q50", "23,704", "23.1 KB", "39.52 dB"],
+            ["MozJPEG Q75", "40,702", "39.7 KB", "42.34 dB"],
+            ["WebP Q60", "20,248", "19.8 KB", "39.91 dB"],
+            ["WebP Q75", "25,746", "25.1 KB", "40.85 dB"],
+            ["WebP Q82", "37,136", "36.3 KB", "42.54 dB"],
+            ["AVIF Q45", "16,828", "16.4 KB", "41.00 dB"],
+            ["AVIF Q55", "27,202", "26.6 KB", "43.03 dB"],
+            ["AVIF Q65", "38,663", "37.8 KB", "45.66 dB"],
+          ],
+        },
+      },
+      {
+        heading: "Test 3: Product Photography on Clean Table (Ceramic Vase, 1200×675)",
+        paragraphs: [
+          "E-commerce stores live or die by product photo load speed, especially on 4G mobile connections where hero carousels contain six to ten items per listing. Resized to a clean 1200×675 card frame, our ceramic vase PNG weighed 1,062,133 bytes (1,037.2 KB).",
+          "At roughly 28–31 KB—a target many catalog owners aim for on mobile thumbnails—WebP Q75 landed at 30.8 KB (39.53 dB), MozJPEG Q50 landed at 28.9 KB (37.94 dB), and AVIF Q55 delivered 28.2 KB at a clean 41.65 dB. That 3.7 dB margin between AVIF Q55 and MozJPEG Q50 shows up most plainly on subtle neutral tabletop gradients where JPEG introduces faint square blocking.",
+          "Between 36 and 49 KB, AVIF Q65 (36.9 KB, 43.02 dB) outscored WebP Q82 (42.4 KB, 41.27 dB) and MozJPEG Q75 (48.3 KB, 40.80 dB) simultaneously—smaller file weight and cleaner pixels. If your CDN supports content negotiation, serving AVIF with WebP and MozJPEG fallbacks cuts catalog bandwidth by nearly 40 percent over standard Q75–Q85 JPEGs with zero softness on ceramic textures or fabric weaves.",
+        ],
+        image: {
+          src: "/images/showcase/compress-zoom-measured.jpg",
+          alt: "Magnified crop comparing clean daylight foliage detail against low-quality JPEG blocking artifacts",
+          caption: "Why numeric PSNR alone is not enough: zoomed inspection reveals mosquito noise and block boundaries immediately.",
+        },
+      },
+      {
+        heading: "Test 4: Flat UI Invoice Graphic (Fresh Vector Render, 1200×675)",
+        paragraphs: [
+          "The sharpest lesson came from our freshly rendered invoice graphic containing flat cream panels, crisp emerald borders, large numeric callouts, and 18 px sans-serif body text. Because this baseline never touched JPEG before, every codec started on completely equal ground.",
+          "PNG lossless compressed the entire 1200×675 graphic down to just 46,596 bytes (45.5 KB)—perfect pixels, zero fuzz around lettering. By comparison, MozJPEG Q95 inflated the file to 60,619 bytes (59.2 KB) while lowering accuracy to 44.72 dB! JPEG's 8×8 cosine transform fights hard edges and flat fills, wasting bits storing high-frequency overshoot ripples around black letters on white paper.",
+          "WebP lossless beat PNG handily at 25,680 bytes (25.1 KB)—a true 44.9 percent lossless savings with identical RGB values bit for bit. Even more impressively, AVIF Q65 hit 15,199 bytes (14.8 KB) at 48.62 dB, and WebP Q82 hit 22,940 bytes (22.4 KB) at 44.52 dB. For modern documentation blogs and SaaS screenshots, WebP lossless has effectively replaced PNG as the cleanest default when browser support is universal, while PNG remains safest for print downloads and government ID copies.",
+        ],
+        table: {
+          headers: ["Encoder Preset", "File Size (Bytes)", "Size (KB)", "RGB PSNR (dB)", "Note"],
+          rows: [
+            ["PNG (lossless)", "46,596", "45.5 KB", "Lossless", "Safe baseline for docs & forms"],
+            ["WebP lossless", "25,680", "25.1 KB", "Lossless", "44.9% smaller than PNG, exact pixels"],
+            ["MozJPEG Q95", "60,619", "59.2 KB", "44.72 dB", "30% larger than PNG with ringing"],
+            ["MozJPEG Q75", "31,464", "30.7 KB", "37.81 dB", "Visible halos around dark text"],
+            ["MozJPEG Q50", "22,580", "22.1 KB", "34.47 dB", "Muddy fine print"],
+            ["WebP Q82", "22,940", "22.4 KB", "44.52 dB", "Clean web UI trade-off"],
+            ["WebP Q75", "19,656", "19.2 KB", "42.76 dB", "Sharp crisp labels"],
+            ["AVIF Q65", "15,199", "14.8 KB", "48.62 dB", "Best overall size and fidelity"],
+            ["AVIF Q55", "13,788", "13.5 KB", "46.71 dB", "Ultra-light UI embed"],
+          ],
+        },
+      },
+      {
+        heading: "Where PSNR Breaks Down (And What To Do Instead)",
+        paragraphs: [
+          "PSNR measures raw average squared error across all pixels equally. It does not care whether 50 units of error sit invisibly across chaotic sunlit gravel or right across a human iris or a crisp passport signature stroke. Metrics like SSIMULACRA 2 or Butteraugli weight perceptual contrast more closely than MSE, though even those should be paired with a quick 200 percent zoom check before publishing hero visuals.",
+          "Also avoid chaining repeated lossy saves. Every time a JPG is opened, slightly cropped, and exported again as JPG—especially at Q75 or below—quantization grids misalign and generation loss compounds. Store editable masters as lossless PNG, TIFF, or WebP lossless, and export JPG, lossy WebP, or AVIF strictly as the final publishing step.",
+        ],
+      },
+      {
+        heading: "Practical Settings You Can Use Today",
+        paragraphs: [
+          "If you want fast starting points grounded in our measurements rather than repeating the full benchmark sweep on every upload, use these four rules:",
+        ],
+        bullets: [
+          "Government forms & strict legacy portals (SSC, IBPS, UPSC, PAN): Use JPG (MozJPEG/Canvas Q75–Q85) with exact target KB bounds—never AVIF or WebP, because most older validation scripts reject modern extensions.",
+          "Blog hero photography & e-commerce listings: Serve AVIF Q55–Q65 where your build pipeline supports it, or WebP Q75–Q82 as a single fast universal format saving noticeable mobile weight.",
+          "Screenshots, diagrams, invoices & masked IDs: Export PNG when sharing downloads or official proofs, and WebP lossless when embedding diagrams on your own site (our test cut 45.5 KB PNG straight to 25.1 KB).",
+          "Animated reaction loops & UI screencasts: Shrink width and frame rate inside our GIF Compressor first—or swap to muted MP4/WebM whenever your target platform allows inline video.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "privacy-audit-online-image-pdf-tools-how-to-check",
+    title: "How to Verify Any Online Image or PDF Tool Really Keeps Files Off Its Servers",
+    seoTitle: "Privacy Audit Guide: Check If Online PDF/Image Tools Upload Files | imgtool.in",
+    seoDescription:
+      "Learn a 3-minute DevTools Network, Airplane Mode, and EXIF check to prove whether a browser tool actually processes Aadhaar scans, signatures, and PDFs locally.",
+    category: "Privacy & Security",
+    publishedAt: "2026-12-20",
+    updatedAt: "2026-12-20",
+    readingMinutes: 9,
+    author: "Sandeep Singh",
+    authorRole: "Founder, imgtool.in",
+    coverImage: "/images/editorial/laptop.jpg",
+    coverAlt: "Laptop on a quiet studio desk illustrating how to audit local browser network activity before editing private documents",
+    summary:
+      "Nearly every utility site puts a padlock badge on its homepage claiming '100% safe' or 'deleted after 1 hour.' Promises are cheap. Here is the exact five-step technical audit anyone can run in Chrome, Edge, or Firefox in under three minutes—before ever dropping an Aadhaar card, passport, bank statement, or legal contract into a web tool.",
+    keyTakeaways: [
+      "Badges and privacy policies only describe intent; the browser Network tab and Airplane Mode test show actual bytes leaving your machine.",
+      "Zero-upload browser tools still make normal requests for static scripts, fonts, or WASM engines—you are specifically looking for POST/PUT requests carrying your document payload or multipart form data.",
+      "First-time local OCR or neural background-removal tools legitimately fetch a public model file once (GET request) into browser cache, without uploading a single pixel of your photo.",
+      "Even after processing locally, check your exported file for surviving EXIF GPS tags or embedded camera thumbnails before posting publicly.",
+    ],
+    relatedToolSlugs: ["auto-id-redactor", "image-metadata-viewer", "protect-image", "aadhaar-card-print-setting-a4"],
+    sections: [
+      {
+        heading: "Why 'Auto-Deleted After 1 Hour' Is Completely Different From Zero-Upload",
+        paragraphs: [
+          "There is a wide privacy gap between a cloud tool that deletes files later and a client-side tool that never transmits them at all. Cloud converters work by sending your file across HTTPS to a remote Linux server, running ImageMagick, Ghostscript, or LibreOffice inside a temporary directory, streaming the result back, and scheduling a cleanup job.",
+          "While reputable cloud companies try hard to protect temporary storage, the moment your unmasked Aadhaar PDF, salary slip, or child's passport leaves your laptop, you lose direct control over access logs, CDN caching quirks, crash-dump artifacts, backup snapshots, or third-party processor agreements. For benign public clipart, cloud conversion is completely fine. For identity proofs, KYC documents, medical scans, or signed contracts, local browser processing eliminates the entire transmission step.",
+          "The challenge is that many sites blur the terminology—calling standard TLS upload encryption 'local' or printing reassuring shield icons next to upload queues. Fortunately, modern browsers give you hard factual visibility into every single outgoing byte.",
+        ],
+      },
+      {
+        heading: "Test 1: The 30-Second DevTools Network Audit",
+        paragraphs: [
+          "You do not need programming skills to verify a tool's network behavior. Open the utility page in Chrome, Edge, Brave, or Firefox, wait until the page finishes loading completely, and press F12 (or right-click anywhere and choose Inspect). Click the Network tab across the top panel, then click the small Clear icon (circle with a diagonal slash) so old page-load entries disappear.",
+          "Check the Preserve Log box if present, then drop a dummy test image or blank PDF (always test with a harmless file first!) and click the Convert, Compress, or Merge button. Watch the Network list closely as the tool works and downloads the output.",
+        ],
+        bullets: [
+          "What safe local tools show: Zero new entries containing your filename, zero large POST/PUT/PATCH requests, and at most a blob: or data: URL download trigger (which browsers resolve strictly in local RAM).",
+          "What cloud upload tools show: A POST or PUT request—often to /upload, /api/convert, /process, or an S3 bucket URL—whose Request Size roughly matches your input file size (for instance, uploading a 2.4 MB PDF logs ~2.4 MB sent).",
+          "What legitimate WASM/AI tools show on first run: A large GET download (for example, tesseract-core.wasm, eng.traineddata, or an ONNX segmentation model) flowing strictly FROM a CDN TO your browser, with zero bytes of your image leaving in the opposite direction.",
+        ],
+      },
+      {
+        heading: "Test 2: The Offline Airplane Mode Proof",
+        paragraphs: [
+          "If you want absolute peace of mind without decoding network logs, try the Airplane Mode test. Load the tool page while connected to Wi-Fi so the JavaScript bundle finishes downloading completely. Now switch your laptop to Airplane Mode (or disconnect Wi-Fi/Ethernet physically) — keeping the tab open.",
+          "Drop a test photo or multi-page PDF and perform the entire workflow: compress to 50 KB, crop margins, merge PDF pages, unlock your own PDF password, or clean a signature. If the tool genuinely processes in browser memory, every step finishes normally and saves a real output file with zero internet connection active. If the tool silently relies on a remote server, processing immediately hangs or throws a network error.",
+          "Note one honest nuance: local OCR (Tesseract.js) and neural background removal (@imgly/background-removal) fetch multi-megabyte model weights on first use. Run one dummy image while online so your browser caches the model, then toggle Airplane Mode for subsequent private IDs.",
+        ],
+        table: {
+          headers: ["Tool Category", "Works Offline After First Load?", "What To Check in Network Tab"],
+          rows: [
+            ["JPEG/PNG/WebP Compress, Resize, Crop", "Yes — 100% instant", "Zero POST requests; only blob: download"],
+            ["PDF Merge, Split, Crop, Unlock, Compress", "Yes — uses pdf-lib & PDF.js", "Zero file bytes sent out"],
+            ["GIF Splitter & GIF Compressor", "Yes — pure JS binary codecs", "No upload endpoints called"],
+            ["EXIF Viewer, Stripper & Bulk Rename", "Yes — pure DataView + JSZip", "No remote map request unless user clicks OSM preview"],
+            ["Auto ID Redactor (Local OCR)", "Yes once eng model caches", "GET traineddata once; zero POST image payloads"],
+            ["Neural AI Background Remover", "Yes once ONNX model caches", "GET ONNX weights once; zero POST uploads"],
+          ],
+        },
+      },
+      {
+        heading: "Test 3: Inspect Browser Permissions & Third-Party Requests",
+        paragraphs: [
+          "Open the same Network tab and group entries by Domain or inspect third-party calls. Advertising networks, analytics counters (like Google Analytics tracking pageviews), and font hosts are standard across free web utilities—note that standard analytics only record which URL was visited, not files dropped into an input element. What should raise an eyebrow is an unexpected POST request firing right when you drop a file, sending form fields or binary bodies to an unknown subdomain.",
+          "Also check whether a tool unnecessarily asks for account signup, Google Drive access, or camera permission before you even click a webcam scanner feature. Minimal permission scope is a reliable signal of careful engineering.",
+        ],
+      },
+      {
+        heading: "Test 4: Verify Output Cleanliness (EXIF, Thumbnails & Hidden PDF Text)",
+        paragraphs: [
+          "A surprising privacy leak happens even when you use a perfectly honest offline tool: leftover file metadata. Smartphone photographs routinely embed exact GPS latitude and longitude, phone model, lens serial notes, and a tiny unedited EXIF preview thumbnail directly inside the JPEG header. Some editors crop the main photo while leaving the old uncropped EXIF thumbnail intact inside the header!",
+          "Run any finished image through an EXIF inspector (like our local EXIF Metadata Viewer & Stripper) to confirm zero GPS tags or camera dates survive before posting to marketplaces, classifieds, or forums. On PDFs, watch out for annotation highlights or black rectangles drawn in presentation apps—drawing a visual black shape on top of PDF text leaves the underlying selectable text completely readable to copy-paste! Rasterize the redacted pages to flat PNGs or overwrite pixels inside an image redactor whenever true irreversible hiding is required.",
+        ],
+      },
+      {
+        heading: "Test 5: Double-Check Redaction Visually on a Second Viewer",
+        paragraphs: [
+          "Finally, open your exported file inside a completely different app—Windows Photos, macOS Preview, or your phone gallery—rather than trusting the editor canvas alone. Zoom to 100 percent and check every sensitive edge: printed ID digits, QR codes, barcodes, addresses, signatures, email footers, and reflection streaks on laminated cards. Verify that nothing peeks around box edges, and confirm that the file opens cleanly without warning dialogs.",
+        ],
+        callout: {
+          title: "How imgtool.in Applies This Standard",
+          body: "Every core image, exam, PDF, GIF, EXIF, and OCR workflow on imgtool.in runs directly inside browser memory using Canvas, WebCrypto, pdf-lib, PDF.js, gifuct-js, gifenc, Tesseract.js, and JSZip. We publish this audit checklist openly so you never have to take our word for it—test any page yourself with F12 or Airplane Mode.",
+        },
+      },
+      {
+        heading: "Quick One-Minute Checklist Before Uploading Confidential Documents",
+        paragraphs: [
+          "Run through these five fast sanity checks whenever handling Aadhaar scans, bank records, PAN cards, or contracts online:",
+        ],
+        bullets: [
+          "Ask first: does this task really require a cloud server (like heavy server-side OCR of 500 scanned pages), or can my browser finish it locally?",
+          "On a new site, test with a random harmless screenshot while watching F12 → Network for POST/PUT file payloads.",
+          "Whenever possible, redact sensitive details on a flattened raster PNG using pure #000000 solid blackout before saving or sharing.",
+          "Strip EXIF/GPS metadata on any photo headed for public websites, resale portals, or group chats.",
+          "Remember that offline privacy covers transport only—still double-check you are sending masked copies to legitimate recipients.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "meesho-flipkart-amazon-thermal-label-crop-guide",
+    title: "Batch-Cropping Meesho, Flipkart & Amazon Shipping Labels to 4×6 Thermal Rolls",
+    seoTitle: "Crop Meesho, Flipkart & Amazon Labels to 4x6 Thermal PDF | imgtool.in",
+    seoDescription:
+      "Stop cutting A4 sheets with scissors. Learn exact 4×6 inch thermal label geometry, Auto-Trim workflows, printer Actual Size settings, and barcode safety checks.",
+    category: "PDF Workflows",
+    publishedAt: "2026-12-20",
+    updatedAt: "2026-12-20",
+    readingMinutes: 8,
+    author: "Sandeep Singh",
+    authorRole: "Founder, imgtool.in",
+    coverImage: "/images/showcase/thermal-label-sizes.jpg",
+    coverAlt: "Side-by-side diagram comparing A4 marketplace shipping PDFs from Flipkart, Meesho, and Amazon against a clean 4x6 inch thermal sticker",
+    summary:
+      "Indian marketplace portals routinely download shipping labels buried on oversized A4 PDF sheets surrounded by empty margins and tear-off tax invoices. Here is a practical seller desk guide to cropping Flipkart, Meesho, and Amazon PDFs cleanly to 4×6 inch (101.6 × 152.4 mm) thermal stickers—keeping barcodes razor sharp and zero buyer addresses leaked to cloud servers.",
+    keyTakeaways: [
+      "Standard thermal dispatch rolls use 4 × 6 inches (101.6 × 152.4 mm, or 288 × 432 PDF points) — printing an uncropped A4 sheet onto a 4×6 sticker shrinks barcodes below scanner tolerance.",
+      "Flipkart usually places its shipping label centered in the upper half (~50% width), while Meesho and Amazon labels typically span the full upper width above the invoice.",
+      "Setting pdf-lib CropBox/MediaBox preserves vector barcode strokes cleanly without fuzzy screenshot rasterization.",
+      "Always set your thermal printer dialog to 100% / Actual Size rather than Fit to Page, and check page-by-page auto-trim when invoice heights vary across orders.",
+    ],
+    relatedToolSlugs: ["pdf-crop", "split-pdf", "merge-pdf", "compress-pdf"],
+    sections: [
+      {
+        heading: "Why Marketplace Labels Come on A4 Sheets (And Why Thermal Printers Hate Them)",
+        paragraphs: [
+          "Every daily seller on Meesho, Flipkart, Amazon India, or GlowRoad starts packing by downloading a bulk order PDF—sometimes 15 orders, sometimes 300. Most marketplaces generate that file formatted for ordinary office laser printers: one full A4 page (210 × 297 mm) containing the dispatch shipping sticker across the top half and the customer tax invoice across the bottom half.",
+          "When you upgrade to a dedicated direct thermal label printer (such as TSC, Zebra, Xprinter, TVS, or Rugtek loading 4×6 inch sticker rolls), sending an uncropped A4 page shrinks everything dramatically to cram 297 mm of height onto a 152 mm sticker. Tiny tracking barcodes lose crisp bar-to-space separation, delivery hub handheld scanners refuse to read the AWB code, and courier pickups stall.",
+          "The alternative—taking manual screenshots of each page—rasterizes sharp vector lines into blurry pixels and destroys your packing speed. Cropping the PDF CropBox directly keeps every vector barcode line razor crisp at the thermal printer's native 203 or 300 DPI head resolution.",
+        ],
+        image: {
+          src: "/images/showcase/thermal-label-sizes.jpg",
+          alt: "Diagram showing Flipkart centered upper label vs Meesho and Amazon full-width upper label cropped to 101.6 x 152.4 mm thermal sticker",
+          caption: "Standard A4 seller PDF geometry compared against the finished 4×6 inch (101.6 × 152.4 mm) direct thermal sticker.",
+        },
+      },
+      {
+        heading: "Exact Label Layouts: Flipkart vs. Meesho vs. Amazon",
+        paragraphs: [
+          "Marketplace PDFs change subtle spacing occasionally when couriers update layouts, so visually confirming page 1 before batch-exporting is always smart practice. That said, their overall page geometry falls into reliable patterns across standard seller portals:",
+        ],
+        table: {
+          headers: ["Marketplace", "Typical Label Region on A4", "Invoice Handling", "Recommended Crop Preset"],
+          rows: [
+            ["Flipkart Seller Hub", "Centered upper half (~50% W × ~46% H)", "Bottom half detached as separate invoice", "Flipkart Label preset + fine-tune box"],
+            ["Meesho Supplier", "Full width upper region above dashed cut", "Optional customer invoice printed separately", "Meesho Label preset or Auto-Trim"],
+            ["Amazon Easy Ship", "Full-width top panel (varies with item count)", "Longer multi-SKU invoices push onto page 2", "Amazon preset + Odd/Even page scope"],
+            ["Custom Courier (Delhivery / Shiprocket)", "Single label centered or 4-up A4 sheet", "Usually embedded summary or separate sheet", "Drag cursor box or Auto-Trim Whitespace"],
+          ],
+        },
+      },
+      {
+        heading: "Step-by-Step Batch Workflow (Keeping Customer Data Private)",
+        paragraphs: [
+          "Shipping labels contain buyer names, full residential addresses, phone numbers, and order values—personal data you should never casually push through random ad-heavy cloud PDF websites. Using a browser-local Visual PDF Margin Cropper keeps the entire order manifest inside your own device memory:",
+        ],
+        bullets: [
+          "Step 1: Open the Visual PDF Margin Cropper and drop your bulk seller PDF straight from your Downloads folder.",
+          "Step 2: Pick a starting preset (Flipkart, Meesho, or Amazon) — or click Auto-Trim Whitespace to snap the dashed box snugly to real dark ink borders automatically.",
+          "Step 3: Use the mouse cursor and eight corner/edge handles to leave 2 to 4 mm of clean white quiet zone around all sides of the barcode! Scanners need blank margin next to the outermost bars to recognize start/stop patterns.",
+          "Step 4: Choose your page scope. If every order page holds an identical sticker height, apply to All Pages. If invoice/label alternating pages exist (common in Amazon bundles), apply Odd Pages Only or enable Auto-Trim Each Page Independently so blank borders adjust per order.",
+          "Step 5: Check the live millimeter/inch readout right beneath the preview canvas, verify no order address line gets clipped on page 2 or the last page, and click Download Cropped PDF.",
+        ],
+      },
+      {
+        heading: "Critical Thermal Printer Driver Settings (Where Most Misprints Happen)",
+        paragraphs: [
+          "Even a flawlessly cropped PDF will print sideways, clipped, or fuzzy if the OS print dialog overrides dimensions. Check these four settings once and save them as a dedicated printer preset named '4x6 Dispatch':",
+        ],
+        table: {
+          headers: ["Print Setting", "Correct Choice", "What Goes Wrong Otherwise"],
+          rows: [
+            ["Paper / Label Size", "4 × 6 in (100 × 150 mm / 101.6 × 152.4 mm)", "Printer splits one sticker across two labels or leaves gaps"],
+            ["Scale / Zoom", "Actual Size (100%) — NEVER 'Shrink to Fit'", "Tiny margins or blurry fractional barcode width rounding"],
+            ["Orientation", "Portrait (Auto-detect if label rotated)", "Sticker prints sideways and crops off the right address edge"],
+            ["Print Speed & Darkness", "Medium darkness (8–12 / 15) & moderate speed", "Over-dark thermal burn bleeds thin barcode spaces together"],
+          ],
+        },
+      },
+      {
+        heading: "Troubleshooting Blurry Barcodes & Offset Gaps",
+        paragraphs: [
+          "Thermal printers come in two common native resolutions: 203 DPI (8 dots per millimeter, typical on entry-level ₹4,000–₹8,000 desktop printers) and 300 DPI (12 dots per millimeter). When you keep a shipping label strictly as a cropped vector PDF rather than turning it into a screenshot JPEG, the printer rasterizer draws crisp black bars cleanly snapped to physical dot rows.",
+          "If every fifth label drifts downward by 3–4 millimeters across a 100-label batch, the culprit is usually calibration rather than the PDF file itself. Hold the printer's physical Feed button through its gap-sensor calibration cycle whenever switching sticker roll brands, and confirm the stock size in Windows Devices & Printers matches the physical ruler width of your roll (some Indian '4×6' rolls measure 100 × 150 mm rather than 101.6 × 152.4 mm—a tiny 2 mm gap adds up fast).",
+          "If you ever combine multiple courier PDFs (say 20 Flipkart labels plus 15 Meesho labels) into one morning print run, merge them first with Merge PDF, reorder pages if you want COD and Prepaid grouped separately, then crop in one pass.",
+        ],
+      },
+      {
+        heading: "Pre-Dispatch Barcode Check That Saves Failed Pickups",
+        paragraphs: [
+          "Before peeling 50 stickers onto polybags, run a two-second phone check on the first printed label using any standard barcode reader app. If your phone camera reads the AWB tracking number cleanly from 15 cm away at normal warehouse light, every courier handheld laser scanner will read it effortlessly too.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "why-locked-zip-and-blur-still-leak-photo-secrets",
+    title: "Why Password-Locked ZIP Files & Blurred Screenshots Still Leak Secrets",
+    seoTitle: "Why Locked ZIP Files & Blur Still Leak Private Photo Info | imgtool.in",
+    seoDescription:
+      "Technical breakdown of ZIP filename leaks, ZipCrypto vs AES-256, translucent phone marker strokes, and why blurred PINs/IDs remain recoverable compared to solid blackout.",
+    category: "Privacy & Security",
+    publishedAt: "2026-12-20",
+    updatedAt: "2026-12-20",
+    readingMinutes: 9,
+    author: "Sandeep Singh",
+    authorRole: "Founder, imgtool.in",
+    coverImage: "/images/showcase/redaction-demo.jpg",
+    coverAlt: "Side-by-side comparison showing weak Gaussian blur, coarse mosaic pixelation, and irreversible solid blackout redaction",
+    summary:
+      "Two everyday habits give people false confidence when sharing private photos or IDs: tossing screenshots inside a password-protected ZIP archive, and swiping a phone highlighter or blur brush over account numbers. Here is exactly what still leaks in both workflows—with plain math and safer browser-local alternatives.",
+    keyTakeaways: [
+      "Standard password-protected ZIP files encrypt file contents, NOT the central directory — anyone without the password can still list exact filenames, timestamps, and byte sizes inside the archive.",
+      "Legacy ZipCrypto (the default on many older built-in archivers) is trivially crackable compared to modern AES-256-GCM with high-iteration PBKDF2 key derivation.",
+      "Blurring or lightly pixelating short printed strings (4-digit OTPs, PINs, PAN characters, Aadhaar blocks) leaves mathematical clues; solid #000000 blackout permanently discards the RGB values.",
+      "Built-in phone highlighter pens apply semi-transparent alpha ink — raising brightness/exposure and lowering contrast on an iPhone or Android gallery editor can reveal dark text underneath.",
+    ],
+    relatedToolSlugs: ["auto-id-redactor", "blur-face", "protect-image", "image-metadata-viewer"],
+    sections: [
+      {
+        heading: "Mistake 1: Assuming a Password-Locked ZIP Hides Everything Inside",
+        paragraphs: [
+          "Drop five private photos named aadhaar-front.jpg, salary-slip-oct.pdf, and medical-report-sandeep.png into a password-protected ZIP archive and email it away. Most senders assume the recipient sees an opaque sealed box until typing the password. In reality, the ZIP specification stores an unencrypted central directory index near the end of the file so archive managers can display contents rapidly without asking for passwords first.",
+          "Anyone who receives that .zip file—or intercepts it on a shared drive—can open it in Windows Explorer, macOS, or run unzip -l without knowing a single character of your password. Instantly, they read every original filename, exact folder path, uncompressed file size, modified timestamp, and CRC32 checksum. Even knowing that 'divorce-draft-v3.docx' or 'pan-card-masked.jpg' exists inside an archive already leaks sensitive context.",
+          "Worse, CRC32 checksums on tiny predictable files can help attackers verify guesses, and older archivers still default to legacy ZipCrypto rather than AES-256 encryption. ZipCrypto contains known plaintext cryptographic weaknesses that allow modern GPUs to recover short passwords in seconds.",
+        ],
+        table: {
+          headers: ["Packaging Method", "Filenames Hidden?", "Strong Encryption?", "Opens Offline Without Software?"],
+          rows: [
+            ["Standard ZIP (ZipCrypto)", "No — directory readable", "No — weak legacy cipher", "Yes (built into OS)"],
+            ["ZIP with AES-256 (7-Zip / WinRAR)", "Only if 'Encrypt file names' toggled (7z)", "Yes (AES-256)", "Needs 7-Zip / WinRAR app"],
+            ["Offline AES-256-GCM HTML Vault", "Yes — names & pixels encrypted inside blob", "Yes (PBKDF2 250k + AES-256-GCM)", "Yes (any modern browser)"],
+          ],
+        },
+      },
+      {
+        heading: "Mistake 2: Swiping a Translucent Phone Marker Over Account Numbers",
+        paragraphs: [
+          "One of the most frequent social media leaks happens when someone snaps a screenshot of a UPI receipt or Aadhaar copy, picks the black marker brush in their phone's native photo markup editor, scribbles casually once over their phone number, and posts it publicly. Many default marker tools mimic physical ink using partial opacity—around 75 to 90 percent alpha rather than 100 percent solid fill.",
+          "A casual glance makes the dark streak look completely opaque against bright white paper. Yet the underlying RGB values were only darkened proportionally rather than replaced with zero. Anyone who downloads that photo and drags Exposure to +100, Highlights to +100, Shadows to +100, and Contrast to -100 inside any free gallery editor pulls faint black lettering straight back out of the 'redacted' streak.",
+          "Verify any manual markup brushstroke by actually zooming in and testing bright highlights—or skip marker brushes entirely and draw an opaque solid rectangle flattened directly onto exported PNG pixels.",
+        ],
+      },
+      {
+        heading: "Mistake 3: Using Blur or Mosaic Pixelation on Short Digits",
+        paragraphs: [
+          "Gaussian blur and pixelation look clean and editorial in documentaries, so people naturally reach for them to hide printed numbers, license plates, passwords, and Aadhaar digits. Mathematically, though, both operations are deterministic smoothing filters—meaning they blend known neighbor pixels together rather than erasing them completely.",
+          "Consider the search space of a short numeric code. A 4-digit PIN or the final 4 digits of a card only has 10,000 possible combinations (0000 through 9999). Using the exact same font family and font size, an attacker can render all 10,000 candidate images, run the identical Gaussian blur or mosaic block filter over each candidate, and compare pixel-by-pixel error against the blurred screenshot until one number snaps straight into an exact match! Security researchers have repeatedly demonstrated practical recovery of blurred passwords, credit card digits, and blurred email addresses using exactly this forward-matching technique (tools like Depix documented mosaic block matching years ago).",
+          "Even without automated software, the human eye easily separates tall curved digits (like 8, 3, 6, 0) from narrow straight ones (1, 7, 4) across mild mosaic blocks—narrowing guess space drastically.",
+        ],
+        image: {
+          src: "/images/showcase/redaction-demo.jpg",
+          alt: "Real comparison between mild Gaussian blur, coarse mosaic pixelation, and solid pure black redaction",
+          caption: "Blur and pixelation redistribute existing pixel energy; solid #000000 blackout permanently discards underlying RGB values.",
+        },
+      },
+      {
+        heading: "Mistake 4: Forgetting QR Codes, Barcodes & Uncropped Thumbnails",
+        paragraphs: [
+          "Covering the printed numbers on an identity document means nothing if an alternate machine-readable copy sits two centimeters away on the same page. Aadhaar cards print a dense QR code containing the cardholder's unmasked demographic details and photograph. Boarding passes print PDF417 barcodes containing PNR codes, full names, and frequent-flyer records that let strangers look up or alter travel bookings.",
+          "Always scan your finished masked copy with a phone camera or local QR reader before sharing! If any QR code or barcode returns readable data, draw a solid black rectangle straight across at least two corner finder squares—or cleanly over the entire square code block.",
+        ],
+      },
+      {
+        heading: "The Right Workflow for Confidential Photos & IDs",
+        paragraphs: [
+          "Switch away from blur brushes and standard password-protected ZIP archives toward these three concrete workflows depending on who receives the file:",
+        ],
+        bullets: [
+          "For public screenshots & KYC ID copies: Open our local Auto ID Redactor (on-device Tesseract.js OCR) or Blur & Redact studio, pick Solid Blackout (#000000), cover QR codes manually, export as flattened PNG (which strips EXIF/GPS tags too), and zoom to 100% to verify.",
+          "For faces in group photos when you simply want anonymity without harsh black bars: Coarse mosaic pixelation (large block size) or heavy blur is visually acceptable for unidentifiable distant faces, though solid cutout/masking stays strongest for high-stakes witness or child safety.",
+          "For sending unmasked originals to a trusted recipient (lawyer, bank, CA): Encrypt them inside an offline AES-256-GCM HTML Vault using Protect Image (which hides original filenames, dimensions, and pixels behind PBKDF2 250,000-round encryption), and share the strong passphrase through a separate channel such as a phone call or SMS instead of pasting it inside the same email.",
+        ],
+      },
+      {
+        heading: "Summary Table: Choose the Right Privacy Defense",
+        paragraphs: [
+          "Keep this quick reference handy before emailing KYC documents or posting edited screenshots online:",
+        ],
+        table: {
+          headers: ["What You Are Protecting", "Avoid", "Use Instead"],
+          rows: [
+            ["Aadhaar / PAN / Card digits", "Blur, small mosaic, phone marker", "Solid #000000 blackout + cover QR code"],
+            ["Printed OTP / PIN / Password", "Gaussian blur or pixelation", "Solid blackout or crop the line out completely"],
+            ["PDF contracts & statements", "Drawing visual black shapes in Viewer", "Flatten pages to raster PNG, blackout, re-PDF"],
+            ["Private ID sent to trusted CA", "Standard ZipCrypto .zip archive", "AES-256-GCM offline vault or encrypted 7z header"],
+            ["Public resale / travel photos", "Raw phone JPEG with GPS EXIF", "Scrub EXIF/GPS metadata before posting"],
+          ],
+        },
+      },
+    ],
+  },
+];

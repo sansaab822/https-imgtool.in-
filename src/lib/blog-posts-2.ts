@@ -217,22 +217,24 @@ export const BLOG_POSTS_PART_2: BlogArticle[] = [
     category: "Optimization",
     publishedAt: "2026-08-24",
     updatedAt: "2026-12-20",
-    readingMinutes: 6,
+    readingMinutes: 7,
     author: "Sandeep Singh",
     authorRole: "Founder & Developer, imgtool.in",
     coverImage: "/images/showcase/crop-aspect-demo.jpg",
     coverAlt: "Landscape photograph overlaid with 16:9 YouTube, 1:1 square, and 4:5 Instagram portrait crop frames",
-    summary: "Uploading raw 4000 px phone shots directly into Instagram or LinkedIn invites aggressive server re-compression and clipped edges. Pre-sizing cleanly takes ten seconds.",
+    summary: "Uploading raw 4000 px phone shots directly into Instagram or LinkedIn invites aggressive server re-compression and clipped edges. Pre-sizing cleanly takes ten seconds — and keeps your captions, faces, and product logos intact across every feed.",
     keyTakeaways: [
       "Instagram tall feed posts perform cleanly at 4:5 (1080 × 1350 px); avoid extreme wide crops that shrink into narrow bands on phones.",
       "Keep critical faces and titles inside the central 1:1 square if a post may appear inside both grid previews and feeds.",
-      "Export YouTube thumbnails at 1280 × 720 px in crisp JPG/PNG under 2 MB for legible small mobile text."
+      "Export YouTube thumbnails at 1280 × 720 px in crisp JPG/PNG under 2 MB for legible small mobile text.",
+      "Resize 4000 px camera files down to 1080–1280 px sRGB before uploading so platform encoders stop crushing fine details."
     ],
     sections: [
       {
-        heading: "Practical Reference Dimensions",
+        heading: "Practical Reference Dimensions Across Major Platforms",
         paragraphs: [
-          "Exact pixel sizes shift slightly every year as apps refresh profile grids, so focus on clean native ratios and adequate sharpness rather than chasing obscure decimals."
+          "Exact pixel recommendations shift slightly every year as apps adjust profile grid layouts, mobile navigation bars, and share-card framing. Chasing odd decimal rules rarely helps—what actually prevents awkward auto-crops is exporting in the exact native aspect ratio of each slot at clean sharpness (1080 px to 1280 px across) inside the standard sRGB color profile.",
+          "The reference table below covers the dimensions we test against most frequently for creators, small shops, educators, and bloggers publishing cross-platform campaigns."
         ],
         table: {
           headers: ["Placement", "Aspect Ratio", "Recommended Pixels", "Helpful Tip"],
@@ -242,15 +244,29 @@ export const BLOG_POSTS_PART_2: BlogArticle[] = [
             ["Reels / Shorts / Status", "9 : 16", "1080 × 1920 px", "Keep text out of bottom caption & right button strips"],
             ["YouTube Thumbnail", "16 : 9", "1280 × 720 px", "Stay under 2 MB; use high-contrast bold titles"],
             ["LinkedIn / Blog Share Card", "1.91 : 1", "1200 × 630 px", "Matches standard OpenGraph link previews"],
+            ["X / Feed Landscape Graphic", "16 : 9", "1600 × 900 px", "Displays full width without side crop bars"],
             ["Profile Avatar", "1 : 1", "512 × 512 px", "Leave headroom for circular avatar masks"]
           ]
         }
       },
       {
+        heading: "Safe Zones on Vertical 9:16 Reels, Shorts & WhatsApp Status",
+        paragraphs: [
+          "Vertical video covers and status posters fail more often from hidden UI overlays than wrong pixel ratios. On Instagram Reels and YouTube Shorts, the bottom 20 percent of a 1080 × 1920 canvas gets buried beneath the creator handle, audio ticker, and caption block, while the right-hand 140 pixels carry Like, Comment, Share, and Remix buttons.",
+          "Keep headlines, discount codes, faces, and product calls to action inside a central safe box roughly 900 px wide by 1250 px tall. Leave generous sky or wall breathing room along the top 180 px where camera status bars and back buttons sit on notched phones."
+        ]
+      },
+      {
         heading: "Why Pre-Sizing to 1080 px Beats Uploading Raw 12 MP Files",
         paragraphs: [
-          "Hand a 6 MB, 4000 px camera file to Instagram or WhatsApp Status and the platform's automated scaler shrinks it aggressively under heavy time pressure — often leaving text edges fuzzy and gradients banded.",
-          "Resizing locally to 1080 px width first (and saving at sRGB JPEG quality 86–90%, or clean PNG for sharp graphic quote cards) keeps fine detail firmly in your control before upload."
+          "Hand a 6 MB, 4000 px camera file to Instagram or WhatsApp Status and the platform's automated scaler shrinks it aggressively under heavy time pressure — often leaving text edges fuzzy, red shirts blocky, and subtle sky gradients banded. WhatsApp in particular applies rapid JPEG chroma subsampling when forwarding oversized photos between groups.",
+          "Resizing locally to 1080 px width first (using sRGB JPEG quality 86–90% for photography, or crisp PNG for quote cards and logo posters) hands the platform a file already matching its display pipeline. Server encoders re-touch far fewer pixels, preserving sharp lettering and natural skin tone. When exporting a portrait image containing both text overlays and crisp vector edges, check how a 1200×675 UI graphic behaved in our lab test: PNG held exact lossless edges at 45.5 KB while WebP lossless dropped to 25.1 KB—whereas high-quality JPEG actually bloated to 59.2 KB with faint halos around text."
+        ]
+      },
+      {
+        heading: "Color Profile & Dark-Mode Thumbnail Checks",
+        paragraphs: [
+          "Before posting brand posters or YouTube thumbnails, confirm two quick visual checks. First, convert wide-gamut Display P3 screenshots or camera RAW exports to standard sRGB—otherwise greens and skin tones can look washed out on older Android devices and Windows browsers. Second, glance at your thumbnail shrunk down to roughly 160 px wide (phone home-feed scale): if a title requires squinting at 160 px, drop three words and bump font weight rather than cramming smaller sentences onto the image."
         ]
       }
     ],
@@ -264,38 +280,62 @@ export const BLOG_POSTS_PART_2: BlogArticle[] = [
     category: "Exam & ID Guides",
     publishedAt: "2026-09-07",
     updatedAt: "2026-12-20",
-    readingMinutes: 6,
+    readingMinutes: 7,
     author: "Sandeep Singh",
     authorRole: "Founder & Developer, imgtool.in",
     coverImage: "/images/showcase/signature-cleanup-demo.jpg",
     coverAlt: "Side-by-side result converting a shadowed smartphone photo of a black-ink signature into a clean alpha transparent PNG",
-    summary: "Dropping an ordinary phone photo of your signature onto a PDF leaves a patchy grey rectangle hiding printed lines underneath. Here is how clean thresholding isolates just the ink.",
+    summary: "Dropping an ordinary phone photo of your signature onto a PDF leaves a patchy grey rectangle hiding printed lines underneath. Here is how adaptive paper lighting cleanup isolates just the ink — plus when to pick transparent PNG versus pure-white JPG or vector SVG.",
     keyTakeaways: [
       "Sign on blank unruled copy paper with a dark gel pen beside natural window light — skip overhead yellow bulbs.",
+      "Adaptive shadow removal separates uneven indoor lighting corners far better than a single flat brightness cutoff.",
       "Transparent PNG drops the paper background to zero alpha for contracts, Word files, and invoices.",
       "Switch to pure white JPG output under 20 KB whenever submitting to government recruitment portals."
     ],
     sections: [
       {
-        heading: "Why Simple 'Select White & Delete' Leaves Jagged Edges",
+        heading: "How to Capture the Cleanest Phone Photo Before Editing",
         paragraphs: [
-          "Paper photographed indoors is never flat RGB (255, 255, 255). Look at the raw left half of the signature comparison above: the side near the window reads bright cool grey, while the opposite corner dips noticeably darker into warm beige shadow.",
-          "A naive single-value magic wand either leaves dark islands clinging to corners or chews jagged holes out of thin cursive loops. Perceived-luminance thresholding combined with soft alpha feathering separates ink stroke density smoothly from gentle paper gradients, keeping handwritten curves natural."
+          "Software cleanup works best when the raw snapshot separates ink from paper cleanly. Place one blank unruled A4 sheet flat near a bright daylight window rather than directly underneath a ceiling tube light—standing right under an overhead bulb drops your phone's shadow across half the signature.",
+          "Sign slightly larger than you normally would using a dark black or deep navy gel pen (avoid thin pale ballpoints or shiny glitter ink). Hold your phone parallel to the paper roughly 20–25 cm away so perspective stays flat, tap to focus squarely on the ink strokes, and avoid using camera flash, which creates a bright hotspot in the center while turning outer corners murky grey."
         ]
       },
       {
-        heading: "Choosing Transparent PNG vs. Pure-White Exam JPG",
+        heading: "Why Simple 'Select White & Delete' Leaves Jagged Edges",
         paragraphs: [
-          "Export format depends strictly on where you plan to paste the signature:"
+          "Paper photographed indoors is never flat RGB (255, 255, 255). Look at the raw left half of the signature comparison above: the side near the window reads bright cool grey, while the opposite corner dips noticeably darker into warm beige shadow.",
+          "A naive single-value magic wand either leaves dark islands clinging to shadowed corners or chews jagged holes out of thin cursive loops. Adaptive integral-image thresholding measures each pixel against its surrounding neighborhood brightness rather than a single global number, lifting the shaded corner cleanly up to pure white while preserving fine pen hairlines. Soft alpha feathering around stroke borders keeps curves smooth even when scaled slightly across a contract PDF."
+        ]
+      },
+      {
+        heading: "Choosing Transparent PNG vs. Pure-White Exam JPG vs. Vector SVG",
+        paragraphs: [
+          "Export format depends strictly on where you plan to paste or upload the signature:"
         ],
         bullets: [
-          "PDF contracts, Word letters, offer acceptances, and invoices: choose Transparent PNG so the signature floats cleanly right over horizontal signature lines without covering text.",
-          "SSC, IBPS, PAN, and university upload boxes: choose pure white (#FFFFFF) JPG. Exam validators often display transparent PNGs on solid black canvases or reject PNG extensions outright.",
-          "High-resolution printed letterhead stamps: pass your cleaned transparent PNG through Vectorize Image to SVG for infinitely sharp scaling."
+          "PDF contracts, Word letters, offer acceptances, and invoices: choose Transparent PNG so the signature floats cleanly right over horizontal signature lines without covering printed wording underneath.",
+          "SSC, IBPS, PAN, and university upload boxes: choose pure white (#FFFFFF) JPG. Older exam validators often paint transparent PNG pixels onto solid black backgrounds—turning your entire signature invisible—or reject PNG extensions outright.",
+          "Company stamps, printed letterheads, and laser-engraved plaques: pass your cleaned signature through our SVG Vector export inside Signature Cleaner so edges remain mathematically sharp at any physical size."
+        ],
+        table: {
+          headers: ["Destination", "Format", "Ink Color", "Typical Size Rule"],
+          rows: [
+            ["PDF / Word Agreement", "Transparent PNG", "Original Blue or Black", "Keep clean tight crop (~20–80 KB)"],
+            ["IBPS / SBI Exam Form", "White-BG JPG", "Black Ink (preferred)", "140 × 60 px · 10–20 KB"],
+            ["SSC CGL / CHSL Portal", "White-BG JPG", "Black or Dark Blue", "10–20 KB (avoid ruling lines)"],
+            ["PAN Card (NSDL / UTIITSL)", "White-BG JPG", "Pure Black Ink", "Under 50–60 KB (200 / 600 DPI)"],
+            ["High-Res Print Stamp", "Vector SVG", "Pure Black", "Infinitely scalable"]
+          ]
+        }
+      },
+      {
+        heading: "Privacy Check: Never Upload Legal Signatures to Random Cloud Apps",
+        paragraphs: [
+          "Your handwritten signature is a biometric identifier attached to bank cheques, property deeds, rental agreements, and tax filings. Always clean, crop, and convert signature scans inside a client-side browser tool rather than uploading raw scans onto unknown cloud queues. If a portal rejects a crisp cleaned signature for being slightly below its 10 KB or 20 KB floor, run the finished JPG through Increase Image Size in KB to hit the exact requirement cleanly without muddying the ink."
         ]
       }
     ],
-    relatedToolSlugs: ["signature-to-transparent-png", "vectorize-image", "pan-card-photo", "bg-remover"]
+    relatedToolSlugs: ["signature-to-transparent-png", "increase-image-size-in-kb", "pan-card-photo", "vectorize-image"]
   },
   {
     slug: "reduce-pdf-file-size-without-losing-readability",
@@ -310,25 +350,48 @@ export const BLOG_POSTS_PART_2: BlogArticle[] = [
     authorRole: "Founder & Developer, imgtool.in",
     coverImage: "/images/editorial/laptop.jpg",
     coverAlt: "Minimalist silver laptop beside a white coffee cup and glass carafe on a sunlit wooden desk",
-    summary: "Snapping six certificates in a phone scanner app routinely leaves you holding an 18 MB PDF that fails every portal limit. Balancing render DPI fixes it cleanly.",
+    summary: "Snapping six certificates in a phone scanner app routinely leaves you holding an 18 MB PDF that fails every portal limit. Balancing render DPI, grayscale conversion, and knowing when to skip raster compression altogether keeps small text razor sharp.",
     keyTakeaways: [
       "Phone-scanned PDFs are bloated because each page wraps a massive 12-megapixel camera bitmap inside a PDF page.",
       "Re-rendering A4 scan pages gently at 150 DPI (~1240 × 1754 px) with balanced JPEG keeps small marks and serial numbers legible.",
+      "Converting monochrome marksheets or bank records to Grayscale strips unnecessary color channels for an extra 20–35% reduction.",
       "Do not raster-compress tiny native text PDFs exported straight from MS Word or Google Docs — they are already compact vectors."
     ],
     sections: [
       {
         heading: "What Actually Makes a Six-Page PDF Weigh 18 Megabytes",
         paragraphs: [
-          "Open a multi-page certificate bundle shot with a smartphone camera and inspect its size. Almost none of that weight comes from text — the PDF is simply bundling six raw 4000 × 3000 px color camera images side by side.",
-          "Readable A4 document print rarely benefits from 4000 pixels across. Stepping scanned pages down to roughly 1240 × 1754 px (150 DPI on A4 paper) at 75–82% JPEG quality usually trims an 18 MB packet straight below 1 MB while leaving rubber stamps, dates, and small footnotes easy to verify."
+          "Open a multi-page certificate bundle shot with a smartphone camera and inspect its file weight. Almost none of that bloat comes from text—the PDF is simply wrapping six raw 4000 × 3000 px color camera photos side by side inside PDF page objects, often saved near maximum quality with zero downscaling.",
+          "Readable A4 document viewing and laser printing rarely benefit from 4000 pixels across a single sheet. Stepping scanned pages down to roughly 1240 × 1754 px (150 DPI across 210 × 297 mm A4 paper) at 72–82% JPEG quality usually shrinks an 18 MB packet right below 1 MB while leaving rubber stamps, serial numbers, and small footnotes easy to inspect."
+        ],
+        table: {
+          headers: ["Target Portal Limit", "Recommended Render DPI", "Color Mode", "Typical 5-Page Scan Size"],
+          rows: [
+            ["Email / General Sharing (<5 MB)", "150–180 DPI", "Color", "1.1 – 2.2 MB"],
+            ["Job / University Upload (<1 MB)", "120–150 DPI", "Color or Grayscale", "450 – 850 KB"],
+            ["Strict Govt Form (<300–500 KB)", "100–120 DPI", "Grayscale Document", "220 – 440 KB"],
+            ["Single Certificate (<200 KB)", "110–130 DPI", "Grayscale / Color", "90 – 190 KB"]
+          ]
+        }
+      },
+      {
+        heading: "Why Grayscale Mode Often Beats Lowering JPEG Quality",
+        paragraphs: [
+          "When hitting a tough target like 300 KB across a four-page marksheet packet, pushing JPEG quality all the way down to 30% causes smudged halos around digits and dates. A smarter trick is converting black-and-white printed paperwork to true Grayscale first while keeping quality comfortably around 65–75%.",
+          "Removing red, green, and blue chroma variation cuts background paper noise (yellow desk lighting, slightly warm recycled paper) into clean smooth neutral grey. Text stays far sharper to human readers and verification officers even at noticeably smaller byte totals. Only keep Color active for passports, degree seals, and official embossed holograms where color carries meaning."
         ]
       },
       {
-        heading: "When You Should Skip PDF Compression Completely",
+        heading: "When You Should Skip Raster PDF Compression Completely",
         paragraphs: [
-          "Honest caveat: if your file started life as a clean digital export from Microsoft Word, Google Docs, or a bank portal and already weighs under 300 KB, skip raster PDF compression. Turning crisp vector fonts into image bitmaps can occasionally make the file larger and disables Ctrl+F text search.",
-          "Reserve Compress PDF specifically for heavy camera scans, portfolio slide decks, and oversized image-packed application packets."
+          "Here is an honest limitation many PDF tools hide: if your file started life as a clean digital export from Microsoft Word, Google Docs, LaTeX, or an online banking portal and already weighs under 300 KB, skip raster PDF compression. Turning crisp mathematical vector fonts into flat image bitmaps can occasionally make the PDF LARGER than before, breaks crisp infinite zoom, and disables Ctrl+F text search and screen-reader accessibility.",
+          "Before running any compressor, check whether you can highlight text with your mouse cursor inside the PDF. Highlightable tiny vector PDFs belong untouched—reserve Compress PDF specifically for heavy camera scans, WhatsApp-forwarded photo bundles, portfolio slide decks, and oversized application packets. For exact target brackets, our local Compress PDF Exact Target KB solver searches resolution and quality automatically right inside browser RAM so confidential bank and KYC records never touch a remote server."
+        ]
+      },
+      {
+        heading: "Pre-Upload Legibility Check",
+        paragraphs: [
+          "After compressing any marksheet, income certificate, or passport copy, zoom straight to 150 percent on the smallest printed number in the file—typically a registration serial code, date of birth, or branch IFSC. If every digit reads instantaneously without guessing whether a 3 is an 8, you are safe to submit."
         ]
       }
     ],
@@ -342,23 +405,24 @@ export const BLOG_POSTS_PART_2: BlogArticle[] = [
     category: "Formats & Web",
     publishedAt: "2026-10-05",
     updatedAt: "2026-12-20",
-    readingMinutes: 6,
+    readingMinutes: 7,
     author: "Sandeep Singh",
     authorRole: "Founder & Developer, imgtool.in",
     coverImage: "/images/editorial/laptop.jpg",
     coverAlt: "Clean desk workspace with laptop near a sunlit window illustrating modern web development workflows",
-    summary: "Renaming a 512 px PNG file to favicon.ico leaves blurry icons in desktop tabs and Google Search. Shipping four clean assets covers every browser and phone.",
+    summary: "Renaming a 512 px PNG file to favicon.ico leaves blurry icons in desktop tabs and missing thumbnails in Google Search. Shipping four clean, properly sized assets covers every modern browser, iPhone, Android launcher, and crawler reliably.",
     keyTakeaways: [
       "Pack genuine 16 × 16, 32 × 32, and 48 × 48 pixel layers inside one real binary .ico file.",
-      "Always place the 180 × 180 Apple Touch icon on an opaque solid background — transparent corners turn black on iOS.",
-      "Add a crisp SVG icon for sharp scaling across high-DPI browser tabs and dark-mode switches."
+      "Google Search specifically favors square favicons in multiples of 48 px (48×48, 96×96, 144×144, or crisp SVG) hosted at a stable crawlable URL.",
+      "Always place the 180 × 180 Apple Touch icon on an opaque solid background — transparent corners turn black on iOS Home Screens.",
+      "Add a clean SVG icon for razor-sharp scaling across Retina tabs and dark-mode support."
     ],
     sections: [
       {
-        heading: "Why One Oversized PNG Breaks Tab Sharpness",
+        heading: "Why One Oversized PNG Renamed to .ico Breaks Tab Sharpness",
         paragraphs: [
-          "A single site mark shows up in four completely different contexts: tiny 16×16 desktop tabs, 48×48 Google mobile search result thumbnails, 180×180 rounded iPhone Home Screen tiles, and 192/512 px Android install icons.",
-          "Dropping a 512×512 PNG renamed as .ico forces legacy parsers to either reject it or mush thin lines together at 16 px. Building a real multi-layer ICONDIR binary .ico alongside a clean opaque Apple Touch PNG and lightweight vector SVG handles every platform crisply."
+          "A single site mark shows up in five completely different places: tiny 16×16 desktop browser tabs, 32×32 Windows taskbar pins, 48×48 Google mobile search result thumbnails, 180×180 rounded iPhone Home Screen tiles, and 192/512 px Android PWA install splash icons.",
+          "Dropping a 512×512 PNG renamed manually as favicon.ico fools zero real binary parsers. Legacy crawlers inspect the ICONDIR magic header bytes (00 00 01 00), reject mismatched PNG headers, or downscale thin vector strokes crudely into unreadable mush at 16 pixels. Building a genuine multi-layer binary .ico containing individually sampled 16×16, 32×32, and 48×48 layers solves desktop tab clarity and search snippet indexing simultaneously."
         ],
         image: {
           src: "/images/blog/format-comparison-guide.jpg",
@@ -367,15 +431,39 @@ export const BLOG_POSTS_PART_2: BlogArticle[] = [
         }
       },
       {
-        heading: "Minimal Clean Head Snippet",
+        heading: "The Complete Four-Asset Checklist (Nothing Bloated)",
         paragraphs: [
-          "Drop the generated files directly into your public directory and wire these four standard tags inside the document head:"
+          "You do not need thirty redundant legacy Windows Metro XML tiles anymore. Modern websites stay lean and bulletproof by shipping this minimal set inside the public root directory:"
+        ],
+        table: {
+          headers: ["Filename", "Exact Size", "Background Rule", "Where Used"],
+          rows: [
+            ["favicon.ico", "16, 32 & 48 px multi-layer", "Transparent ok", "Legacy tabs, bookmarks & Google Search fallback"],
+            ["favicon.svg", "Vector square (viewBox 0 0 64 64)", "Transparent ok", "Crisp Retina tabs & optional dark-mode CSS"],
+            ["apple-touch-icon.png", "180 × 180 px PNG", "Solid opaque fill!", "iOS Safari Home Screen & iPad dock"],
+            ["icon-192.png & icon-512.png", "192 / 512 px PNG", "Solid or padded maskable", "Android Chrome & manifest.json PWA install"]
+          ]
+        }
+      },
+      {
+        heading: "Minimal Clean Head Snippet & Verification Traps",
+        paragraphs: [
+          "Place the generated assets directly inside your site's root folder (for Next.js, public/) and include these four standard tags inside the HTML document head:"
         ],
         bullets: [
           "link rel=\"icon\" href=\"/favicon.ico\" sizes=\"any\"",
           "link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\"",
           "link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\"",
-          "link rel=\"manifest\" href=\"/manifest.json\""
+          "link rel=\"manifest\" href=\"/manifest.json\"",
+          "Make sure robots.txt does NOT block /favicon.ico or icon PNGs—Googlebot-Image must be able to fetch your favicon URL consistently to show it beside your search title.",
+          "Leave roughly 12–15% safe outer padding inside maskable 512×512 PWA icons so Android circular and squircle launchers never clip your lettermark corners.",
+          "If your icon looks great on white tabs but disappears on dark browser chrome, add a subtle solid rounded-square backdrop or include a prefers-color-scheme: dark rule inside favicon.svg."
+        ]
+      },
+      {
+        heading: "How to Test Your Favicon After Deploying",
+        paragraphs: [
+          "Browsers cache favicons stubbornly across normal refreshes. After deploying updated assets, open your URL inside an Incognito window, verify /favicon.ico returns HTTP 200 with Content-Type image/x-icon, preview the 180 px icon against both pure white and pure black backgrounds, and confirm your manifest.json parses with zero console warnings in Chrome DevTools → Application → Manifest."
         ]
       }
     ],

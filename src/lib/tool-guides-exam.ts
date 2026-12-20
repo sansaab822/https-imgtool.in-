@@ -311,4 +311,97 @@ export const EXAM_TOOL_GUIDES: Record<string, ToolGuideContent> = {
       { q: "Is my file uploaded anywhere?", a: "No, binary byte inspection and patching run strictly inside your browser." }
     ]
   },
+  "auto-id-redactor": {
+    slug: "auto-id-redactor",
+    introParagraphs: [
+      "Sending an unmasked Aadhaar card, PAN card, cancelled cheque, or bank statement screenshot to a hotel desk, broker, or online marketplace exposes far more personal information than the verifier actually needs. Manually hunting down every printed phone number, email address, IFSC code, and 12-digit ID across a busy scan is slow—and zooming in with a phone marker pen often leaves translucent strokes that anyone can lighten back into readable text.",
+      "The imgtool.in Auto ID Redactor combines on-device Tesseract.js optical character recognition (OCR) with strict pattern matching built for Indian and international documents. It runs inside your own browser tab to highlight candidate Aadhaar numbers, PAN cards, payment cards, phone numbers, email addresses, UPI IDs, and IFSC codes—then covers approved regions with irreversible solid black rectangles while automatically stripping EXIF and GPS tags on export.",
+      "For Aadhaar KYC submissions, toggle Aadhaar KYC mode to black out only the first eight digits and leave the trailing four digits legible for verification, or uncheck it to conceal the entire twelve-digit sequence."
+    ],
+    engineeringHeading: "How On-Device OCR Word Boxes & Irreversible Masking Work",
+    engineeringBody: [
+      "When you click Auto-Detect IDs & Text, the page dynamically loads Tesseract.js version 7 (LSTM English engine) into browser memory, converts a moderately scaled working copy of your document to high-contrast grayscale, and extracts word-level bounding boxes alongside line grouping. Multi-word sliding windows stitch split tokens back together so formatted numbers like 1234 5678 9012, +91 98765 43210, and 16-digit card blocks are captured cleanly as complete rectangles.",
+      "Because all pixel edits paint directly onto an HTML5 Canvas and re-encode fresh PNG or JPEG bytes via canvas.toBlob, the original RGB values underneath a Solid Blackout rectangle are permanently overwritten with pure #000000 pixels before download. No hidden PDF text layer, no editable SVG overlay, and no camera EXIF thumbnail survive in the exported image."
+    ],
+    steps: [
+      { title: "Drop your document scan or photo", detail: "Open an Aadhaar photo, PAN card scan, invoice screenshot, or cheque copy. Nothing leaves your device." },
+      { title: "Run local Auto-Detect scan", detail: "Click Auto-Detect IDs & Text. On the very first visit, your browser fetches the Tesseract English language pack once and caches it locally." },
+      { title: "Review matches & switch Aadhaar mode", detail: "Toggle detected items on or off in the side list. Choose whether Aadhaar hides the first 8 digits only (KYC format) or all 12 digits." },
+      { title: "Drag manual boxes over QR codes & faces", detail: "OCR reads text characters only. Drag manually across Aadhaar QR codes, barcodes, addresses, signatures, or photos that must also stay private." },
+      { title: "Export PNG & verify at 100% zoom", detail: "Download your masked copy as sharp PNG (recommended) or JPG, then visually inspect every corner before sharing." }
+    ],
+    specTable: {
+      caption: "Patterns Detected Automatically by Local OCR",
+      headers: ["Category", "Typical Format Matched", "Default Redaction Advice"],
+      rows: [
+        ["Aadhaar Number", "12 digits (spaced 4-4-4 or continuous)", "Mask first 8 digits for KYC or full 12 for general sharing"],
+        ["PAN Number", "5 letters + 4 digits + 1 letter (ABCDE1234F)", "Full solid blackout unless specifically requested"],
+        ["Payment Cards", "13–19 digits (4-4-4-4 blocks or hyphenated)", "Full blackout; never send unmasked CVV or expiry"],
+        ["Indian / Intl Phone", "10-digit mobile starting 6–9 or +91 prefixed", "Solid blackout on public listings and review screenshots"],
+        ["Email & UPI ID", "Standard user@domain and user@bank handles", "Blackout handles exposing personal phone numbers"],
+        ["IFSC Code", "4 letters + 0 + 6 alphanumeric characters", "Mask when publishing payout or refund receipts publicly"]
+      ]
+    },
+    proTips: [
+      "Always cover the printed QR code on an Aadhaar card manually before sharing a masked copy. An uncovered QR code still stores your complete unmasked demographic record and photo.",
+      "Choose Solid Blackout over Coarse Pixelate for ID numbers and digits. Even strong mosaic blocks can sometimes hint at high-contrast character shapes across short 4-digit spans.",
+      "If a scan came directly from an angled phone shot, straighten it first inside Rotate & Flip Image or enhance contrast in Image Enhancer so OCR reads sharper glyphs."
+    ],
+    limitations: [
+      "The first time you run OCR on a browser, Tesseract.js downloads its English language model over the network once to cache locally (your document image itself is never uploaded).",
+      "Optical character recognition can miss rotated text, dark shadows, reflective plastic card lamination glare, fancy cursive scripts, Devanagari or regional-script lines, and handwritten notes. Never treat automated detection as a substitute for a quick final eye check."
+    ],
+    faqs: [
+      { q: "Does my Aadhaar or PAN photo get uploaded for OCR?", a: "No. Once the generic Tesseract.js English model loads into browser cache, every pixel of your ID image is scanned locally in browser RAM with zero server upload." },
+      { q: "Why should I also cover the QR code on a masked Aadhaar?", a: "Aadhaar QR codes encode your full unmasked data (name, address, DOB, and photograph). Covering the printed 12 digits while leaving the QR readable defeats the purpose of masking." },
+      { q: "Can someone remove the black box in Photoshop or brighten it?", a: "No. Solid Blackout paints pure opaque black pixels onto a flattened canvas export—there are no layers, transparency, or original pixels saved behind the rectangle." },
+      { q: "Why did OCR miss one digit on a glossy PVC card?", a: "Flash glare or slight tilt often breaks a 4-digit block into letters like O instead of 0. Simply drag a manual blackout box directly over any missed area on the canvas." },
+      { q: "Why does PNG look sharper than JPG for masked IDs?", a: "PNG is lossless and prevents JPEG compression ringing around sharp black blackout edges and small printed letters." }
+    ]
+  },
+  "increase-image-size-in-kb": {
+    slug: "increase-image-size-in-kb",
+    introParagraphs: [
+      "Government recruitment portals in India do not just enforce maximum upload sizes—they enforce strict minimum byte floors. It is remarkably common to scan a crisp black-ink signature or passport headshot, resize it accurately to 140 × 60 px or 200 × 230 px, and immediately hit an upload error demanding at least 10 KB or 20 KB while your clean file sits at 7.4 KB.",
+      "The imgtool.in Increase Image Size in KB tool solves that exact bottleneck cleanly inside your browser. Instead of forcing you to paste random shapes or blow up pixel dimensions past portal limits, it tries maximum clean JPEG quality and your requested DPI header (200, 300, or 600 DPI) first—and when fixed exam pixel limits still cap natural file size below the portal floor, offers standards-compliant JPEG COM (comment segment) padding to hit your target KB accurately.",
+      "Every file starts with genuine FF D8 FF JPEG headers, decodes flawlessly across Windows, macOS, Android, and server-side image libraries, and keeps your original portrait or signature crisp without unnecessary blurry upscaling."
+    ],
+    engineeringHeading: "Natural Quality Boost vs. Standards-Compliant JPEG COM Segments",
+    engineeringBody: [
+      "An official 200 × 230 px JPEG passport photo containing only 46,000 pixels naturally compresses to roughly 12–18 KB even near quality 98, because plain studio backdrops carry very little entropy. Forcing higher pixel dimensions would violate the portal's pixel check, leaving no natural way to cross a 20 KB floor using pixel data alone.",
+      "ISO/IEC 10918-1 (the JPEG specification) explicitly defines marker 0xFF 0xFE (COM — Comment Segment) for harmless ASCII metadata blocks inside valid JPEG bitstreams. When Exact Target mode is active, our binary writer inserts properly length-framed comment segments right after the SOI marker so total disk size reaches your requested KB cleanly while every pixel, color channel, and dimension remains byte-accurate and unblurred."
+    ],
+    steps: [
+      { title: "Upload your undersized JPG, PNG, or signature", detail: "Drop any small photo or scan (for example, an 8 KB signature or 13 KB passport headshot)." },
+      { title: "Pick an exam preset or enter target KB", detail: "Click quick brackets such as SSC Photo (20–50 KB), IBPS Signature (10–20 KB), UPSC Photo, or type any custom KB target between 5 and 2000 KB." },
+      { title: "Select Exact Target vs. Natural Pixels Only", detail: "Keep Exact Target enabled when pixel dimensions are fixed strictly by your portal; choose Natural Only if you prefer pure image data with optional upscaling." },
+      { title: "Pick DPI header & download JPG", detail: "Set 200 DPI or 300 DPI if required (e.g., PAN/passport rules), verify the live KB readout, and save your compliant JPEG." }
+    ],
+    specTable: {
+      caption: "Common Indian Exam Minimum-to-Maximum KB Brackets",
+      headers: ["Portal / Document", "Typical Photo Floor & Cap", "Typical Signature Bracket", "Recommended Target"],
+      rows: [
+        ["SSC (CGL / CHSL / MTS)", "20 KB – 50 KB", "10 KB – 20 KB", "32 KB photo / 15 KB sign"],
+        ["IBPS / SBI Banking", "20 KB – 50 KB (200×230 px)", "10 KB – 20 KB (140×60 px)", "30 KB photo / 15 KB sign"],
+        ["UPSC Civil Services", "20 KB – 300 KB", "20 KB – 300 KB", "60 KB photo / 35 KB sign"],
+        ["NEET / NTA Portals", "10 KB – 200 KB", "4 KB – 30 KB", "50 KB photo / 15 KB sign"],
+        ["PAN (NSDL / UTIITSL)", "Under 30–50 KB (213×213 px)", "Under 50–60 KB", "25 KB photo / 22 KB sign"]
+      ]
+    },
+    proTips: [
+      "Aim near the comfortable middle of any portal bracket—around 30 KB for a 20–50 KB slot—so differences between decimal KB (1000 B) and binary KiB (1024 B) calculators never trigger an edge rejection.",
+      "Always verify pixel dimensions stay locked to what the official notification asks for (leave Keep original pixel dimensions checked if you already sized pixels in Government Photo Resizer)."
+    ],
+    limitations: [
+      "Increasing a JPEG's file size in KB does not add real optical detail or restore a blurry camera shot. Its sole purpose is matching strict byte-floor validation rules on sharp, properly sized documents.",
+      "A tiny subset of custom web validators strip metadata segments before measuring file size. If a portal still reads the pre-padded byte count, uncheck Keep original dimensions and choose Natural Pixels Only to upscale cleanly within allowed dimension limits."
+    ],
+    faqs: [
+      { q: "Will raising a photo from 9 KB to 30 KB make it clearer or sharper?", a: "No. Byte size and optical detail are separate concepts. Raising KB avoids automated 'file too small' rejection errors without worsening your existing clarity." },
+      { q: "Are JPEG COM padded files safe and valid to open everywhere?", a: "Yes. Marker 0xFF 0xFE is part of the official JPEG standard. Windows Photos, macOS Preview, browsers, and PDF generators open padded files identically to regular JPEGs." },
+      { q: "My photo is currently 95 KB and I typed 30 KB—will this tool shrink it too?", a: "Yes. If Q99 overshoots your target KB, the tool automatically binary-searches quality downward to land safely at or just under your target." },
+      { q: "Does it keep exact 200×230 pixels for IBPS forms?", a: "Yes, as long as Keep original pixel dimensions remains checked." },
+      { q: "Why pick 300 DPI inside the dropdown?", a: "Certain print and PAN forms check the JFIF APP0 resolution header. Writing 300 DPI directly ensures both file size and header metadata pass inspection." }
+    ]
+  },
 };

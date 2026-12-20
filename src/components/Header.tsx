@@ -230,6 +230,17 @@ export function Header() {
             >
               Contact
             </Link>
+            <Link
+              href="/hi"
+              hrefLang="hi"
+              className={`px-2.5 py-2 rounded-lg text-[13.5px] font-medium transition-colors ${
+                pathname === "/hi"
+                  ? "text-[#0f6b56] dark:text-[#34d399] bg-[#f2efe9] dark:bg-[#23211e]"
+                  : "text-[#6f6960] dark:text-[#9e968b] hover:text-[#0f6b56] dark:hover:text-[#34d399]"
+              }`}
+            >
+              हिंदी
+            </Link>
           </nav>
 
           {/* Compact Utility Actions */}
@@ -287,6 +298,9 @@ export function Header() {
               </Link>
               <Link href="/contact" className="px-3 py-2 rounded-lg border border-[#e5e0d7] dark:border-[#2f2c27] text-center text-sm font-medium">
                 Contact
+              </Link>
+              <Link href="/hi" hrefLang="hi" className="col-span-2 px-3 py-2 rounded-lg border border-[#b9dfd3] dark:border-[#1f4d3f] bg-[#ebf4f1] dark:bg-[#132922] text-center text-sm font-semibold text-[#0f6b56] dark:text-[#34d399]">
+                हिंदी गाइड व टूल्स (/hi)
               </Link>
             </div>
 

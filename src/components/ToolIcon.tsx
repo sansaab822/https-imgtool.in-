@@ -12,6 +12,7 @@ import {
   FileImage,
   FilePlus2,
   FileSignature,
+  FileUp,
   Film,
   Gauge,
   Globe,
@@ -30,6 +31,7 @@ import {
   RotateCw,
   ScanFace,
   ScanLine,
+  ScanText,
   Scissors,
   ShieldCheck,
   SlidersHorizontal,
@@ -130,6 +132,10 @@ export function ToolIcon({ name, className = "w-5 h-5" }: { name: ToolIconKey; c
       return <Spline className={className} />;
     case "type":
       return <Type className={className} />;
+    case "scan-text":
+      return <ScanText className={className} />;
+    case "file-up":
+      return <FileUp className={className} />;
     default:
       return <Sparkles className={className} />;
   }

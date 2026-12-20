@@ -867,4 +867,49 @@ export const IMAGE_TOOL_GUIDES: Record<string, ToolGuideContent> = {
       { q: "Can I reorder slides before exporting?", a: "Yes, use the arrow controls beside the uploaded gallery thumbnails." }
     ]
   },
+  "compress-gif": {
+    slug: "compress-gif",
+    introParagraphs: [
+      "Animated GIFs are notoriously heavy because the format dates back to 1987 and stores uncompressed-quality LZW palette frames instead of modern inter-frame video prediction. A short five-second screen recording or reaction clip frequently swells to 8 MB or 15 MB, causing slow blog pages, rejected Discord or Slack uploads, and sluggish WhatsApp forwarding.",
+      "The imgtool.in GIF Compressor decodes every frame delta accurately right inside your browser using gifuct-js and rebuilds a compact binary GIF using gifenc. Instead of hiding behind a single vague quality slider, it puts the three levers that actually govern GIF file size directly in front of you: output width scaling, frame-rate skipping with timing preservation, and PnnQuant color palette reduction from 256 down to 16 colors.",
+      "Because decoding and re-encoding run locally in browser memory, confidential product walkthroughs, internal bug-report recordings, and personal clips never travel across any remote server."
+    ],
+    engineeringHeading: "How Frame Compositing, Timing Sums & Palette Quantization Work",
+    engineeringBody: [
+      "Many animated GIFs optimize earlier frames using partial rectangular delta patches combined with disposal code 2 (clear previous patch to transparent or background). A naive encoder that resizes raw patches independently leaves severe trailing artifacts and ghost boxes. Our decoder first renders every frame in sequence onto a full backing canvas so each snapshot holds clean composite pixels before resizing.",
+      "When you choose Half FPS or 1/3 FPS, skipped frame durations are mathematically added to the surviving predecessor frame rather than dropped. A three-second GIF plays for the exact same three seconds, just with fewer distinct frames to encode. Lowering the color palette from 256 colors to 64 or 32 switches from rgb565 to fast rgb444 quantization inside gifenc, clustering flat interface tones aggressively so LZW dictionary compression achieves far longer byte runs."
+    ],
+    steps: [
+      { title: "Drop your heavy .gif file", detail: "Select any animated GIF from disk or paste from clipboard. The decoder displays original byte weight, dimensions, and exact frame count immediately." },
+      { title: "Start by trimming width first", detail: "Reducing width from 100% down to 75% or 60% trims total pixel area exponentially (a 70% width produces 49% of the pixel area) with minimal perceived sharpness loss on mobile screens." },
+      { title: "Drop redundant frames if motion is gentle", detail: "Screen recordings captured at 25–30 fps rarely need every frame. Selecting Half FPS typically slashes another 35–45% while preserving exact total playback duration." },
+      { title: "Tighten palette colors & compare side by side", detail: "Pick 64 colors for crisp UI tutorials, dashboards, or memes, or 128–256 colors for smooth gradients and live-action video clips. Watch the live side-by-side preview before saving." }
+    ],
+    specTable: {
+      caption: "Practical GIF Compression Settings by Content Type",
+      headers: ["GIF Content Type", "Recommended Width", "Frame Skip", "Color Palette", "Visual Trade-Off"],
+      rows: [
+        ["Software / UI Bug Screencast", "60–75%", "Half FPS", "32–64 colors", "Text remains crisp; largest byte drop"],
+        ["Meme / Reaction Video Clip", "65–80%", "Half FPS", "64–128 colors", "Smooth motion with mild skin banding"],
+        ["Simple Flat Logo / Icon Loop", "80–100%", "All FPS", "16–32 colors", "Virtually lossless flat edges"],
+        ["High-Motion Cinema Scene", "50–65%", "1/3 FPS", "128 colors", "Noticeably softer cadence but hits chat caps"]
+      ]
+    },
+    proTips: [
+      "Adjust width before slashing colors to 16. Oversized 1200 px GIFs waste far more kilobytes on pixel volume than on extra palette entries.",
+      "If your original clip came from an already ultra-optimized GIF using LZW inter-frame transparency, the initial re-encode at 100% width and 256 colors can temporarily come out larger than the source. Lower width to 75% or switch to Half FPS to beat the original cleanly.",
+      "Need to extract one crisp still thumbnail instead of animating the clip? Pair this tool with Split Animated GIF into Frames to download individual lossless PNGs."
+    ],
+    limitations: [
+      "gifenc encodes opaque RGB palettes without temporal dithering, which excels on UI recordings, charts, memes, and flat illustrations, whereas photographic sunset gradients may show visible color banding below 64 colors.",
+      "Very long clips (over 250 HD frames) consume noticeable browser RAM during decoding and can take 10–25 seconds to re-quantize locally. On older mobile phones, resize or shorten the clip first."
+    ],
+    faqs: [
+      { q: "Does lowering the frame rate make my GIF play in fast-forward?", a: "No. Every time a frame is skipped, its millisecond delay is added onto the preceding kept frame, so the total loop duration stays strictly identical to the original animation." },
+      { q: "Why did 256 colors at 100% width occasionally produce a bigger file?", a: "Already-compressed GIFs often rely on tiny rectangular delta bounding boxes across frames. When re-encoded as full resized frames without delta stripping, pixel count can outweigh LZW savings until you reduce width, skip frames, or lower palette colors." },
+      { q: "Are animated GIFs uploaded to compress them?", a: "Never. Both gifuct-js binary decoding and gifenc LZW encoding execute completely inside your browser tab with zero server transmission." },
+      { q: "Should I use GIF or WebP/MP4 for a fast website blog?", a: "For modern websites, short muted MP4 or WebM video files routinely deliver 5 to 10 times smaller byte sizes than GIF at much smoother color depth. Use GIF mainly for chat apps, legacy email clients, GitHub README files, and documentation embeds that require universal inline autoplay." },
+      { q: "What palette size looks best for software screenshots?", a: "Start at 64 colors. Most interface screens use fewer than 40 dominant colors across backgrounds, buttons, and typography, so 64 keeps fonts legible while cutting LZW entropy steeply." }
+    ]
+  },
 };

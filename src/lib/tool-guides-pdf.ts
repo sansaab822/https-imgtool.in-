@@ -175,79 +175,88 @@ export const PDF_TOOL_GUIDES: Record<string, ToolGuideContent> = {
   "png-to-pdf": {
     slug: "png-to-pdf",
     introParagraphs: [
-      "High-contrast software screenshots, Figma mockups, transparent certificate stamps, and crisp text diagrams saved as PNG look blurry when converted loosely through JPEG-first workflows. Our PNG to PDF Converter embeds lossless PNG image streams cleanly inside crisp A4, Letter, or exact-fit PDF documents.",
-      "Reorder pages cleanly, choose margins and page orientation, and compile multi-page PDF packs right inside your browser without uploading sensitive product screens or financial dashboards."
+      "High-contrast software screenshots, Figma mockups, transparent certificate stamps, academic charts, and crisp text diagrams saved as PNG lose noticeable sharpness when routed through JPEG-first PDF workflows. Lossy 8x8 cosine transforms surround thin black letters and table rules with distracting mosquito noise and muddy grey ringing.",
+      "The imgtool.in PNG to PDF Converter embeds lossless PNG image streams cleanly inside crisp A4, US Letter, or exact-fit PDF documents right in your browser tab. Reorder pages effortlessly, set printable white margins or edge-to-edge scaling, and build multi-page PDF decks without uploading financial dashboards, software bug reports, or private certificates to any remote server.",
+      "Unlike desktop print-to-PDF drivers that silently resample colors or lock pages into rigid letter borders, this converter respects native pixel dimensions and lets you verify page ordering cleanly before saving."
     ],
     engineeringHeading: "Lossless Flate PNG Embedding Inside PDF Object Streams",
     engineeringBody: [
-      "`pdf-lib` embeds PNG streams natively (`embedPng`) with lossless Flate encoding and alpha channel integrity intact—compositing cleanly onto crisp white PDF pages without introducing fuzzy JPEG compression halos around tiny UI text or sharp table lines."
+      "Client-side pdf-lib embeds PNG streams natively via embedPng using lossless Flate (zlib) compression with full alpha channel integrity preserved. Transparent regions composite cleanly against pure white PDF paper backgrounds so logos and transparent signature overlays never turn black inside Adobe Reader or Chrome.",
+      "Because zero lossy quantization occurs during embedding, thin 1 px UI borders, QR modules, spreadsheet gridlines, and crisp source-code screenshots stay bit-for-bit faithful even when viewed at 200 percent zoom on high-DPI displays."
     ],
     steps: [
-      { title: "Select PNG screenshots or graphics", detail: "Load one or multiple PNG files from your computer." },
-      { title: "Order your pages", detail: "Arrange sequence cleanly for multi-page decks or proof packets." },
-      { title: "Choose A4, Letter, or Fit Page", detail: "Select clean borders or edge-to-edge Fit mode." },
-      { title: "Export lossless PDF", detail: "Download a sharp PDF document immediately." }
+      { title: "Select PNG screenshots, diagrams, or scans", detail: "Drop one or multiple PNG files (mixed JPG, WebP, or HEIC images are also accepted cleanly inside the same batch)." },
+      { title: "Arrange reading order visually", detail: "Use Move Up and Move Down controls to place title pages, invoices, or appendix screenshots in exact sequence." },
+      { title: "Choose A4, US Letter, or Fit to Image", detail: "Pick standard A4 (210 × 297 mm) for printing and government submissions, or Fit to Image for wide 16:9 presentation slides without white bars." },
+      { title: "Export lossless PDF locally", detail: "Generate and download a sharp, watermark-free PDF straight from browser memory." }
     ],
     specTable: {
-      caption: "PNG to PDF vs. JPG to PDF Guidance",
+      caption: "PNG to PDF vs. JPG to PDF Practical Selection",
       headers: ["Content Type", "Best Source", "Reason"],
       rows: [
         ["Software UI & Invoices", "PNG to PDF", "Sharp fonts & borders without JPEG compression ringing"],
+        ["QR Certificates & Charts", "PNG to PDF", "Clean module edges keep scanners reliable"],
         ["Camera Photos & Receipts", "JPG to PDF", "Much smaller file weight for photographic gradients"]
       ]
     },
     proTips: [
-      "Pick 'Fit to Image' when combining wide 16:9 presentation screenshots so tall A4 whitespace bars don't appear above and below slides.",
-      "If uploading 15 massive PNGs hits a strict portal KB cap, switch compression mode on or convert photographic pages with JPG to PDF."
+      "Pick Fit to Image when compiling wide 16:9 software screenshots or Figma presentation frames so tall A4 whitespace bars do not squeeze your diagrams tiny.",
+      "If combining 15 high-resolution screenshots pushes a multi-page PDF over an email attachment limit, compress photographic pages to JPG first or pass the finished PDF through Compress PDF.",
+      "Always keep original transparent signature PNGs cleanly white-backed inside PDFs before printing official agreement forms."
     ],
     limitations: [
-      "Lossless PNG embedding preserves exact quality, which yields larger PDF sizes on camera photographs than JPEG embedding."
+      "Lossless PNG embedding preserves exact quality, which yields substantially larger PDF sizes on camera photographs than JPEG embedding—switch photographic pages to JPG to PDF when file weight matters.",
+      "Embedded PNG images remain raster pixels rather than selectable text; if you need searchable PDF text layers, run dedicated OCR software after export."
     ],
     faqs: [
-      { q: "Are transparent areas in PNG turned black in the PDF?", a: "No, alpha channels composite smoothly onto clean white PDF pages." },
-      { q: "Can I add JPGs along with PNGs?", a: "Yes, mixed JPG/PNG/WebP batches compile cleanly." },
-      { q: "Does text inside PNG screenshots stay crisp?", a: "Yes, zero lossy JPEG blur is introduced." },
-      { q: "Are screenshots uploaded to a server?", a: "Never—compilation runs strictly locally in browser memory." },
-      { q: "Can I reorder slides before saving?", a: "Yes, use the reorder controls in the file list." }
+      { q: "Are transparent areas in PNG turned black in the PDF?", a: "No. Alpha channels composite smoothly onto crisp white PDF pages so transparent icons and signatures display cleanly." },
+      { q: "Can I mix JPGs along with PNGs in one PDF?", a: "Yes, mixed JPG, PNG, WebP, and HEIC batches compile cleanly into a single document." },
+      { q: "Does text inside PNG screenshots stay razor crisp?", a: "Yes, zero lossy JPEG blur or edge ringing is introduced during lossless Flate embedding." },
+      { q: "Are confidential screenshots uploaded to a server?", a: "Never—compilation runs strictly locally in browser memory using pdf-lib." },
+      { q: "Can I reorder pages before downloading?", a: "Yes, use the reorder controls in the uploaded file queue before exporting." }
     ]
   },
   "webp-to-pdf": {
     slug: "webp-to-pdf",
     introParagraphs: [
-      "Saving web receipts, digital art plates, or documentation figures often leaves you with `.webp` files that standard desktop PDF creators refuse to drag in. Our WebP to PDF Converter decodes modern `.webp` images automatically inside your browser and compiles them into clean, printable A4 or custom-fit PDF documents.",
-      "Arrange multiple WebP pages in order, pick safe printable margins, and export instantly with zero server transfers."
+      "Saving online order receipts, documentation diagrams, reference plates, or e-commerce graphics from modern browsers routinely drops .webp files into your Downloads folder. Unfortunately, built-in desktop print-to-PDF menus, older Microsoft Word releases, and traditional PDF mergers still refuse to accept raw WebP files.",
+      "The imgtool.in WebP to PDF Converter decodes modern .webp images automatically inside your browser RAM and compiles them into clean, printable A4, US Letter, or exact-fit PDF documents—handling transparency safely onto crisp white paper with zero server transfers.",
+      "Combine single receipts or multi-page WebP reference packs in exact reading order, preview margins, and export standards-compliant PDFs ready for Adobe Reader, Chrome, and office printers."
     ],
-    engineeringHeading: "Seamless Canvas Normalization From WebP to PDF Streams",
+    engineeringHeading: "Automatic Canvas Normalization From WebP to ISO 32000 PDF Streams",
     engineeringBody: [
-      "Because PDF specifications (`ISO 32000`) do not natively accept raw VP8/WebP image streams, browsers traditionally require manual format conversion first. Our tool automatically decodes WebP onto an in-memory Canvas, respects alpha transparency cleanly onto crisp white pages, and embeds compact JPEG/PNG streams directly into a standards-compliant PDF."
+      "Standard PDF specifications (ISO 32000) natively embed DCTDecode (JPEG) and FlateDecode (PNG/bitmap) image streams—they do not recognize raw VP8 or VP8L WebP payloads. Instead of forcing you through a separate converter first, our tool decodes each WebP frame through your browser's native image engine onto an in-memory Canvas, composites any alpha transparency cleanly onto solid #FFFFFF white, and writes valid PDF image objects directly via pdf-lib.",
+      "Because conversion runs strictly inside your local browser tab, banking confirmations, medical invoices, and private receipts downloaded in WebP format never leave your computer."
     ],
     steps: [
-      { title: "Drop one or more .webp images", detail: "Load web captures or graphic plates locally." },
-      { title: "Arrange sequence & layout", detail: "Choose A4, Letter, or Fit Image sizing plus optional margins." },
-      { title: "Generate PDF locally", detail: "Automatic WebP decoding and PDF assembly run seamlessly." },
-      { title: "Download printable PDF", detail: "Open in any PDF reader or print immediately." }
+      { title: "Drop one or more .webp images", detail: "Load web captures, receipts, or graphic plates straight from Downloads (mixed JPG and PNG files work alongside WebP too)." },
+      { title: "Arrange sequence & page layout", detail: "Move pages up or down, then choose A4, US Letter, or Fit to Image sizing plus optional safe print margins." },
+      { title: "Choose quality balance & compile", detail: "Browser memory handles WebP decoding and PDF object assembly smoothly in seconds." },
+      { title: "Download printable PDF", detail: "Save immediately and open cleanly inside Adobe Acrobat, Preview, Chrome, or Android PDF viewers." }
     ],
     specTable: {
-      caption: "WebP to PDF Encoding Modes",
-      headers: ["Quality Mode", "PDF Stream Used", "Best For"],
+      caption: "WebP to PDF Encoding & Layout Options",
+      headers: ["Quality / Layout Choice", "PDF Stream Used", "Best For"],
       rows: [
-        ["Balanced Compact (Default)", "High-quality JPEG stream", "Web articles, illustrations, multi-page packs"],
-        ["Sharp Lossless Graphics", "Lossless PNG stream", "UI diagrams, crisp text & line graphics"]
+        ["Balanced Compact (Default)", "High-quality JPEG stream", "Web articles, receipts, multi-page image packs"],
+        ["Sharp Lossless Graphics", "Lossless PNG stream", "UI diagrams, crisp text & line charts"],
+        ["Fit to Image Page Size", "Matches source ratio", "Wide infographics & screenshots without white bars"]
       ]
     },
     proTips: [
-      "Select 'Lossless PNG Embedding' if your WebP files are sharp software diagrams or crisp text tables.",
-      "Prefer Fit to Image when exporting wide infographics so text doesn't shrink awkwardly onto narrow portrait A4 paper."
+      "Select lossless PNG embedding whenever your WebP sources contain crisp black text tables, code blocks, or thin chart borders so edges stay halo-free.",
+      "Prefer Fit to Image for tall scrolling infographics or wide desktop charts so scaling onto narrow portrait A4 paper does not shrink labels past readability.",
+      "If you need standalone editable images instead of a PDF document, hop straight to WebP to JPG or WebP to PNG."
     ],
     limitations: [
-      "Animated `.webp` files embed their initial still frame into the PDF page."
+      "Animated .webp loops embed only their initial static frame into the generated PDF page, because standard printable PDFs represent fixed static sheets."
     ],
     faqs: [
-      { q: "Why don't built-in Windows/Mac tools let me merge WebP into PDF directly?", a: "PDF standards predate WebP and expect JPEG or Flate bitmap streams—our converter handles that translation invisibly in RAM." },
-      { q: "Are transparent WebP graphics supported?", a: "Yes, transparent regions render cleanly over crisp white PDF paper." },
-      { q: "Can I combine 10 WebP images into a single PDF?", a: "Yes, drop all files together and reorder pages before exporting." },
-      { q: "Is anything uploaded online?", a: "No, zero server uploads occur." },
-      { q: "Will my PDF open in Adobe Reader and Chrome?", a: "Yes, output adheres cleanly to standard PDF specifications." }
+      { q: "Why don't built-in Windows or Mac tools let me merge WebP into PDF directly?", a: "Core PDF standards predate Google's WebP format and expect JPEG or Flate bitmap streams—our converter handles that translation invisibly in RAM." },
+      { q: "Are transparent WebP graphics supported cleanly?", a: "Yes, transparent edges composite smoothly over crisp white PDF paper instead of filling solid black." },
+      { q: "Can I combine 10 WebP images into a single multi-page PDF?", a: "Yes, drop the whole batch together and reorder sequence before clicking export." },
+      { q: "Is anything uploaded to an external server?", a: "No, zero server uploads occur—even in Airplane Mode once loaded." },
+      { q: "Will my PDF open in Adobe Reader and government portals?", a: "Yes, output conforms cleanly to standard PDF specifications." }
     ]
   },
   "pdf-to-jpg": {
@@ -295,41 +304,44 @@ export const PDF_TOOL_GUIDES: Record<string, ToolGuideContent> = {
   "pdf-to-png": {
     slug: "pdf-to-png",
     introParagraphs: [
-      "When extracting architectural blueprints, financial spreadsheets, vector charts, or dense legal clauses from a PDF, JPEG compression creates noticeable fuzzy halos around thin lines and small serif fonts. Converting PDF to lossless PNG keeps every edge razor-sharp.",
-      "Our PDF to PNG Extractor renders pages locally via PDF.js at selectable `1×`, `2×`, or `3×` scale and exports pure lossless PNG files—individually or bundled in one ZIP archive.",
-      "Zero cloud upload—confidential contracts and engineering drawings never leave your system."
+      "When extracting architectural blueprints, financial spreadsheets, vector charts, academic equations, or dense legal clauses from a PDF, JPEG compression creates visible fuzzy halos around thin lines and small serif fonts. Converting PDF pages directly to lossless PNG keeps every glyph stem, dotted grid, and barcode module razor sharp.",
+      "The imgtool.in PDF to PNG Extractor renders PDF pages locally inside your browser using Mozilla PDF.js at selectable 1×, 2×, or 3× resolution scale and exports pure lossless PNG files—individually or bundled cleanly in one ZIP archive.",
+      "Because rendering happens purely on your own CPU and canvas memory, confidential engineering drawings, board decks, tax schedules, and signed contracts never travel across any remote network."
     ],
-    engineeringHeading: "Zero-Artifact Vector-to-PNG Rasterization",
+    engineeringHeading: "Zero-Artifact Vector-to-PNG Rasterization via Local PDF.js",
     engineeringBody: [
-      "Because PNG compresses flat runs of pure white paper and sharp crisp black glyphs via lossless DEFLATE (`zlib`) rather than 8×8 cosine lossy quantization, text-heavy PDF pages often look dramatically cleaner in PNG—and occasionally even take *fewer* bytes than high-quality JPEGs on pure line-art diagrams."
+      "PDF pages store mathematical Bezier paths, TrueType glyphs, and crisp vector strokes that scale infinitely inside a PDF viewer. Our local Web Worker interprets each page onto a scaled high-DPI canvas viewport and writes lossless DEFLATE (zlib) PNG output without applying 8×8 cosine lossy quantization.",
+      "Because pure flat white backgrounds and sharp black lettering compress efficiently under lossless dictionary coding, text-heavy invoice or blueprint PDF pages routinely look dramatically cleaner in PNG—and occasionally even produce smaller byte totals than high-quality JPEGs on crisp monochrome line art."
     ],
     steps: [
-      { title: "Open your PDF locally", detail: "Load reports, schematics, or invoices inside browser memory." },
-      { title: "Pick Render Scale (2× or 3×)", detail: "Higher scales capture razor-sharp fine lines and small text footnotes." },
-      { title: "Preview rendered PNG pages", detail: "Inspect every page cleanly on screen." },
-      { title: "Download PNG or Batch ZIP", detail: "Save single pages or bundle every page into one ZIP." }
+      { title: "Open your PDF locally", detail: "Load reports, schematics, certificates, or invoices directly inside browser memory (zero upload wait)." },
+      { title: "Pick Render Scale (1×, 2×, or 3×)", detail: "Choose 2× (~144 DPI) for sharp screens and slides, or 3× (~216 DPI) for fine architectural footnotes and print layouts." },
+      { title: "Preview rendered PNG pages", detail: "Inspect every converted page thumbnail live before downloading." },
+      { title: "Download individual PNGs or Batch ZIP", detail: "Save just Page 3 on its own, or bundle the entire sequence neatly inside one ZIP archive." }
     ],
     specTable: {
       caption: "PDF to PNG vs. PDF to JPG Selection Guide",
       headers: ["PDF Content", "Best Output", "Reason"],
       rows: [
         ["Charts, Floor Plans, Code, Invoices", "PNG", "Crisp vector lines without JPEG fuzz around text"],
+        ["QR Certificates & Barcode Labels", "PNG", "Clean square modules keep scanners effortless"],
         ["Photo Brochures & Magazines", "JPG", "Much smaller file weight on photographic spreads"]
       ]
     },
     proTips: [
-      "Use `3×` PNG when exporting CAD schematics, floor plans, or QR certificates for presentation decks.",
-      "If output PNGs feel too big for email, pass them through PNG to WebP or PNG to JPG afterward."
+      "Use 3× PNG whenever extracting CAD schematics, floor plans, or QR certificates headed into slide decks or technical docs.",
+      "Need to extract a single page cleanly AND then redact a private ID or phone number? Export 3× PNG here and drop it straight into Auto ID Redactor for irreversible solid blackout.",
+      "If output PNGs feel too heavy for embedding on a blog page, pass them through PNG to WebP afterward—our lab test cut a crisp 45.5 KB graphic down to 25.1 KB losslessly in WebP."
     ],
     limitations: [
-      "Multi-page photo brochures exported at 3× PNG produce large files; choose PDF to JPG for photographic booklets."
+      "Multi-page photographic brochures exported at 3× PNG create large files (several megabytes per page) because camera grain resists lossless DEFLATE coding; switch to PDF to JPG for photo booklets."
     ],
     faqs: [
       { q: "Why do text and diagrams look sharper in PNG than JPG?", a: "PNG uses lossless compression, avoiding the mosquito-noise artifacts JPEG leaves around sharp black letters on white paper." },
-      { q: "Are my PDFs uploaded anywhere?", a: "No—Mozilla PDF.js executes locally inside your browser." },
-      { q: "Can I extract just Page 3 as PNG?", a: "Yes, click the individual Download PNG button under Page 3 after rendering." },
-      { q: "Does it preserve page background color?", a: "Standard PDF white paper renders crisp white so pages appear properly across dark and light viewers." },
-      { q: "Can I extract all 15 pages at once?", a: "Yes, use 'Download All as ZIP'." }
+      { q: "Are my PDFs uploaded anywhere?", a: "No—Mozilla PDF.js executes locally inside your browser tab." },
+      { q: "Can I extract just Page 3 as PNG?", a: "Yes, click the individual Download PNG button directly underneath Page 3 after rendering." },
+      { q: "Does it preserve page background color?", a: "Standard PDF white paper renders crisp white so pages appear reliably across dark and light viewers." },
+      { q: "Can I extract all 15 pages at once?", a: "Yes, click Download All as ZIP once rendering finishes." }
     ]
   },
   "compress-pdf": {

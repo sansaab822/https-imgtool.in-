@@ -22,7 +22,14 @@ import { TOOLS_REGISTRY } from "@/lib/tools-registry";
 export const metadata: Metadata = {
   title: "imgtool.in — Free Online Photo, ID & PDF Tools Without Uploading",
   description: SITE.description,
-  alternates: { canonical: `${SITE.url}/` },
+  alternates: {
+    canonical: `${SITE.url}/`,
+    languages: {
+      en: `${SITE.url}/`,
+      hi: `${SITE.url}/hi`,
+      "x-default": `${SITE.url}/`,
+    },
+  },
   openGraph: {
     title: "imgtool.in — Free Photo, ID & PDF Tools Without Uploading",
     description: SITE.description,
@@ -51,6 +58,8 @@ const DIRECTORY_COLUMNS = [
       { label: "Compress Image", href: "/image-compressor" },
       { label: "Compress to 50 KB", href: "/compress-image-to-50kb" },
       { label: "Compress to 100 KB", href: "/compress-image-to-100kb" },
+      { label: "Increase Size in KB", href: "/increase-image-size-in-kb" },
+      { label: "GIF Compressor", href: "/compress-gif" },
       { label: "Resize Image", href: "/image-resizer" },
       { label: "Crop & Straighten", href: "/crop-image" },
       { label: "Bulk Rename Images", href: "/rename-image" },
@@ -63,6 +72,7 @@ const DIRECTORY_COLUMNS = [
       { label: "PAN Card Photo & Sign", href: "/pan-card-photo" },
       { label: "Govt Exam Photo Resizer", href: "/government-photo-resizer" },
       { label: "Aadhaar A4 Print Sheet", href: "/aadhaar-card-print-setting-a4" },
+      { label: "Auto ID Redactor (OCR)", href: "/auto-id-redactor" },
       { label: "Signature PNG Cleaner", href: "/signature-to-transparent-png" },
       { label: "300 DPI Header Editor", href: "/image-dpi-converter" },
     ],
@@ -87,6 +97,7 @@ const DIRECTORY_COLUMNS = [
       { label: "EXIF & GPS Viewer", href: "/image-metadata-viewer" },
       { label: "AES-256 Photo Locker", href: "/protect-image" },
       { label: "QR Generator & Scanner", href: "/qr-code-generator" },
+      { label: "हिंदी गाइड (Hindi Hub)", href: "/hi" },
     ],
   },
 ];
@@ -98,7 +109,7 @@ const HOME_FAQS = [
   },
   {
     q: "Is there a watermark, sign-up wall, or daily file limit?",
-    a: "Never. All 59 utilities are free to use without creating an account, and downloads have no watermarks or artificial countdown timers.",
+    a: `Never. All ${TOOLS_REGISTRY.length} utilities are free to use without creating an account, and downloads have no watermarks or artificial countdown timers.`,
   },
   {
     q: "How does Blur differ from Solid Blackout when hiding ID details?",
