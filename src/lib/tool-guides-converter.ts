@@ -479,4 +479,49 @@ export const CONVERTER_TOOL_GUIDES: Record<string, ToolGuideContent> = {
       { q: "Do photos stay private on my device?", a: "Yes. All encoding runs inside your browser with zero server upload." }
     ]
   },
+  "png-to-ico": {
+    slug: "png-to-ico",
+    introParagraphs: [
+      "Renaming a square 512×512 PNG file to favicon.ico does not create a valid Windows or browser icon—it leaves mismatched magic headers that legacy parsers, bookmark managers, and search crawlers often reject or blur down to muddy pixels in 16×16 desktop tabs.",
+      "The imgtool.in PNG to ICO Converter wraps multiple crisply resampled PNG layers (your choice of 16, 32, 48, 64, 128, and 256 px) inside a real binary ICONDIR .ico container right in browser memory. Preview how your icon looks simultaneously inside both light and dark browser tabs before downloading.",
+      "You can adjust outer padding, add subtle rounded corners or a solid background behind transparent marks, and grab either a single favicon.ico or a complete ZIP bundle containing every individual PNG layer."
+    ],
+    engineeringHeading: "Genuine Binary ICONDIR Headers With Multi-Layer PNG Payloads",
+    engineeringBody: [
+      "A valid ICO binary begins with a 6-byte ICONDIR header (00 00 01 00 plus the little-endian layer count), followed by 16-byte directory entries specifying each frame's pixel width, height, color depth (32 bpp), byte length, and exact data offset.",
+      "Modern Windows, macOS, Chrome, Firefox, Edge, and Googlebot natively decode PNG-compressed frames inside ICO containers. Packing dedicated 16×16, 32×32, and 48×48 frames ensures small tabs stay sharp without forcing downscalers to crunch a massive 512 px graphic on the fly."
+    ],
+    steps: [
+      { title: "Upload your square logo or PNG", detail: "Supports transparent PNG, crisp SVG logos, JPG, and WebP locally without uploading." },
+      { title: "Choose embedded ICO layers", detail: "Keep 16, 32, and 48 px selected at minimum for desktop tabs and Google Search 48 px multiple compliance; add 64/128/256 px for Windows desktop shortcuts." },
+      { title: "Tune padding, corners & backdrop", detail: "Adjust padding (0–24%) and optionally paint a solid background color if a dark mark vanishes against dark browser tabs." },
+      { title: "Preview tabs & download .ICO or ZIP", detail: "Inspect both light and dark browser tab previews live, then save favicon.ico straight into your site root." }
+    ],
+    specTable: {
+      caption: "Which ICO Layer Sizes Each Platform Actually Uses",
+      headers: ["Layer Size", "Primary Use", "Recommended?"],
+      rows: [
+        ["16 × 16 px", "Desktop browser tabs & bookmarks bar", "Essential"],
+        ["32 × 32 px", "High-DPI Retina tabs & Windows taskbar", "Essential"],
+        ["48 × 48 px", "Google Search mobile snippet thumbnail", "Essential (48 px multiple)"],
+        ["64 / 128 px", "Windows File Explorer large icon views", "Optional for desktop apps"],
+        ["256 × 256 px", "Windows shortcut / Electron app icons", "Optional (adds file weight)"]
+      ]
+    },
+    proTips: [
+      "Keep favicon artwork simple with bold shapes—tiny taglines and thin hairline strokes dissolve into unreadable dots at 16 × 16 px.",
+      "If your brand logo uses black ink with a transparent background, switch Background to Solid white or a soft brand tile so dark-mode tabs keep it visible.",
+      "Need apple-touch-icon.png (180 px) and Android manifest PNGs (192/512 px) too? Open our Favicon & App Icon Pack right after testing your ICO."
+    ],
+    limitations: [
+      "Microsoft .ico specification represents square icons up to 256 × 256 px (stored as byte 0 in the directory header). Non-square logos are automatically fitted cleanly inside square layers without stretching."
+    ],
+    faqs: [
+      { q: "Why does Google Search require 48 px multiples for favicons?", a: "Google recommends square favicons sized in multiples of 48 px (48×48, 96×96, 144×144, or crisp vector SVG) so mobile search snippets render sharply without upscaling blur." },
+      { q: "Is this a real binary .ico or just a renamed PNG?", a: "It is a 100% genuine multi-layer binary ICONDIR .ico container verifiable with any hex editor or desktop icon inspector." },
+      { q: "Does converting PNG to ICO preserve transparent corners?", a: "Yes! Leaving Background set to Transparent preserves full 32-bit RGBA transparency across every embedded layer." },
+      { q: "How big should favicon.ico be for fast loading?", a: "A clean 16/32/48 px ICO typically weighs just 2 KB to 12 KB—skip 256 px unless building a Windows desktop app." },
+      { q: "Where do I put favicon.ico on my website?", a: "Drop it straight inside your public web root (so https://yourdomain.com/favicon.ico serves HTTP 200) and link rel=\"icon\" with sizes=\"any\" inside your HTML head." }
+    ]
+  },
 };

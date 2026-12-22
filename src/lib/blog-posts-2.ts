@@ -64,43 +64,59 @@ export const BLOG_POSTS_PART_2: BlogArticle[] = [
     category: "Formats & Web",
     publishedAt: "2026-07-08",
     updatedAt: "2026-12-20",
-    readingMinutes: 6,
+    readingMinutes: 8,
     author: "Sandeep Singh",
     authorRole: "Founder & Developer, imgtool.in",
     coverImage: "/images/editorial/phone.jpg",
     coverAlt: "Person outdoors holding a smartphone in landscape mode photographing sunlit terracotta arches",
-    summary: "iPhones capture crisp half-size photos in HEIC format — right until you plug into a Windows PC or try uploading a document snapshot to a college portal.",
+    summary: "iPhones capture crisp half-size photos in HEIC format — right until you plug into a Windows PC or try uploading a document snapshot to a college portal. Here is why it happens, how to switch future captures off, and how to convert existing batches locally without cloud queues.",
     keyTakeaways: [
       "HEIC wraps H.265/HEVC intra-frame compression plus portrait depth maps, saving roughly half the phone storage of standard JPEG.",
       "Outside Apple devices, many government, HR, and university portals reject .heic extensions immediately.",
-      "Switching iOS Camera Formats to 'Most Compatible' fixes future photos; use local WebAssembly conversion for folders you already shot."
+      "Switching iOS Camera Formats to 'Most Compatible' fixes future photos automatically; use local WebAssembly conversion for folders you already shot.",
+      "Always inspect metadata and orientation afterward—renaming photo.heic to photo.jpg never works because magic bytes stay incompatible."
     ],
     sections: [
       {
-        heading: "Why Apple Left JPEG Behind",
+        heading: "Why Apple Left JPEG Behind (And Where It Still Breaks)",
         paragraphs: [
-          "Starting with iOS 11, Apple adopted High Efficiency Image Container (.heic) to store 10-bit color ranges, Live Photo stills, and portrait depth data inside dramatically smaller files. For everyday iPhone storage and iCloud backups, that trade-off works wonderfully.",
-          "The friction only shows up when files leave Apple's ecosystem. Windows machines often ask for a paid codec store add-on just to show thumbnails, and older web upload forms hardcode an allowlist of .jpg and .png only."
+          "Starting with iOS 11, Apple adopted High Efficiency Image Container (.heic) to store 10-bit color ranges, Live Photo stills, burst sequences, and portrait depth maps inside dramatically smaller files. For everyday iPhone storage and iCloud backups, that trade-off works wonderfully—cutting a 4 MB camera roll photo roughly in half with cleaner gradient transitions.",
+          "The friction only shows up the moment files leave Apple's ecosystem. Windows laptops frequently prompt for a paid codec store extension just to preview thumbnails, older Android receivers mis-handle shared attachments, and virtually every Indian exam portal, job board, and university form hardcodes an allowlist accepting .jpg and .png only."
         ],
         image: {
           src: "/images/blog/heic-to-jpg-compatibility.jpg",
           alt: "Flow diagram illustrating client-side conversion from iPhone HEIC photos to standard JPG for Windows, Android, and portals",
           caption: "Decoding HEIC directly inside browser RAM keeps private family photos off third-party conversion servers."
+        },
+        table: {
+          headers: ["Property", "iPhone HEIC (.heic)", "Standard JPG (.jpg)"],
+          rows: [
+            ["Typical 12 MP Size", "1.4 – 2.2 MB", "2.5 – 4.2 MB (Q90–92)"],
+            ["Windows / Linux Native Support", "Needs codec extension", "Built-in everywhere"],
+            ["Exam & Passport Portals", "Almost always rejected", "Universally accepted"],
+            ["Color Depth & HDR Metadata", "10-bit + depth map", "8-bit universal sRGB"]
+          ]
         }
       },
       {
         heading: "Stop New Captures From Saving HEIC vs. Converting Old Batches",
         paragraphs: [
-          "If you regularly upload phone photos onto office portals or Windows laptops, open iPhone Settings → Camera → Formats and switch from High Efficiency to Most Compatible. Every new photo saves directly as standard JPEG from then on.",
-          "For existing folders of AirDropped or backed-up HEIC pictures, use our HEIC to JPG converter. It runs a WebAssembly HEVC decoder directly in your tab, strips Apple sidecar headaches, and packages converted 92% sRGB JPEGs into one downloadable ZIP without uploading personal photos anywhere."
+          "If you regularly upload phone photos onto office portals, WhatsApp Web, or Windows laptops, open iPhone Settings → Camera → Formats and switch from High Efficiency to Most Compatible. Every new photo saves directly as standard JPEG from then on (and video switches cleanly to universal H.264).",
+          "For existing folders of AirDropped or iCloud-downloaded HEIC pictures, use our local HEIC to JPG converter. It runs a WebAssembly HEVC decoder directly in your browser tab, flattens Apple orientation flags permanently upright, and packages converted 92% sRGB JPEGs into one downloadable ZIP without uploading personal family albums anywhere. If you plan to edit or remove backgrounds afterward, choose HEIC to PNG first to avoid double-lossy compression."
         ],
         callout: {
-          title: "Quick iPhone Safari note",
-          body: "When uploading straight from Apple Photos inside Safari, iOS automatically transcodes HEIC to JPEG in most standard file pickers unless you explicitly tap Options → Current format."
+          title: "Quick iPhone Safari & AirDrop note",
+          body: "When uploading straight from Apple Photos inside Safari, iOS automatically transcodes HEIC to JPEG in most standard file pickers unless you explicitly tap Options → Current format. AirDrop and cloud drive sync often preserve the raw .heic container, which is why desktop transfers fail more often than phone uploads."
         }
+      },
+      {
+        heading: "Converting HEIC Safely Before Submitting Exam or KYC Forms",
+        paragraphs: [
+          "Do not rename IMG_2041.heic manually to IMG_2041.jpg—its underlying binary container remains HEIF, so automated portals immediately bounce it with 'Invalid file format.' After converting genuinely to JPEG, if you still need strict 20–50 KB limits or 300 DPI headers, drop the new JPG straight into Exam & Visa File Compliance Checker to verify magic bytes, dimensions, and KB limits before submission."
+        ]
       }
     ],
-    relatedToolSlugs: ["heic-to-jpg", "heic-to-png", "image-converter", "compress-image-to-50kb"]
+    relatedToolSlugs: ["heic-to-jpg", "heic-to-png", "image-converter", "exam-file-checker"]
   },
   {
     slug: "passport-photo-sizes-by-country-india-us-uk-schengen",
@@ -471,45 +487,71 @@ export const BLOG_POSTS_PART_2: BlogArticle[] = [
   },
   {
     slug: "aadhaar-pan-document-printing-a4-layout-guide",
-    title: "Printing Front & Back IDs to Exact Credit-Card Size on One A4 Sheet",
-    seoTitle: "Aadhaar, PAN & Voter ID Exact CR80 Print Layout on A4 (300 DPI) | imgtool.in",
-    seoDescription: "Avoid stretched half-page ID printouts in Word. Format exact 85.6 × 54 mm CR80 front/back cards onto one calibrated 300 DPI A4 sheet locally.",
+    title: "Aadhaar Card Print Size on A4 (85.6 × 54 mm Exact Width & Height Guide)",
+    seoTitle: "Aadhaar Card Print Size on A4 — Exact Width & Height (85.6×54 mm, 300 DPI) | imgtool.in",
+    seoDescription: "Exact Aadhaar (Aadhar) card print size width and height in mm, cm, inches & 300 DPI pixels on A4 paper (210×297 mm) — plus local e-Aadhaar unlock, KYC mask & lamination tips.",
     category: "Exam & ID Guides",
     publishedAt: "2026-10-19",
-    updatedAt: "2026-12-20",
-    readingMinutes: 6,
+    updatedAt: "2026-12-23",
+    readingMinutes: 8,
     author: "Sandeep Singh",
     authorRole: "Founder & Developer, imgtool.in",
     coverImage: "/images/blog/aadhaar-a4-print-layout.jpg",
     coverAlt: "Technical diagram showing exact 85.6 by 54 mm front and back ID card positioning with cut guides on an A4 sheet",
-    summary: "Pasting an e-Aadhaar screenshot into MS Word almost always prints a stretched giant card that misses your laminating pouch. Exact CR80 millimeter math fixes it on the first sheet.",
+    summary: "Pasting an e-Aadhaar screenshot into MS Word almost always prints a stretched giant card that misses your laminating pouch. Exact ISO CR80 millimeter math—paired with 100% Actual Size printing—gets every Aadhaar, PAN, and Voter ID right on the first A4 sheet.",
     keyTakeaways: [
-      "Standard ID cards (Aadhaar PVC, PAN, Voter ID, debit cards) measure 85.60 × 53.98 mm (ISO/IEC 7810 ID-1 CR80).",
-      "At 300 DPI, CR80 maps to 1011 × 638 px inside a 2480 × 3508 px A4 sheet.",
-      "Always print with Scale set to 100% (Actual Size) — never 'Fit to Printable Area'."
+      "Standard wallet ID cards (Aadhaar PVC, PAN, Voter ID, debit cards) measure exactly 85.60 × 53.98 mm (3.37 × 2.13 inches, ISO/IEC 7810 ID-1 CR80).",
+      "At 300 DPI print density, each side equals 1011 × 638 px inside a 2480 × 3508 px A4 sheet (210 × 297 mm).",
+      "Always print with Scale set to 100% (Actual Size) — never 'Fit to Printable Area' or 'Shrink Oversized Pages'.",
+      "Always mask the first 8 digits AND cover the QR code when printing shared KYC copies for hotels or brokers."
     ],
     sections: [
       {
+        heading: "Exact Aadhaar (Aadhar) Card Print Dimensions — Table Reference",
+        paragraphs: [
+          "Whether you call it Aadhaar or Aadhar, every Indian PVC smart card, PAN card, Voter ID, and debit card shares the universal international CR80 wallet size (ISO/IEC 7810 ID-1). If you print with custom margins inside MS Word, LibreOffice, or Photoshop, enter these exact measurements directly:"
+        ],
+        table: {
+          headers: ["Unit", "Card Width × Height", "Full A4 Sheet Size"],
+          rows: [
+            ["Millimeters (mm)", "85.6 × 54.0 mm", "210 × 297 mm"],
+            ["Centimeters (cm)", "8.56 × 5.40 cm", "21.0 × 29.7 cm"],
+            ["Inches (in)", "3.37 × 2.13 in", "8.27 × 11.69 in"],
+            ["Pixels @ 300 DPI", "1011 × 638 px (each side)", "2480 × 3508 px"],
+            ["Pixels @ 200 DPI", "674 × 425 px (each side)", "1654 × 2339 px"]
+          ]
+        }
+      },
+      {
         heading: "Why Screenshots Print Twice as Large in MS Word",
         paragraphs: [
-          "Windows screenshots default to 96 DPI metadata. Paste a high-resolution card screenshot straight into Word and the layout engine guesses its physical width from pixels ÷ 96 — routinely inflating a wallet-sized card across half the page.",
-          "Using an actual 300 DPI A4 canvas (2480 × 3508 px) locks both front and back cutouts straight to 85.6 × 54 mm (1011 × 638 px each) with faint corner crop marks ready for clean scissor cuts."
+          "Windows screenshots and browser PDF snapshots default to 96 DPI display metadata. Paste a high-resolution card crop straight into Word or Paint and the print engine guesses its physical width from pixels ÷ 96—routinely inflating a wallet-sized card across half the A4 page so it refuses to slide into standard 95 × 65 mm laminating pouches.",
+          "Using a calibrated 300 DPI A4 canvas (2480 × 3508 px) locks both front and back cutouts straight to 85.6 × 54 mm (1011 × 638 px each) with faint corner crop marks so scissors land cleanly every time. It also lets you arrange 1, 2, or 4 identical card sets onto a single sheet to save photo paper at print shops."
         ]
       },
       {
-        heading: "Three-Step Local Print Workflow",
+        heading: "Complete Local Print Workflow (Zero Cloud Uploads)",
         paragraphs: [
-          "1. If you are working from a password-locked e-Aadhaar PDF, remove the open password locally in PDF Unlock using your own UIDAI password (first four uppercase letters of your name + birth year), or extract crisp page images with PDF to JPG.",
-          "2. Place Front and Back crops into Aadhaar A4 Print Layout, check spacing, and download your calibrated 300 DPI A4 PNG/PDF directly from browser memory.",
-          "3. In your printer dialog, select Paper Size = A4 and Scale = 100% / Actual Size. If you plan to store backup ID scans on a drive afterward, encrypt them offline using our AES-256 Photo Locker."
+          "Because e-Aadhaar PDFs contain your unmasked number, full home address, date of birth, and photograph, never upload them to remote PDF converters. Everything runs cleanly inside your browser tab in three steps:"
+        ],
+        bullets: [
+          "Step 1 (Direct e-Aadhaar Unlock & Auto-Split): Open our Aadhaar Card A4 Print Setting tool and drop your password-locked e-Aadhaar PDF directly (password format: first four uppercase letters of your name + birth year, e.g. SAND1995). It unlocks and splits Front & Back strips automatically in RAM.",
+          "Step 2 (Optional Masking & KYC Watermark): For hotel check-ins, SIM KYC, or brokers, toggle Mask First 8 Digits and add a subtle diagonal purpose watermark (for example, 'For SIM Verification Only — 23 Dec 2026'). Remember to cover the QR code manually if sharing a masked Aadhaar online!",
+          "Step 3 (Print at Exact 100% Scale): Download your calibrated 300 DPI A4 sheet. In your printer dialog, pick Paper Size = A4 and Scale = 100% / Actual Size — turn OFF 'Fit to Page', which shrinks cards by 3–5%."
         ],
         image: {
           src: "/images/editorial/docs.jpg",
           alt: "Overhead flatlay of blank A4 paper sheets, ruler, glasses, and pen on an oak desk",
-          caption: "Measuring output against a ruler once confirms your printer driver kept 100% Actual Size scaling."
+          caption: "Checking one printout against a physical ruler once confirms your printer driver kept 100% Actual Size scaling."
         }
+      },
+      {
+        heading: "Troubleshooting Slightly Shrunk Cards & Blurry QR Codes",
+        paragraphs: [
+          "If your printed card measures 81–82 mm instead of 85.6 mm, your printer driver almost certainly shrunk the A4 page to respect non-printable ink margins. Open More Settings → Scale → Custom 100% in Chrome or select Actual Size inside Adobe Reader. Always print on matte or glossy photo paper at High Quality so the dense micro-QR code scans effortlessly with verification apps—and encrypt any backup ID scans stored on USB drives using our offline AES-256 Photo Locker."
+        ]
       }
     ],
-    relatedToolSlugs: ["aadhaar-card-print-setting-a4", "pdf-password-remover", "pdf-to-jpg", "protect-image"]
+    relatedToolSlugs: ["aadhaar-card-print-setting-a4", "auto-id-redactor", "pdf-password-remover", "protect-image"]
   }
 ];

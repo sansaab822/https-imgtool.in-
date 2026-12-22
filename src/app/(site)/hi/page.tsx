@@ -264,6 +264,21 @@ export default function HindiHubPage() {
 
       {/* Useful Extra Links */}
       <section className="flex flex-wrap gap-3 pt-2 border-t border-[#e5e0d7] dark:border-[#2f2c27] text-sm">
+        <Link href="/hi/aadhaar-card-print-size-a4" className="rounded-lg border border-[#b9dfd3] dark:border-[#1f4d3f] bg-[#ebf4f1] dark:bg-[#132922] px-3.5 py-2 font-semibold text-[#0f6b56] dark:text-[#34d399]">
+          आधार A4 प्रिंट साइज गाइड
+        </Link>
+        <Link href="/photo-and-signature-joiner" className="rounded-lg border border-[#d8d3ca] dark:border-[#2f2c27] px-3.5 py-2 hover:border-[#0f6b56]">
+          फोटो + सिग्नेचर जॉइनर
+        </Link>
+        <Link href="/handwritten-declaration-resizer" className="rounded-lg border border-[#d8d3ca] dark:border-[#2f2c27] px-3.5 py-2 hover:border-[#0f6b56]">
+          IBPS डिक्लेरेशन व थंब
+        </Link>
+        <Link href="/exam-file-checker" className="rounded-lg border border-[#d8d3ca] dark:border-[#2f2c27] px-3.5 py-2 hover:border-[#0f6b56]">
+          फ़ाइल पास/फ़ेल चेकर
+        </Link>
+        <Link href="/sign-pdf" className="rounded-lg border border-[#d8d3ca] dark:border-[#2f2c27] px-3.5 py-2 hover:border-[#0f6b56]">
+          PDF साइन करें
+        </Link>
         <Link href="/compress-gif" className="rounded-lg border border-[#d8d3ca] dark:border-[#2f2c27] px-3.5 py-2 hover:border-[#0f6b56]">
           GIF कंप्रेसर
         </Link>

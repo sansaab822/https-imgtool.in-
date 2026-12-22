@@ -470,4 +470,46 @@ export const PDF_TOOL_GUIDES: Record<string, ToolGuideContent> = {
       { q: "Does it work on phone browsers?", a: "Yes, works seamlessly on Android Chrome, iOS Safari, and desktop browsers." }
     ]
   },
+  "sign-pdf": {
+    slug: "sign-pdf",
+    introParagraphs: [
+      "Signing a job offer letter, apartment rental agreement, vendor invoice, or school consent form should not force you to print paper, hunt down a scanner, or upload a confidential legal PDF to a cloud e-signature app that demands an account after two documents.",
+      "The imgtool.in Sign PDF tool lets you place your handwritten signature, initials, or date stamp directly onto any PDF page inside local browser memory. Create your signature in three flexible ways—draw smoothly with a mouse or finger, type a clean italic serif signature, or snap a phone photo of your real ink signature on paper and let our shadow cleaner turn the paper background completely transparent.",
+      "Because rendering uses Mozilla PDF.js and saving embeds PNG image objects structurally via pdf-lib, existing vector text, fonts, and hyperlinks remain crisp and searchable, with zero uploads, zero signup walls, and zero watermarks."
+    ],
+    engineeringHeading: "Local PDF.js Coordinate Mapping & Structural pdf-lib Embedding",
+    engineeringBody: [
+      "Web browsers position draggable DOM overlays from the top-left corner of the page, while the PDF coordinate system (ISO 32000) measures from the bottom-left corner in PostScript points (72 pt per inch). Our exporter converts every placed signature's normalized ratio directly onto exact bottom-left PDF coordinates so placement matches your preview cleanly across A4, US Letter, and custom-sized pages.",
+      "Rather than flattening the whole contract into fuzzy JPEG screenshots, pdf-lib embeds only the transparent PNG signature layer and crisp Helvetica Bold date text right on top of the untouched original PDF page stream—preserving text selectability, legal legibility, and lean file weight."
+    ],
+    steps: [
+      { title: "Open any unlocked PDF locally", detail: "Drop your offer letter, rental agreement, invoice, or form. Password-protected PDFs can be unlocked locally first using PDF Unlock." },
+      { title: "Create your signature (Draw, Type, or Photo)", detail: "Pick ink color, then draw on the pad, type your name, or upload a phone photo of real ink on paper for automatic transparent background extraction." },
+      { title: "Place, drag & scale onto any page", detail: "Switch pages with the arrows, click Place on Page, drag the signature box onto the signature line, adjust scale width, and add a Date or Initials stamp if needed." },
+      { title: "Download your signed PDF", detail: "Export immediately with zero signup, zero watermark, and zero server storage." }
+    ],
+    specTable: {
+      caption: "Visual Signature vs. Cryptographic Digital Signature (DSC)",
+      headers: ["Signature Type", "What It Proves", "Best Used For"],
+      rows: [
+        ["Visual Handwritten Sign (This Tool)", "Clean visual ink signature on PDF pages", "Offer letters, rental drafts, vendor invoices, HR forms, consent slips"],
+        ["Aadhaar eSign / Class 3 DSC", "PKI cryptographic identity certificate", "GST/MCA filings, court affidavits, tender submissions requiring token verification"]
+      ]
+    },
+    proTips: [
+      "When photographing your real signature on paper, hold the phone near a bright window without flash so the automatic transparency cleaner isolates smooth dark ink without grey smudges.",
+      "Always inspect your downloaded signed PDF inside a separate viewer (Adobe Reader or Chrome) at 100% zoom before emailing it out."
+    ],
+    limitations: [
+      "This tool adds a clean visual ink image signature—it does NOT apply a cryptographic X.509 / Aadhaar eSign / USB DSC token certificate. Check with your counterparty if a regulatory portal explicitly demands a verified digital certificate.",
+      "Locked PDFs displaying an open password prompt must be unlocked inside PDF Unlock before signing."
+    ],
+    faqs: [
+      { q: "Are my confidential offer letters or contracts uploaded to a server?", a: "Never. Both PDF rendering and signature embedding run completely inside your browser tab's RAM." },
+      { q: "Is there any daily document cap or sign-up wall?", a: "No. Sign as many documents as you need with zero accounts and zero branding watermarks." },
+      { q: "Can I use a real ink signature photographed on my phone?", a: "Yes! Switch to the Photo tab inside Sign PDF and our paper-shadow cleaner automatically turns white paper transparent so only clean ink appears on the line." },
+      { q: "Does signing keep text searchable inside the PDF?", a: "Yes. pdf-lib embeds the signature image over original PDF vectors without rasterizing body text." },
+      { q: "Is a visual PDF signature legally valid?", a: "For everyday business agreements, offer acceptances, and vendor approvals, visual e-signatures are widely accepted; statutory filings (such as GST, ROC/MCA, or certain property deeds) may require Aadhaar eSign or a USB Class-3 DSC." }
+    ]
+  },
 };

@@ -10,11 +10,13 @@ import { ColorPickerTool } from "./ColorPickerTool";
 import { CombineSplitTool } from "./CombineSplitTool";
 import { CropImageTool } from "./CropImageTool";
 import { DpiConverterTool } from "./DpiConverterTool";
+import { ExamFileCheckerTool } from "./ExamFileCheckerTool";
 import { ExtractVideoFramesTool } from "./ExtractVideoFramesTool";
 import { FaceExtractorTool } from "./FaceExtractorTool";
 import { FaviconGeneratorTool } from "./FaviconGeneratorTool";
 import { GifCompressorTool } from "./GifCompressorTool";
 import { GovtExamResizerTool } from "./GovtExamResizerTool";
+import { HandwrittenDeclarationTool } from "./HandwrittenDeclarationTool";
 import { ImageCompressorTool } from "./ImageCompressorTool";
 import { ImageConverterTool } from "./ImageConverterTool";
 import { ImageEnhancerTool } from "./ImageEnhancerTool";
@@ -34,12 +36,15 @@ import { PdfToExcelTool } from "./PdfToExcelTool";
 import { PdfToImagesTool } from "./PdfToImagesTool";
 import { PdfUnlockTool } from "./PdfUnlockTool";
 import { PhotoFiltersTool } from "./PhotoFiltersTool";
+import { PhotoSignJoinerTool } from "./PhotoSignJoinerTool";
+import { PngToIcoTool } from "./PngToIcoTool";
 import { ProtectImageTool } from "./ProtectImageTool";
 import { QrGeneratorTool } from "./QrGeneratorTool";
 import { QrReaderTool } from "./QrReaderTool";
 import { RenameImageTool } from "./RenameImageTool";
 import { RotateFlipTool } from "./RotateFlipTool";
 import { SignatureCleanerTool } from "./SignatureCleanerTool";
+import { SignPdfTool } from "./SignPdfTool";
 import { SlideshowMakerTool } from "./SlideshowMakerTool";
 import { SplitGifTool } from "./SplitGifTool";
 import { SscPhotoDateTool } from "./SscPhotoDateTool";
@@ -125,6 +130,16 @@ export function ToolRenderer({ tool }: { tool: ToolDefinition }) {
       return <PdfToExcelTool />;
     case "pdf-password-remover":
       return <PdfUnlockTool />;
+    case "sign-pdf":
+      return <SignPdfTool />;
+    case "png-to-ico":
+      return <PngToIcoTool />;
+    case "photo-and-signature-joiner":
+      return <PhotoSignJoinerTool />;
+    case "exam-file-checker":
+      return <ExamFileCheckerTool />;
+    case "handwritten-declaration-resizer":
+      return <HandwrittenDeclarationTool />;
     case "image-metadata-viewer":
       return <MetadataViewerTool />;
     case "qr-code-generator":

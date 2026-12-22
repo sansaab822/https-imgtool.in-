@@ -62,6 +62,7 @@ export function Footer() {
               <li><Link href="/bg-remover" className="hover:text-white transition-colors">Remove Background</Link></li>
               <li><Link href="/image-converter" className="hover:text-white transition-colors">Convert Formats</Link></li>
               <li><Link href="/heic-to-jpg" className="hover:text-white transition-colors">HEIC to JPG</Link></li>
+              <li><Link href="/png-to-ico" className="hover:text-white transition-colors">PNG to ICO</Link></li>
               <li><Link href="/rename-image" className="hover:text-white transition-colors">Bulk Rename Images</Link></li>
               <li><Link href="/batch-watermark-images" className="hover:text-white transition-colors">Batch Watermark</Link></li>
             </ul>
@@ -75,9 +76,13 @@ export function Footer() {
               <li><Link href="/pan-card-photo" className="hover:text-white transition-colors">PAN Card Photo &amp; Sign</Link></li>
               <li><Link href="/aadhaar-card-print-setting-a4" className="hover:text-white transition-colors">Aadhaar A4 Print Sheet</Link></li>
               <li><Link href="/government-photo-resizer" className="hover:text-white transition-colors">Govt Exam Photo Resizer</Link></li>
+              <li><Link href="/photo-and-signature-joiner" className="hover:text-white transition-colors">Photo &amp; Sign Joiner</Link></li>
+              <li><Link href="/handwritten-declaration-resizer" className="hover:text-white transition-colors">IBPS Declaration &amp; Thumb</Link></li>
+              <li><Link href="/exam-file-checker" className="hover:text-white transition-colors">Exam File Checker</Link></li>
               <li><Link href="/increase-image-size-in-kb" className="hover:text-white transition-colors">Increase Image Size (KB)</Link></li>
               <li><Link href="/signature-to-transparent-png" className="hover:text-white transition-colors">Signature Cleaner</Link></li>
               <li><Link href="/image-dpi-converter" className="hover:text-white transition-colors">300 DPI Header Tool</Link></li>
+              <li><Link href="/sign-pdf" className="hover:text-white transition-colors">Sign PDF Locally</Link></li>
               <li><Link href="/merge-pdf" className="hover:text-white transition-colors">Merge PDF</Link></li>
               <li><Link href="/split-pdf" className="hover:text-white transition-colors">Split PDF</Link></li>
               <li><Link href="/compress-pdf" className="hover:text-white transition-colors">Compress PDF</Link></li>

@@ -404,4 +404,135 @@ export const EXAM_TOOL_GUIDES: Record<string, ToolGuideContent> = {
       { q: "Why pick 300 DPI inside the dropdown?", a: "Certain print and PAN forms check the JFIF APP0 resolution header. Writing 300 DPI directly ensures both file size and header metadata pass inspection." }
     ]
   },
+  "photo-and-signature-joiner": {
+    slug: "photo-and-signature-joiner",
+    introParagraphs: [
+      "Many state public service commissions, police recruitment boards, university admission portals, and regional job forms offer only a single upload field labeled Photo and Signature instead of two separate boxes. Trying to stitch both manually in MS Paint or a phone collage app routinely stretches your face out of proportion, leaves dark grey paper shadows around your signature, or blows right past the strict 50 KB or 100 KB cap.",
+      "The imgtool.in Exam Photo & Signature Joiner merges a passport portrait and handwritten signature cleanly into one calibrated JPG right inside your browser. Choose Vertical Top/Bottom stacking or Side-by-Side framing, toggle automatic paper-shadow whitening for smartphone signature snaps, add an optional Name & Date of Photograph strip, patch a genuine 200 or 300 DPI JFIF header, and hit your exact maximum KB target automatically.",
+      "Zero server uploads mean applicant portraits and legal signatures remain completely private on your own phone, laptop, or cyber-cafe workstation."
+    ],
+    engineeringHeading: "Head-Safe Cover Framing, Paper Whitening & Binary Target Sizing",
+    engineeringBody: [
+      "Standard center-crop math frequently slices off hairlines or foreheads when fitting a tall phone selfie into the top frame of a composite exam box. Our portrait placement biases vertical crop framing slightly upward (20% from the top edge) so crowns and both ears stay framed naturally while shoulders anchor the divider line.",
+      "For the signature zone, our paper median estimator samples luminance across the scan, lifts uneven indoor shadow up to crisp #FFFFFF white, and darkens ink strokes smoothly before fitting the signature inside padded margins. After drawing optional dividers and borders, binary-search JPEG encoding and JFIF APP0 patching lock both byte size and DPI metadata simultaneously."
+    ],
+    steps: [
+      { title: "Upload your passport photo & signature separately", detail: "Supports JPG, PNG, WebP, and iPhone HEIC captures directly from local storage." },
+      { title: "Pick an exam preset or enter custom pixels", detail: "Select Standard Exam Vertical (350×550 px, 50 KB), High-Res (413×680 px, 95 KB), Side-by-Side (600×300 px), or type the exact pixels printed in your notification." },
+      { title: "Fine-tune signature cleanup & optional Date/Name", detail: "Slide the Auto-Whiten threshold until yellow paper turns crisp white while pen strokes stay bold. Add Name/DOP text only if your brochure requires it." },
+      { title: "Download compliant JPG & verify", detail: "Save the merged JPG and run it through Exam File Compliance Checker if you want a final pass/fail audit." }
+    ],
+    specTable: {
+      caption: "Common Single-Slot Photo + Signature Composite Presets",
+      headers: ["Layout Preset", "Pixels", "Target Cap", "DPI Header", "Typical Use"],
+      rows: [
+        ["Standard Exam Vertical", "350 × 550 px", "Under 50 KB", "200 DPI", "State PSC, police & university single-slot forms"],
+        ["High-Res Vertical", "413 × 680 px", "Under 100 KB", "300 DPI", "Portals allowing larger legible composite cards"],
+        ["Side-by-Side Horizontal", "600 × 300 px", "Under 50 KB", "200 DPI", "Wide horizontal upload fields"]
+      ]
+    },
+    proTips: [
+      "Keep the signature photographed on plain unruled white paper near daylight rather than ruled notebook pages so Auto-Whiten produces crisp ink with zero lines.",
+      "Leave Max Size set slightly below the official cap—48 KB for a 50 KB limit—so decimal (1000 B) and binary (1024 B) KB checkers both accept it cleanly.",
+      "Only fill the Name & Date strip when the official PDF brochure explicitly asks for DOP printed beneath the photograph."
+    ],
+    limitations: [
+      "Some forms ask for specific exact pixel widths or heights not covered by presets; check your official recruitment notification PDF and type those exact pixel values manually before downloading."
+    ],
+    faqs: [
+      { q: "Should photo and signature be stacked vertically or side by side?", a: "Most Indian single-slot portals expect vertical stacking (photo on top, signature directly underneath). Always confirm the sample diagram printed in your exam notification." },
+      { q: "Does it clean the grey background of a phone signature automatically?", a: "Yes! Auto-Whiten lifts grey paper shadows to pure white while darkening ink strokes right inside the combined JPG." },
+      { q: "Can I add my Name and Date of Photo (DOP) between the photo and signature?", a: "Yes, fill the optional Name and Date fields and a crisp centered strip renders automatically below the photo." },
+      { q: "Are my photo and signature uploaded to any server?", a: "Never. Both images composite strictly inside local browser RAM." },
+      { q: "Why does the file stay under 48 KB instead of 50.0 KB?", a: "Using a slight safety cushion guarantees portals calculating KB as 1000 bytes instead of 1024 bytes never reject your file for exceeding 50 KB." }
+    ]
+  },
+  "handwritten-declaration-resizer": {
+    slug: "handwritten-declaration-resizer",
+    introParagraphs: [
+      "Every banking exam cycle (IBPS PO, IBPS Clerk, IBPS RRB, SBI PO, and SBI Clerk), thousands of candidates run into last-minute upload rejections not because of their photograph, but because of the strict Handwritten Declaration (800 × 400 px, 50–100 KB, white unlined paper, black ink) and Left Thumb Impression (240 × 240 px, 20–50 KB) rules.",
+      "The imgtool.in IBPS Declaration & Thumb Impression Studio gives you three calibrated one-click modes—Declaration, Left Thumb Impression, and Exam Signature—alongside the exact copyable IBPS/SBI declaration text template (with your live name preview), automatic paper-shadow removal, ink contrast boost, 90° rotation for sideways phone shots, and guaranteed bracket-compliant JPG export with 200 DPI headers.",
+      "Because handwritten declarations and thumbprints are sensitive personal biometrics, everything executes strictly inside your browser tab without uploading a single byte."
+    ],
+    engineeringHeading: "Paper Shadow Cleanup, Safe Bracket Targeting & 200 DPI Metadata",
+    engineeringBody: [
+      "A handwritten declaration shot on bright white paper with a smartphone routinely turns out either 1.8 MB (too big) or—once resized down to 800×400 px and cleaned to pure white—only 32 KB (rejected by IBPS for falling below the 50 KB floor!). Our tool solves both directions automatically.",
+      "First it rotates and scales your scan cleanly onto an exact 800×400 px (or 240×240 px) white canvas with safe padding, whitens uneven room shadow via percentile paper luminance estimation, then targets the comfortable middle of the official KB bracket using binary-search JPEG quality and standards-compliant JFIF COM segments if a ultra-clean bright scan dips under the minimum byte floor."
+    ],
+    steps: [
+      { title: "Select Declaration, Thumb, or Signature mode", detail: "Switches exact pixel dimensions (800×400, 240×240, or 140×60), KB bounds, and 200 DPI preset automatically." },
+      { title: "Copy exact declaration text if writing fresh", detail: "Type your name in Declaration mode to preview and double-check every word before writing in black ink on blank unlined white paper." },
+      { title: "Upload scan & clean paper shadow", detail: "Drop your photo, rotate 90° if sideways, and tune the cleanup slider until the background reads pure white without thinning ink loops." },
+      { title: "Check live Pass badge & download JPG", detail: "Confirm exact pixels, KB bracket, and 200 DPI header, then download ready for your banking application form." }
+    ],
+    specTable: {
+      caption: "Standard IBPS / SBI Upload Specifications",
+      headers: ["Document Type", "Exact Dimensions", "Allowed KB Range", "Format & Ink Rule"],
+      rows: [
+        ["Handwritten Declaration", "800 × 400 px (10 × 5 cm)", "50 KB – 100 KB", "JPG · Black ink on white paper (not ALL CAPS)"],
+        ["Left Thumb Impression (LTI)", "240 × 240 px (3 × 3 cm)", "20 KB – 50 KB", "JPG · Black or blue ink · clear ridges"],
+        ["Signature", "140 × 60 px", "10 KB – 20 KB", "JPG · Black ink (NOT block capitals)"]
+      ]
+    },
+    proTips: [
+      "Never write the handwritten declaration or signature in ALL CAPITAL LETTERS—IBPS and SBI explicitly reject block-capital declarations and signatures during document verification.",
+      "Double-check the exact sentence printed in your current year's official IBPS/SBI PDF notification in case a word changed slightly from standard wording.",
+      "For crisp thumbprints without smudges, press gently onto the ink pad once, blot off excess ink on scrap paper, then roll lightly onto blank unlined white paper."
+    ],
+    limitations: [
+      "Automatic paper whitening works cleanly on unlined white paper photographed in even daylight; ruled blue-lined notebook sheets or smudged thumb blobs should be re-photographed on clean unlined paper first."
+    ],
+    faqs: [
+      { q: "Why did IBPS reject my clean 800×400 declaration JPG?", a: "Most often it fell slightly under 50 KB after background whitening or exceeded 100 KB from camera noise. Our studio locks output safely right inside 50–100 KB automatically." },
+      { q: "Can I use blue ink for the IBPS handwritten declaration?", a: "Official IBPS instructions require BLACK ink on white paper for the handwritten declaration. Left thumb impression allows black or blue ink." },
+      { q: "Is it safe to clean my thumbprint scan online here?", a: "Yes. Your thumb impression and handwriting are biometric data and never leave your device—all canvas processing executes locally inside browser RAM." },
+      { q: "What if my phone shot came out sideways?", a: "Click Rotate 90° right above the preview until text reads horizontally left to right." },
+      { q: "Does it embed 200 DPI metadata?", a: "Yes, genuine JFIF APP0 200 DPI bytes are patched directly into the exported JPEG header." }
+    ]
+  },
+  "exam-file-checker": {
+    slug: "exam-file-checker",
+    introParagraphs: [
+      "Getting hit with a vague 'Invalid file format' or 'Image does not meet specifications' alert right before an exam deadline wastes precious time when you cannot even tell which exact rule failed. Was the file secretly a PNG renamed to .jpg? Did an editor strip the 300 DPI header back down to 96? Or is a decimal KB checker rejecting a 49.8 KiB file that reads 51.0 KB?",
+      "The imgtool.in Exam & Visa File Compliance Checker inspects any photo, signature, declaration, or thumb impression locally in browser RAM against 11 official portal profiles—SSC, IBPS/SBI Photo/Signature/Declaration/Thumb, Protean (NSDL) PAN, UTIITSL PAN, UPSC, NEET, US DS-160/OCI, and Schengen/UK passports. It reads actual binary magic bytes, real pixel dimensions, decimal & binary KB weight, embedded JFIF/PNG DPI headers, and top-border brightness.",
+      "Whenever a check fails, click 1-Click Auto-Fix & Download JPG to repair format, dimensions, DPI header, and KB bracket instantly on your own device without uploading private IDs anywhere."
+    ],
+    engineeringHeading: "True Magic-Byte Header Inspection & DPI Auditing",
+    engineeringBody: [
+      "File extensions lie easily: right-clicking a WebP or PNG download and renaming it to photo.jpg leaves broken magic bytes (52 49 46 46 or 89 50 4E 47) that server-side validators reject instantly. Our checker reads the first 12 raw binary bytes of your uploaded file directly via ArrayBuffer to confirm true JPEG (FF D8 FF), PNG, WebP, or GIF identity.",
+      "It also runs our binary JFIF APP0 / PNG pHYs parser to expose missing or incorrect DPI tags, checks both binary KiB (1024 B) and decimal KB (1000 B) thresholds conservatively, and samples the top horizontal pixel band to warn when dark cluttered backgrounds risk manual rejection."
+    ],
+    steps: [
+      { title: "Select your target exam or visa portal", detail: "Pick from SSC, IBPS, SBI, PAN (NSDL/UTIITSL), UPSC, NEET, US DS-160, or Schengen specs in the dropdown." },
+      { title: "Drop your prepared photo or signature", detail: "Instant inspection prints exact magic bytes, pixels, KB weight, embedded DPI header, and border brightness." },
+      { title: "Review Pass / Check / Fail table", detail: "Pinpoint the exact reason a form rejected your upload within seconds." },
+      { title: "Click 1-Click Auto-Fix if any rule fails", detail: "Generates a clean JPEG cropped head-safe to exact pixels, padded or compressed into the safe KB bracket, with genuine DPI metadata patched." }
+    ],
+    specTable: {
+      caption: "What the Local Compliance Checker Audits",
+      headers: ["Inspection Check", "How We Measure It", "What Causes Silent Rejections"],
+      rows: [
+        ["Real File Format", "First 12 binary magic bytes", "Renamed .png / .webp / .heic masquerading as .jpg"],
+        ["KB Min / Max Range", "Conservative 1024 B floor / 1000 B cap", "Boundary mismatch between binary KiB and decimal KB"],
+        ["Pixel Dimensions", "Natural decoded width × height", "Wrong ratio or uncropped 4000×3000 camera shot"],
+        ["Embedded DPI Header", "Binary JFIF APP0 / PNG pHYs read", "Canvas editors resetting 300/600 DPI back to 96"],
+        ["Top Border Brightness", "Average luminance of upper backdrop", "Dark patterned wall behind head risking manual reject"]
+      ]
+    },
+    proTips: [
+      "Always run 1-Click Auto-Fix when a valid-looking photo keeps failing a portal error—fixing renamed PNG/WebP headers and missing DPI tags resolves the vast majority of stubborn upload bugs.",
+      "Remember that automated pixel checks cannot judge glasses glare, hats, or facial expression; pair this check with a quick eye glance before final form submission."
+    ],
+    limitations: [
+      "This checker inspects technical file specifications and backdrop brightness locally; it cannot detect biometric landmarks such as tilted eyes, spectacles reflection, or whether a signature uses block capitals.",
+      "Always double-check your latest official exam notification PDF before applying, since boards periodically tweak exact KB caps between recruitment cycles."
+    ],
+    faqs: [
+      { q: "Why does Windows say JPG while a portal rejects my file as invalid format?", a: "Often the file is actually a WebP, PNG, or HEIC whose extension was changed manually to .jpg. Our magic-byte check catches that immediately and Auto-Fix converts it into a genuine JPEG." },
+      { q: "Does this validator upload my passport photo or signature?", a: "No. Binary inspection, DPI parsing, and Auto-Fix re-encoding execute strictly inside your browser tab." },
+      { q: "What does a 'Check' warning on Top Border Brightness mean?", a: "It means the area behind the top of the head measured relatively dark (under 170/255). Many exam and passport portals expect a plain white or light neutral background." },
+      { q: "Does Auto-Fix keep exact 200×230 px for IBPS forms?", a: "Yes! Every preset enforces its required pixel dimensions and exact KB/DPI window automatically." },
+      { q: "Can I check UTIITSL 600 DPI PAN signatures here?", a: "Yes, select PAN Signature (UTIITSL 600 DPI) in the portal dropdown." }
+    ]
+  },
 };
