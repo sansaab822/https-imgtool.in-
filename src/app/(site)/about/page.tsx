@@ -21,9 +21,18 @@ export default function AboutPage() {
     url: `${SITE.url}/about`,
     mainEntity: {
       "@type": "Organization",
+      "@id": `${SITE.url}/#organization`,
       name: SITE.name,
       url: SITE.url,
-      founder: { "@type": "Person", name: SITE.founder },
+      sameAs: [SITE.socials.youtube, SITE.socials.facebook, SITE.socials.instagram],
+      founder: {
+        "@type": "Person",
+        "@id": `${SITE.authorUrl}#person`,
+        name: SITE.founder,
+        url: SITE.authorUrl,
+        image: `${SITE.url}${SITE.authorImage}`,
+        sameAs: [SITE.socials.youtube, SITE.socials.facebook, SITE.socials.instagram],
+      },
       contactPoint: { "@type": "ContactPoint", email: SITE.email, contactType: "customer support" },
     },
   };
@@ -47,12 +56,36 @@ export default function AboutPage() {
           </p>
         </header>
 
-        <figure className="rounded-2xl overflow-hidden border border-[#e5e0d7] dark:border-[#2f2c27] bg-[#f2efe9]">
+        <figure className="rounded-2xl border border-[#e5e0d7] dark:border-[#2f2c27] bg-white dark:bg-[#1b1a18] p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-5">
           <img
-            src="/images/editorial/hero.jpg"
-            alt="Minimalist oak desk with mirrorless camera, printed portraits, steel ruler, and notebook"
-            className="w-full aspect-[16/10] object-cover"
+            src={SITE.authorImage}
+            alt={`${SITE.founder}, Founder and Developer of imgtool.in`}
+            width={112}
+            height={112}
+            className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover border border-[#e5e0d7] dark:border-[#2f2c27] shrink-0"
           />
+          <div className="space-y-2 text-sm">
+            <p className="font-semibold text-base text-[#171614] dark:text-[#f5f3ef]">
+              {SITE.founder} · {SITE.founderRole}
+            </p>
+            <p className="text-[#57534e] dark:text-[#cfc9bf] leading-relaxed">
+              Independent developer &amp; educator behind imgtool.in and Gyan With Sandip. Follow tutorials or verify author details directly below:
+            </p>
+            <div className="flex flex-wrap gap-3 pt-1 text-xs font-semibold">
+              <Link href="/author/sandeep-singh" className="text-[#0f6b56] dark:text-[#34d399] hover:underline">
+                Full Author Profile →
+              </Link>
+              <a href={SITE.socials.youtube} target="_blank" rel="noopener noreferrer me" className="hover:text-[#0f6b56]">
+                YouTube
+              </a>
+              <a href={SITE.socials.instagram} target="_blank" rel="noopener noreferrer me" className="hover:text-[#0f6b56]">
+                Instagram
+              </a>
+              <a href={SITE.socials.facebook} target="_blank" rel="noopener noreferrer me" className="hover:text-[#0f6b56]">
+                Facebook
+              </a>
+            </div>
+          </div>
         </figure>
 
         <section className="space-y-4 text-[#2f2c27] dark:text-[#dcd6cb]">

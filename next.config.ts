@@ -123,6 +123,7 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       { source: "/about-us", destination: "/about", permanent: true },
+      { source: "/author", destination: "/author/sandeep-singh", permanent: true },
       { source: "/contact-us", destination: "/contact", permanent: true },
       { source: "/terms-of-service", destination: "/terms", permanent: true },
       { source: "/blog.html", destination: "/blog", permanent: true },

@@ -45,6 +45,17 @@ export function Footer() {
                 <ShieldCheck className="w-3.5 h-3.5 text-[#5eead4] shrink-0" />
                 <span>No file uploads · No account required</span>
               </p>
+              <div className="flex flex-wrap items-center gap-3 pt-1.5 text-[12.5px]">
+                <a href={SITE.socials.youtube} target="_blank" rel="noopener noreferrer me" className="hover:text-white underline decoration-[#44403c] underline-offset-4">
+                  YouTube
+                </a>
+                <a href={SITE.socials.instagram} target="_blank" rel="noopener noreferrer me" className="hover:text-white underline decoration-[#44403c] underline-offset-4">
+                  Instagram
+                </a>
+                <a href={SITE.socials.facebook} target="_blank" rel="noopener noreferrer me" className="hover:text-white underline decoration-[#44403c] underline-offset-4">
+                  Facebook
+                </a>
+              </div>
             </div>
           </div>
 
@@ -86,6 +97,7 @@ export function Footer() {
               <li><Link href="/merge-pdf" className="hover:text-white transition-colors">Merge PDF</Link></li>
               <li><Link href="/split-pdf" className="hover:text-white transition-colors">Split PDF</Link></li>
               <li><Link href="/compress-pdf" className="hover:text-white transition-colors">Compress PDF</Link></li>
+              <li><Link href="/pdf-to-excel" className="hover:text-white transition-colors">PDF to Excel / CSV</Link></li>
               <li><Link href="/jpg-to-pdf" className="hover:text-white transition-colors">Images to PDF</Link></li>
             </ul>
           </div>
@@ -96,8 +108,11 @@ export function Footer() {
             <ul className="space-y-2.5 text-[13.5px] text-[#b3aca0]">
               <li><Link href="/all-image-converters" className="hover:text-white transition-colors">All {TOOLS_REGISTRY.length} Tools</Link></li>
               <li><Link href="/hi" hrefLang="hi" className="hover:text-white transition-colors">हिंदी गाइड (Hindi Hub)</Link></li>
+              <li><Link href="/hi/aadhaar-card-print-size-a4" hrefLang="hi" className="hover:text-white transition-colors">आधार A4 साइज गाइड</Link></li>
+              <li><Link href="/qr-code-reader" className="hover:text-white transition-colors">QR Code Scanner</Link></li>
               <li><Link href="/blog" className="hover:text-white transition-colors">Blog &amp; Guides</Link></li>
               <li><Link href="/about" className="hover:text-white transition-colors">About</Link></li>
+              <li><Link href="/author/sandeep-singh" className="hover:text-white transition-colors">Author: {SITE.founder}</Link></li>
               <li><Link href="/editorial-policy" className="hover:text-white transition-colors">Editorial Policy</Link></li>
               <li><Link href="/contact" className="hover:text-white transition-colors">Contact</Link></li>
               <li><Link href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link></li>

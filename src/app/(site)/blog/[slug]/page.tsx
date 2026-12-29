@@ -63,12 +63,19 @@ export default async function BlogArticlePage({
     image: `${SITE.url}${post.coverImage}`,
     datePublished: post.publishedAt,
     dateModified: post.updatedAt,
-    author: { "@type": "Person", name: post.author },
+    author: {
+      "@type": "Person",
+      "@id": `${SITE.authorUrl}#person`,
+      name: post.author,
+      url: SITE.authorUrl,
+      image: `${SITE.url}${SITE.authorImage}`,
+    },
     publisher: {
       "@type": "Organization",
+      "@id": `${SITE.url}/#organization`,
       name: SITE.name,
       url: SITE.url,
-      logo: { "@type": "ImageObject", url: `${SITE.url}/favicon.svg` },
+      logo: { "@type": "ImageObject", url: `${SITE.url}/icon-512.png` },
     },
     mainEntityOfPage: `${SITE.url}/blog/${post.slug}`,
   };
@@ -88,9 +95,12 @@ export default async function BlogArticlePage({
           </h1>
           <p className="text-[18px] text-[#4a4640] dark:text-[#cfc9bf] leading-[1.6]">{post.summary}</p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-[13px] text-[#6f6960] dark:text-[#9e968b] border-y border-[#e5e0d7] dark:border-[#2f2c27] py-3">
-            <span className="inline-flex items-center gap-1.5 font-medium text-[#171614] dark:text-[#f5f3ef]">
+            <Link
+              href="/author/sandeep-singh"
+              className="inline-flex items-center gap-1.5 font-medium text-[#171614] dark:text-[#f5f3ef] hover:text-[#0f6b56] dark:hover:text-[#34d399]"
+            >
               <User className="w-3.5 h-3.5 text-[#0f6b56] dark:text-[#34d399]" /> {post.author}
-            </span>
+            </Link>
             <span className="inline-flex items-center gap-1.5">
               <Calendar className="w-3.5 h-3.5" /> Updated {post.updatedAt}
             </span>
@@ -249,20 +259,38 @@ export default async function BlogArticlePage({
 
         {/* Author & Methodology Box */}
         <footer className="mt-10 rounded-xl border border-[#e5e0d7] dark:border-[#2f2c27] bg-[#f2efe9]/70 dark:bg-[#1b1a18] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#0f6b56] dark:text-[#34d399]">
-              <ShieldCheck className="w-3.5 h-3.5" /> Tested &amp; Written By
-            </p>
-            <p className="text-[15px] font-semibold text-[#171614] dark:text-[#f5f3ef]">
-              {post.author} — {post.authorRole}
-            </p>
-            <p className="text-[13px] text-[#57534e] dark:text-[#cfc9bf]">
-              All measurements are run directly on real files.{" "}
-              <Link href="/editorial-policy" className="text-[#0f6b56] dark:text-[#34d399] underline underline-offset-2">
-                Editorial &amp; testing policy
-              </Link>
-              .
-            </p>
+          <div className="flex items-start gap-3.5">
+            <Link href="/author/sandeep-singh" className="shrink-0">
+              <img
+                src={SITE.authorImage}
+                alt={post.author}
+                width={52}
+                height={52}
+                className="w-13 h-13 rounded-full object-cover border border-[#d8d3ca] dark:border-[#2f2c27]"
+              />
+            </Link>
+            <div className="space-y-1">
+              <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#0f6b56] dark:text-[#34d399]">
+                <ShieldCheck className="w-3.5 h-3.5" /> Tested &amp; Written By
+              </p>
+              <p className="text-[15px] font-semibold text-[#171614] dark:text-[#f5f3ef]">
+                <Link href="/author/sandeep-singh" className="hover:text-[#0f6b56] underline decoration-[#d8d3ca] underline-offset-4">
+                  {post.author}
+                </Link>{" "}
+                — {post.authorRole}
+              </p>
+              <p className="text-[13px] text-[#57534e] dark:text-[#cfc9bf]">
+                All measurements are run directly on real files.{" "}
+                <Link href="/editorial-policy" className="text-[#0f6b56] dark:text-[#34d399] underline underline-offset-2">
+                  Editorial &amp; testing policy
+                </Link>
+                {" · "}
+                <a href={SITE.socials.youtube} target="_blank" rel="noopener noreferrer" className="hover:text-[#0f6b56] underline underline-offset-2">
+                  YouTube
+                </a>
+                .
+              </p>
+            </div>
           </div>
           <Link href="/blog" className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#171614] dark:text-[#f5f3ef] hover:text-[#0f6b56] shrink-0">
             <ArrowLeft className="w-3.5 h-3.5" /> All articles

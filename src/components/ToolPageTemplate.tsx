@@ -24,21 +24,24 @@ export function ToolPageTemplate({ tool }: { tool: ToolDefinition }) {
   const relatedTools = tool.relatedSlugs.map((s) => TOOL_BY_SLUG[s]).filter(Boolean);
   const relatedBlogs = tool.relatedBlogSlugs.map((s) => BLOG_BY_SLUG[s]).filter(Boolean);
 
-  const softwareSchema = {
+  const webpageSchema = {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
+    "@type": "WebPage",
+    "@id": `${SITE.url}/${tool.slug}#webpage`,
     name: tool.name,
-    applicationCategory: "UtilitiesApplication",
-    operatingSystem: "Web Browser",
     url: `${SITE.url}/${tool.slug}`,
     description: tool.description,
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
+    inLanguage: "en",
+    isPartOf: { "@id": `${SITE.url}/#website` },
+    author: {
+      "@type": "Person",
+      "@id": `${SITE.authorUrl}#person`,
+      name: SITE.founder,
+      url: SITE.authorUrl,
     },
     publisher: {
       "@type": "Organization",
+      "@id": `${SITE.url}/#organization`,
       name: SITE.name,
       url: SITE.url,
     },
@@ -69,7 +72,7 @@ export function ToolPageTemplate({ tool }: { tool: ToolDefinition }) {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
-      <JsonLd data={[softwareSchema, faqSchema, breadcrumbSchema]} />
+      <JsonLd data={[webpageSchema, faqSchema, breadcrumbSchema]} />
 
       <Breadcrumbs
         items={[

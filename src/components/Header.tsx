@@ -4,9 +4,14 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ChevronDown, Menu, Moon, Search, Sun, X } from "lucide-react";
-import { BLOG_ARTICLES } from "@/lib/blog";
 import { CATEGORY_META, getToolsByCategory, TOOLS_REGISTRY, type ToolCategory } from "@/lib/tools-registry";
 import { ToolIcon } from "./ToolIcon";
+
+export interface HeaderBlogSummary {
+  slug: string;
+  title: string;
+  summary: string;
+}
 
 type MenuGroup = "photo" | "exam" | "pdf";
 
@@ -16,7 +21,7 @@ const MENU_GROUPS: Array<{ id: MenuGroup; label: string; category: ToolCategory;
   { id: "pdf", label: "PDF", category: "pdf", viewAllHref: "/merge-pdf" },
 ];
 
-export function Header() {
+export function Header({ blogPosts = [] }: { blogPosts?: HeaderBlogSummary[] }) {
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -74,7 +79,7 @@ export function Header() {
     if (!q) {
       return {
         tools: TOOLS_REGISTRY.filter((t) => t.featured).slice(0, 8),
-        posts: BLOG_ARTICLES.slice(0, 3),
+        posts: blogPosts.slice(0, 3),
       };
     }
     const tools = TOOLS_REGISTRY.filter(
@@ -83,11 +88,11 @@ export function Header() {
         t.tagline.toLowerCase().includes(q) ||
         t.keywords.some((k) => k.toLowerCase().includes(q))
     ).slice(0, 8);
-    const posts = BLOG_ARTICLES.filter(
+    const posts = blogPosts.filter(
       (b) => b.title.toLowerCase().includes(q) || b.summary.toLowerCase().includes(q)
     ).slice(0, 4);
     return { tools, posts };
-  }, [query]);
+  }, [query, blogPosts]);
 
   return (
     <>

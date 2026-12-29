@@ -1,0 +1,27 @@
+# imgtool.in
+
+> Free, privacy-first image, exam ID, and PDF utilities that run locally inside your web browser with zero server file uploads.
+
+## Key Facts
+- Publisher: Sandeep Singh (Founder & Developer, India)
+- Author & E-E-A-T Profile: https://imgtool.in/author/sandeep-singh
+- About: https://imgtool.in/about
+- Editorial & Testing Policy: https://imgtool.in/editorial-policy
+- Architecture: Client-side HTML5 Canvas, WebAssembly, pdf-lib, PDF.js, Tesseract.js (local OCR), gifenc, and WebCrypto. Files stay in local browser RAM.
+
+## Flagship Utilities
+- [Aadhaar Card A4 Print Size & Layout](https://imgtool.in/aadhaar-card-print-setting-a4): Format front/back Aadhaar, PAN & Voter ID cards to exact 85.6 × 54 mm (CR80) on a 300 DPI A4 sheet.
+- [PAN Card Photo & Signature Resizer](https://imgtool.in/pan-card-photo): Exact Protean (NSDL) 213×213 px 300 DPI & UTIITSL 600 DPI presets.
+- [Exam & Visa File Compliance Checker](https://imgtool.in/exam-file-checker): Pre-upload magic-byte, dimension, KB, and DPI audit with 1-click auto-fix.
+- [Auto ID & Aadhaar Redactor (Local OCR)](https://imgtool.in/auto-id-redactor): On-device OCR detection with irreversible #000000 solid blackout and automatic EXIF wipe.
+- [Sign PDF Privately](https://imgtool.in/sign-pdf): Draw, type, or photograph real signatures with automatic paper transparency cleanup inside local pdf-lib.
+- [Image Compressor](https://imgtool.in/image-compressor): Shrink JPG, PNG, and WebP locally or target exact KB caps.
+- [PNG to ICO Converter](https://imgtool.in/png-to-ico): Generate multi-size binary favicon.ico bundles (16–256 px).
+- [Hindi Guides & Tools Hub](https://imgtool.in/hi): Hindi-language guidance for Indian exam, Aadhaar print, and signature workflows.
+
+## Lab-Tested Technical Guides
+- [MozJPEG vs. WebP vs. AVIF Real PSNR Benchmark](https://imgtool.in/blog/real-compression-quality-benchmark-measured)
+- [How to Verify Any Online Image or PDF Tool Keeps Files Off Its Servers](https://imgtool.in/blog/privacy-audit-online-image-pdf-tools-how-to-check)
+- [Why Exam Portals Reject Valid Photos (Magic Bytes, DPI & KB Math)](https://imgtool.in/blog/why-exam-portals-reject-valid-photos-magic-bytes-dpi-kb)
+- [Batch-Cropping Meesho, Flipkart & Amazon Labels to 4x6 Thermal Rolls](https://imgtool.in/blog/meesho-flipkart-amazon-thermal-label-crop-guide)
+- [Why Locked ZIP Files & Blur Still Leak Photo Secrets](https://imgtool.in/blog/why-locked-zip-and-blur-still-leak-photo-secrets)

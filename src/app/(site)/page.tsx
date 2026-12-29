@@ -102,7 +102,10 @@ const DIRECTORY_COLUMNS = [
       { label: "EXIF & GPS Viewer", href: "/image-metadata-viewer" },
       { label: "AES-256 Photo Locker", href: "/protect-image" },
       { label: "QR Generator & Scanner", href: "/qr-code-generator" },
+      { label: "QR Reader & Webcam", href: "/qr-code-reader" },
+      { label: "PDF Table to Excel", href: "/pdf-to-excel" },
       { label: "हिंदी गाइड (Hindi Hub)", href: "/hi" },
+      { label: "आधार A4 साइज (हिंदी)", href: "/hi/aadhaar-card-print-size-a4" },
     ],
   },
 ];
@@ -136,6 +139,7 @@ export default function HomePage() {
   const webSiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${SITE.url}/#website`,
     name: SITE.name,
     url: SITE.url,
     description: SITE.description,
@@ -144,10 +148,22 @@ export default function HomePage() {
   const orgSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": `${SITE.url}/#organization`,
     name: SITE.name,
     url: SITE.url,
-    logo: `${SITE.url}/favicon.svg`,
-    founder: { "@type": "Person", name: SITE.founder },
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE.url}/icon-512.png`,
+    },
+    sameAs: [SITE.socials.youtube, SITE.socials.facebook, SITE.socials.instagram],
+    founder: {
+      "@type": "Person",
+      "@id": `${SITE.authorUrl}#person`,
+      name: SITE.founder,
+      url: SITE.authorUrl,
+      image: `${SITE.url}${SITE.authorImage}`,
+      sameAs: [SITE.socials.youtube, SITE.socials.facebook, SITE.socials.instagram],
+    },
     contactPoint: {
       "@type": "ContactPoint",
       email: SITE.email,
@@ -492,14 +508,36 @@ export default function HomePage() {
               and assemble PDFs right in device RAM. Once a page loads, you can even switch off Wi-Fi and test that
               every file stays right on your machine.
             </p>
-            <div className="pt-1 flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px]">
-              <span className="font-semibold text-[#171614] dark:text-[#f5f3ef]">— {SITE.founder}</span>
+            <div className="pt-2 flex flex-wrap items-center gap-x-5 gap-y-3 text-[14px]">
+              <Link href="/author/sandeep-singh" className="inline-flex items-center gap-2.5 group">
+                <img
+                  src={SITE.authorImage}
+                  alt={SITE.founder}
+                  width={36}
+                  height={36}
+                  className="w-9 h-9 rounded-full object-cover border border-[#d8d3ca] dark:border-[#2f2c27]"
+                />
+                <span className="font-semibold text-[#171614] dark:text-[#f5f3ef] group-hover:text-[#0f6b56]">
+                  — {SITE.founder}
+                </span>
+              </Link>
+              <Link href="/author/sandeep-singh" className="text-[#0f6b56] dark:text-[#34d399] font-medium hover:underline">
+                Author profile
+              </Link>
               <Link href="/about" className="text-[#0f6b56] dark:text-[#34d399] font-medium hover:underline">
                 About the project
               </Link>
               <Link href="/editorial-policy" className="text-[#0f6b56] dark:text-[#34d399] font-medium hover:underline">
                 How we test
               </Link>
+              <a
+                href={SITE.socials.youtube}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#4a4640] dark:text-[#cfc9bf] hover:text-[#0f6b56] font-medium"
+              >
+                YouTube
+              </a>
               <Link href="/contact" className="text-[#0f6b56] dark:text-[#34d399] font-medium hover:underline">
                 Send a note
               </Link>
