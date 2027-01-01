@@ -68,6 +68,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${dmSans.variable} ${newsreader.variable}`} suppressHydrationWarning>
       <head>
         <script
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.adsenseClient}`}
+          crossOrigin="anonymous"
+        />
+        <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var t=localStorage.getItem('imgtool-theme');if(t==='dark'){document.documentElement.classList.add('dark');}}catch(e){}})();`,
           }}
