@@ -33,7 +33,7 @@ export default function PrivacyPolicyPage() {
             Unlike cloud file processors, <strong>{SITE.domain}</strong> executes all image resizing, compression,
             blurring, signature cleanup, DPI tagging, EXIF inspection, QR generation, and PDF editing directly inside
             your local web browser memory (RAM) using standard Web APIs (HTML5 Canvas, FileReader, WebAssembly, PDF.js,
-            and `pdf-lib`).
+            and <code>pdf-lib</code>).
           </p>
           <p>
             Files you choose inside any utility on <strong>{SITE.domain}</strong> are <strong>never uploaded to, stored
@@ -47,7 +47,7 @@ export default function PrivacyPolicyPage() {
             2. Basic Web Telemetry &amp; Google Analytics (GA4)
           </h2>
           <p>
-            We use standard hosting infrastructure logs (Vercel) and Google Analytics 4 (`{SITE.gaId}`) strictly to
+            We use standard hosting infrastructure logs (Vercel) and Google Analytics 4 ({SITE.gaId}) strictly to
             measure aggregate page traffic, device screen categories, and page speed performance so we can fix broken
             routes and prioritize useful tools. Analytics cookies have zero access to the contents of images, PDFs, or
             text you process inside local tools.
@@ -59,7 +59,7 @@ export default function PrivacyPolicyPage() {
             3. Google AdSense &amp; Third-Party Advertising Cookies
           </h2>
           <p>
-            We partner with Google AdSense (`{SITE.adsenseClient}`) to display advertisements that keep all{" "}
+            We partner with Google AdSense ({SITE.adsenseClient}) to display advertisements that keep all{" "}
             {SITE.domain} tools free without user accounts or paywalls:
           </p>
           <ul className="list-disc pl-6 space-y-1.5">
@@ -100,7 +100,7 @@ export default function PrivacyPolicyPage() {
             4. Local Browser Preferences &amp; Contact Information
           </h2>
           <p>
-            We store only your light/dark UI theme preference inside browser `localStorage`. If you email us voluntarily
+            We store only your light/dark UI theme preference inside browser <code>localStorage</code>. If you email us voluntarily
             at{" "}
             <a href={`mailto:${SITE.email}`} className="text-[#0f6b56] dark:text-[#34d399] underline">
               {SITE.email}

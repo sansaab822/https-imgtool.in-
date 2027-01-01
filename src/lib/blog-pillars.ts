@@ -665,6 +665,209 @@ export const BLOG_PILLAR_POSTS: BlogArticle[] = [
         ]
       }
     ]
+  },
+  {
+    slug: "masked-aadhaar-vs-regular-aadhaar-safe-kyc-guide",
+    title: "Masked Aadhaar vs. Regular Aadhaar: When to Use Each & How to Hide the QR Code Safely",
+    seoTitle: "Masked Aadhaar vs Regular Aadhaar: Safe KYC Guide | imgtool.in",
+    seoDescription:
+      "Learn where Masked Aadhaar is accepted in India (hotels, rental drafts, private verification), why hiding printed digits alone fails if the QR code stays open, and safe offline masking steps.",
+    category: "Exam & ID Guides",
+    publishedAt: "2027-01-02",
+    updatedAt: "2027-01-02",
+    readingMinutes: 8,
+    author: "Sandeep Singh",
+    authorRole: "Founder & Developer, imgtool.in",
+    coverImage: "/images/showcase/redaction-demo.jpg",
+    coverAlt: "Comparison demonstrating why irreversible solid blackout is safer than blur or pixelation for masking Aadhaar digits",
+    summary:
+      "Handing an unmasked photocopy of your Aadhaar card to every hotel front desk, delivery checkpoint, or property broker exposes your full 12-digit identifier unnecessarily. Here is how Masked Aadhaar differs from a regular copy, where it is legally accepted, and why covering the QR code matters just as much as hiding the printed numbers.",
+    keyTakeaways: [
+      "A Masked Aadhaar hides the first 8 digits (XXXX XXXX 1234) while keeping the final 4 digits, name, address, and photograph readable for everyday ID verification.",
+      "Whenever you mask an existing photo or scanned copy manually, use solid #000000 blackout — never a translucent phone marker pen or soft Gaussian blur.",
+      "Always cover the Aadhaar QR code on manually masked copies shared online or via WhatsApp; an open QR code still stores unmasked details.",
+      "Add a dated purpose watermark (for example, 'For Hotel Check-In Only — 02 Jan 2027') so recycled photocopies cannot easily be reused elsewhere."
+    ],
+    relatedToolSlugs: ["auto-id-redactor", "aadhaar-card-print-setting-a4", "protect-image", "image-metadata-viewer"],
+    sections: [
+      {
+        heading: "What Actually Changes Between Regular and Masked Aadhaar",
+        paragraphs: [
+          "Both Regular Aadhaar and Masked Aadhaar are issued officially through UIDAI (myAadhaar portal) and carry identical legal validity as proof of identity for routine checks where the full 12-digit number is not required by law. The difference sits strictly in visibility: a Masked Aadhaar replaces the opening eight digits with X marks across both the letter header and the detachable wallet card area, displaying only the last four digits.",
+          "Think of those eight hidden digits as minimizing unnecessary exposure. If an unmasked photocopy leaves a hotel binder, lands inside a shared WhatsApp folder, or gets photographed at a reception counter, anyone holding it reads your complete Aadhaar number, full residential address, date of birth, and parent name simultaneously. A masked copy still lets staff verify your face, name, and address match your booking without broadcasting the entire identifier."
+        ],
+        table: {
+          headers: ["Scenario", "Masked Aadhaar Sufficient?", "Practical Note"],
+          rows: [
+            ["Hotel & Homestay Check-In", "Yes (standard practice)", "Add check-in date watermark on paper/digital copy"],
+            ["Train / Domestic Airport ID Check", "Yes (original or valid copy)", "Original digital copy via DigiLocker is also clean"],
+            ["Rental Agreement / Broker Draft", "Often Yes for initial review", "Provide unmasked only when formal registration requires it"],
+            ["Bank Account / Direct Benefit Transfer / Govt Subsidy", "No — Full Aadhaar Required", "Banks & statutory portals need all 12 digits for e-KYC"],
+            ["PAN Linking or Official Tax Filing", "No — Full Aadhaar Required", "Submit directly inside official IT/UIDAI portals only"]
+          ]
+        }
+      },
+      {
+        heading: "The Silent Mistake: Masking Printed Digits While Leaving the QR Code Open",
+        paragraphs: [
+          "Many people download a regular unmasked Aadhaar image, black out the first eight printed digits inside an editor, and assume their personal information is safely protected. What gets overlooked almost every time is the dense square QR code printed right beside the portrait.",
+          "That QR code is not merely a decorative link—UIDAI secure QR codes encode your demographic fields (name, date of birth, gender, full address, and a compact photograph) inside machine-readable bytes. Leaving the QR code uncovered while blacking out the printed text makes masking largely ineffective if the image circulates publicly or sits inside an unencrypted chat thread.",
+          "When creating a masked copy from an existing scan using our local Auto ID Redactor, let on-device OCR detect the 12-digit sequence (with Aadhaar KYC mode checked to hide the first 8 digits), then drag one extra solid black box directly over the entire QR code before exporting as PNG. Scan the finished image with your own phone camera afterward to confirm zero readable QR output returns."
+        ]
+      },
+      {
+        heading: "Why Official UIDAI Download Beats Manual Blur or Phone Highlighter Pens",
+        paragraphs: [
+          "Two everyday shortcuts create false security when sharing IDs from smartphones. First, dragging a black highlighter marker inside a gallery app often applies semi-transparent ink rather than solid fill—pushing Exposure and Highlights to maximum inside any free photo viewer makes faint dark digits reappear right underneath the stroke. Second, applying soft blur or coarse mosaic blocks over printed numbers leaves spacing and curvature clues across predictable digit shapes.",
+          "For maximum safety, download a fresh Masked Aadhaar directly from the official UIDAI portal whenever possible. When working offline from an existing photo scan, stick exclusively to flattened solid #000000 blackout pixels (never editable PDF boxes or translucent markers) and export straight through a local browser canvas so GPS and camera EXIF thumbnails disappear automatically too."
+        ]
+      },
+      {
+        heading: "Adding a Purpose Watermark Without Uploading Private IDs",
+        paragraphs: [
+          "Even on a masked paper printout, writing a clear diagonal label across empty space discourages casual misuse. Phrases such as 'For Room Booking Verification Only — Valid 02 Jan 2027' or 'For SIM Verification Draft — Not for Financial Use' keep your face and name legible while clearly restricting the copy's intended context.",
+          "Inside our Aadhaar Card A4 Print Size & Setting tool, you can unlock your own authorized e-Aadhaar PDF locally in RAM, split front and back CR80 strips automatically, toggle irreversible Mask First 8 Digits, stamp a faint diagonal purpose watermark across both sides, and download a calibrated 300 DPI A4 sheet—zero bytes ever leave your browser tab."
+        ],
+        bullets: [
+          "Never send unmasked Aadhaar copies to unknown WhatsApp numbers promising instant loans or job offers.",
+          "Whenever sending a full unmasked original to a trusted CA, employer, or lawyer, store it inside an offline AES-256 encrypted vault via Protect Image instead of a plain ZipCrypto archive.",
+          "Verify your local printer stays locked to 100% Actual Size so printed wallet copies fit standard lamination pouches cleanly."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "nsdl-vs-utiitsl-pan-card-photo-signature-rejection-fix",
+    title: "Protean (NSDL) vs. UTIITSL PAN Card Upload Rejections: Exact Fix Checklist",
+    seoTitle: "NSDL vs UTIITSL PAN Photo & Signature Fix Guide | imgtool.in",
+    seoDescription:
+      "Stop hitting PAN upload errors on Protean (NSDL) and UTIITSL. Exact 213×213 px, 300/600 DPI header rules, under-30 KB photo sizing, signature clarity, and pre-upload validation steps.",
+    category: "Exam & ID Guides",
+    publishedAt: "2027-01-02",
+    updatedAt: "2027-01-02",
+    readingMinutes: 8,
+    author: "Sandeep Singh",
+    authorRole: "Founder & Developer, imgtool.in",
+    coverImage: "/images/showcase/passport-sheet-demo.jpg",
+    coverAlt: "Calibrated portrait photo formatted with exact 300 DPI metadata for Indian PAN and passport portals",
+    summary:
+      "Applying for a new PAN card or correcting your name online takes ten minutes—until the final document screen bounces your photo or signature with a cryptic DPI or KB warning. Because Protean (formerly NSDL) and UTIITSL enforce slightly different specs, mixing their presets causes instant rejections.",
+    keyTakeaways: [
+      "Protean (NSDL) and UTIITSL both require square 213 × 213 px photographs at 300 DPI in JPG format, while NSDL caps the photo tightly under 30 KB.",
+      "Signatures differ sharply in DPI: UTIITSL checks for 600 DPI black-and-white scans (4.5 × 2 cm under 60 KB), whereas Protean (NSDL) checks 200 DPI (under 60 KB).",
+      "Most free online resizers erase embedded DPI headers back to 72/96 DPI via HTML5 Canvas, triggering silent rejections even when pixel count is 213×213.",
+      "Check real FF D8 FF magic bytes, KB rounding (1000 B vs 1024 B), and embedded DPI before clicking Submit."
+    ],
+    relatedToolSlugs: ["pan-card-photo", "exam-file-checker", "signature-to-transparent-png", "image-dpi-converter"],
+    sections: [
+      {
+        heading: "Side-by-Side Spec Matrix: Protean (NSDL) vs. UTIITSL",
+        paragraphs: [
+          "Indian taxpayers apply for PAN cards through two authorized portals—Protean eGov Technologies (formerly NSDL) and UTIITSL. Both run strict automated validation checks before generating your payment acknowledgement, and uploading the wrong portal's preset is the single most common reason files fail."
+        ],
+        table: {
+          headers: ["Requirement", "Protean (formerly NSDL)", "UTIITSL", "Most Frequent Error"],
+          rows: [
+            ["Photo Pixel Size", "213 × 213 px (3.5 × 2.5 cm legacy / square)", "213 × 213 px", "Rectangular selfie stretched or clipped"],
+            ["Photo DPI Metadata", "300 DPI (JFIF APP0)", "300 DPI (JFIF APP0)", "Editor resets DPI back down to 96"],
+            ["Photo Max Size", "Under 30 KB (aim 18–27 KB)", "Under 30 KB (aim 18–27 KB)", "Binary KiB shows 29.5 KB, server reads 30.2 KB"],
+            ["Signature Dimensions", "1023 × 445 px (approx. 4.5 × 2 cm)", "4.5 × 2 cm (B&W scan)", "Blue ruled notebook lines behind ink"],
+            ["Signature DPI Metadata", "200 DPI", "600 DPI (strict!)", "Sending 200 DPI file onto UTIITSL"],
+            ["Signature File Format", "JPG (<60 KB)", "JPG (<60 KB, crisp ink)", "Transparent PNG renamed manually to .jpg"]
+          ]
+        }
+      },
+      {
+        heading: "Error 1: 'Image Resolution Must Be 300 DPI' (Even at 213×213 px)",
+        paragraphs: [
+          "This error confuses nearly everyone the first time it appears: your Windows Properties window confirms the image is 213 × 213 px, yet the portal refuses to accept it. Open Details → Horizontal & Vertical Resolution on Windows (or Inspector on macOS) and you will almost certainly see 72 DPI or 96 DPI instead of 300 DPI.",
+          "Why does that happen? Standard browser canvas.toBlob() exports omit print-density bytes altogether. Our dedicated PAN Card Photo & Signature tool and Image DPI Converter solve this directly in binary by writing valid JFIF APP0 DPI headers (units = 1, big-endian X/Y density = 200, 300, or 600) straight into the exported JPEG stream—without stretching pixels or lowering sharpness."
+        ]
+      },
+      {
+        heading: "Error 2: UTIITSL Rejecting Faint or Shadowed Signatures",
+        paragraphs: [
+          "UTIITSL requires a crisp 600 DPI black-and-white signature scan. Snapping a quick photo under warm ceiling lights produces a muddy yellow-grey sheet that compresses awkwardly and washes out thin cursive pen loops. Instead, sign with a bold black gel pen on plain unruled white A4 paper next to daylight—never flash—and pass the shot through Signature Cleaner or PAN Card Photo & Signature using pure white #FFFFFF background mode.",
+          "Remember also: never submit a transparent PNG renamed to .jpg. When JPEG flattens an unbacked alpha layer, transparent backgrounds turn solid black and swallow black ink completely."
+        ]
+      },
+      {
+        heading: "Error 3: Supporting Documents & Filenames That Break Uploaders",
+        paragraphs: [
+          "Both portals also reject seemingly harmless filenames containing spaces, parentheses, Hindi characters, or extra periods (for example, pan photo (final).v2.jpg). Rename finished files to simple lowercase letters and underscores such as pan_photo.jpg and pan_sign.jpg.",
+          "When uploading supporting identity or address proof PDFs (such as Aadhaar, Voter ID, or driving licence), keep the PDF under the active portal's cap—typically 300 KB per PDF—using Compress PDF with Grayscale Document Mode enabled so micro-text remains readable. Run every finished JPG through our local Exam & Visa File Compliance Checker first to confirm true FF D8 FF magic bytes, exact pixel dimensions, safe KB margins, and genuine 300/600 DPI headers before submitting."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "e-aadhaar-pdf-password-unlock-and-pvc-print-troubleshooting",
+    title: "e-Aadhaar PDF Password Format, Blurry QR Print Fix & Home CR80 Lamination Guide",
+    seoTitle: "e-Aadhaar PDF Password & Clear QR Print Guide | imgtool.in",
+    seoDescription:
+      "Exact 8-character e-Aadhaar PDF password formula with examples, how to unlock safely in browser RAM, fix blurry un-scannable QR codes, and cut crisp CR80 85.6×54 mm laminated cards.",
+    category: "Exam & ID Guides",
+    publishedAt: "2027-01-02",
+    updatedAt: "2027-01-02",
+    readingMinutes: 7,
+    author: "Sandeep Singh",
+    authorRole: "Founder & Developer, imgtool.in",
+    coverImage: "/images/blog/aadhaar-a4-print-layout.jpg",
+    coverAlt: "Technical diagram displaying exact 85.6 by 54 mm front and back e-Aadhaar placement on an A4 print sheet",
+    summary:
+      "Downloaded your official e-Aadhaar PDF from UIDAI and got stuck on the password prompt—or printed a card whose QR code refuses to scan under store light? Here is the exact 8-character unlock rule, plus step-by-step fixes for sharp CR80 printing and lamination directly from browser memory.",
+    keyTakeaways: [
+      "The UIDAI e-Aadhaar password is always 8 characters: the first 4 letters of your name in UPPERCASE (as printed on Aadhaar, ignoring spaces/dots) plus your 4-digit Year of Birth.",
+      "Unlocking locally inside browser memory avoids ever entering your personal Aadhaar password onto remote cloud servers.",
+      "If the printed QR code refuses to scan, export at 300 DPI (not 96 DPI screenshots) and print at High/Best Photo Quality with zero Inkjet bleed.",
+      "Always verify physical width equals 85.6 mm (3.37 in) against a ruler once to confirm your printer kept Scale = 100% Actual Size."
+    ],
+    relatedToolSlugs: ["aadhaar-card-print-setting-a4", "pdf-password-remover", "pdf-to-jpg", "protect-image"],
+    sections: [
+      {
+        heading: "Exact 8-Character e-Aadhaar PDF Password Formula (With Edge Cases)",
+        paragraphs: [
+          "UIDAI protects every downloaded e-Aadhaar PDF using an automatic 8-character open password made of two pieces: the first four letters of the cardholder's name in CAPITAL letters exactly as printed on the card, immediately followed by the four-digit Year of Birth (YYYY). No spaces, hyphens, or birth day/month are included."
+        ],
+        table: {
+          headers: ["Name on e-Aadhaar", "Year of Birth", "Exact 8-Char Password", "Why People Miss It"],
+          rows: [
+            ["Sandeep Singh", "1995", "SAND1995", "Using lowercase 'sand1995' fails"],
+            ["A. K. Verma", "1988", "A.K.1988", "Dots/initials count as printed characters"],
+            ["Md Imran", "2001", "MDIM2001", "Spaces are skipped between short tokens"],
+            ["Om Prakash", "1992", "OMPR1992", "Short first name merges next letters"],
+            ["Riya", "2004", "RIYA2004", "Exact 4-letter name + birth year"]
+          ]
+        }
+      },
+      {
+        heading: "Unlocking Your e-Aadhaar Safely Without Cloud Uploads",
+        paragraphs: [
+          "Never type your Aadhaar password into a random remote cloud PDF unlocker—you are literally handing a server both your encrypted identity PDF and the key to read it. Instead, open either our Aadhaar Card A4 Print Setting tool (to unlock AND auto-split front/back CR80 cards in one step) or our local PDF Unlock tool (to save a clean unrestricted copy of your PDF for printing).",
+          "Once the page finishes loading inside Chrome, Edge, Firefox, or Safari, password verification runs strictly inside local browser RAM. You can even disconnect Wi-Fi before typing your password to verify zero bytes travel across the network."
+        ]
+      },
+      {
+        heading: "Why Printed e-Aadhaar QR Codes Fail Scanners (And How to Fix Them)",
+        paragraphs: [
+          "Verification desks scan the dense QR block on the back/front of your printed Aadhaar copy to confirm authenticity. When a home printout refuses to scan, one of four physical issues is almost always responsible:"
+        ],
+        bullets: [
+          "Low-resolution screen capture instead of 300 DPI render: Taking a phone screenshot of a zoomed-out PDF collapses tiny black QR squares together. Render directly at 3× (~300 DPI) using our Aadhaar A4 Print Layout or PDF to JPG tool.",
+          "Draft ink mode bleeding: Standard 'Fast / Draft' inkjet prints spray fuzzy dots across tiny white gaps inside the QR matrix. Switch printer settings to Standard or High Quality Matte/Glossy Photo Paper.",
+          "Shrunk 'Fit to Page' scaling: Letting the OS shrink an A4 sheet by 4–6% drops card width from 85.6 mm down to ~81 mm and blurs thin QR modules. Lock Scale strictly to 100% / Actual Size.",
+          "Glossy lamination glare: Holding a thick shiny laminated card straight beneath an overhead tube light reflects white hotspots over the QR code; tilt gently or use matte 80–125 micron lamination pouches."
+        ]
+      },
+      {
+        heading: "Cutting & Laminating a Clean Wallet-Sized Copy at Home",
+        paragraphs: [
+          "Standard Indian lamination pouches sized for ID cards measure roughly 95 × 65 mm, leaving a tidy 4–5 mm clear border around a genuine 85.6 × 54 mm (CR80) printout. Print onto 180–210 GSM matte photo paper, follow the faint outer corner crop marks with sharp scissors or a metal ruler + cutter, fold front and back squarely back-to-back (or leave a 1 mm gap before sealing inside the pouch), and round the sharp corners gently so they do not curl inside a wallet.",
+          "Keep in mind: for permanent wallet durability, UIDAI also offers an official hologram-protected PVC Aadhaar card order through the myAadhaar portal at nominal fee. Home A4 CR80 prints are ideal for instant verification copies, masked hotel printouts, and backup records—and any backup digital scan stored on a laptop or USB drive belongs encrypted safely inside an offline AES-256 vault."
+        ]
+      }
+    ]
   }
 ];
+
 

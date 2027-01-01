@@ -43,7 +43,7 @@ export default function EditorialPolicyPage() {
           </h2>
           <p>
             For Indian recruitment portals (SSC, UPSC, IBPS, NEET, PAN NSDL/UTIITSL), physical print sheets (A4/4×6 at
-            300 DPI), and binary headers (JPEG JFIF `APP0`, PNG `pHYs` CRC32, Windows multi-icon `.ico`), specifications
+            300 DPI), and binary headers (JPEG JFIF APP0, PNG pHYs CRC32, Windows multi-icon .ico), specifications
             are audited directly against real file outputs and current official form circulars.
           </p>
         </section>

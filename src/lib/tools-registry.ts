@@ -457,8 +457,8 @@ export const TOOLS_REGISTRY: ToolDefinition[] = [
     badge: "300 DPI",
     icon: "credit-card",
     keywords: ["pan card photo resizer", "nsdl 213x213", "utiitsl pan signature", "pan 300 dpi"],
-    relatedSlugs: ["signature-to-transparent-png", "image-dpi-converter", "government-photo-resizer", "passport-size-photo"],
-    relatedBlogSlugs: ["ssc-upsc-ibps-pan-card-photo-rules-complete-checklist", "image-dpi-vs-ppi-print-resolution-guide"],
+    relatedSlugs: ["signature-to-transparent-png", "image-dpi-converter", "government-photo-resizer", "exam-file-checker"],
+    relatedBlogSlugs: ["nsdl-vs-utiitsl-pan-card-photo-signature-rejection-fix", "ssc-upsc-ibps-pan-card-photo-rules-complete-checklist", "image-dpi-vs-ppi-print-resolution-guide"],
     featured: true,
   },
   {
@@ -472,8 +472,8 @@ export const TOOLS_REGISTRY: ToolDefinition[] = [
     badge: "Print",
     icon: "printer",
     keywords: ["aadhaar card print setting a4", "id card front back print", "pvc card layout a4"],
-    relatedSlugs: ["combine-images", "passport-size-photo", "pdf-crop", "blur-face"],
-    relatedBlogSlugs: ["aadhaar-pan-document-printing-a4-layout-guide", "how-client-side-browser-processing-protects-your-documents"],
+    relatedSlugs: ["auto-id-redactor", "pdf-password-remover", "pdf-crop", "protect-image"],
+    relatedBlogSlugs: ["aadhaar-pan-document-printing-a4-layout-guide", "masked-aadhaar-vs-regular-aadhaar-safe-kyc-guide", "e-aadhaar-pdf-password-unlock-and-pvc-print-troubleshooting"],
     featured: true,
   },
   {
